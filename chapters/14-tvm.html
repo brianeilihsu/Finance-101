@@ -26,7 +26,7 @@
 <p class="lede">大學財務管理課的第一個月，幾乎都在教這一章。原因很簡單：債券定價、股票估值、資本預算、房貸、退休規劃、保險精算——全都只是把同一組公式套在不同的現金流上。學會這一章，你就學會了金融的「文法」。</p>
 
 <div class="box tldr"><span class="box-title">一句話版本</span>
-<p>不同時間點的錢不能直接相加。要比較，就必須先用利率把它們「搬」到同一個時間點：往未來搬叫<strong><a class="term" href="25-glossary.html#t104" title="利息再產生利息，時間越長效果越驚人。">複利</a>（求<a class="term" href="25-glossary.html#t159" title="預測期之後公司所有現金流在預測期末的價值，常佔 DCF 估值七成以上。">終值</a>）</strong>，往現在搬叫<strong><a class="term" href="25-glossary.html#t74" title="把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。">折現</a>（求現值）</strong>。年金、永續年金只是「很多筆錢一起搬」的捷徑公式。</p></div>
+<p>不同時間點的錢不能直接相加。要比較，就必須先用利率把它們「搬」到同一個時間點：往未來搬叫<strong><a class="term" href="26-glossary.html#t104" title="利息再產生利息，時間越長效果越驚人。">複利</a>（求<a class="term" href="26-glossary.html#t159" title="預測期之後公司所有現金流在預測期末的價值，常佔 DCF 估值七成以上。">終值</a>）</strong>，往現在搬叫<strong><a class="term" href="26-glossary.html#t74" title="把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。">折現</a>（求現值）</strong>。年金、永續年金只是「很多筆錢一起搬」的捷徑公式。</p></div>
 
 <div data-toc></div>
 
@@ -78,7 +78,7 @@
 <div data-widget="annuity"></div>
 
 <div class="worked"><span class="worked-title">例題 14-2：房貸月付金</span><div>
-<p>貸款 1,000 萬、年利率 2.2%、30 年、每月<a class="term" href="25-glossary.html#t107" title="每期繳交相同金額，前期以利息為主、後期以本金為主的還款方式。">本息平均攤還</a>，每月要繳多少？</p>
+<p>貸款 1,000 萬、年利率 2.2%、30 年、每月<a class="term" href="26-glossary.html#t107" title="每期繳交相同金額，前期以利息為主、後期以本金為主的還款方式。">本息平均攤還</a>，每月要繳多少？</p>
 <ol>
 <li>換成月：每期利率 r ＝ 2.2% ÷ 12 ＝ 0.1833%，期數 n ＝ 360。</li>
 <li>貸款金額就是「未來 360 期月付金」的現值：1,000 萬 ＝ C × [1 − (1.001833)<sup>−360</sup>] ÷ 0.001833。</li>
@@ -107,7 +107,7 @@
 <h2 id="real">名目與實質：精確版的費雪方程式</h2>
 <p>第 0 章用了近似式「實質 ≈ 名目 − 通膨」。精確版本是：</p>
 <div class="formula">(1 ＋ 名目利率) ＝ (1 ＋ 實質利率) × (1 ＋ 通膨率)</div>
-<p>名目 5%、通膨 2%：實質 ＝ 1.05 ÷ 1.02 − 1 ＝ 2.94%（近似式給 3%）。通膨低時差距很小，高通膨時差距很大。<strong>一致性原則：</strong>名目現金流用名目利率折現，實質現金流用<a class="term" href="25-glossary.html#t65" title="名目利率減去通膨率，代表真正的購買力報酬。">實質利率</a>折現，絕不能混用——這是財務分析最常見的錯誤之一。</p>
+<p>名目 5%、通膨 2%：實質 ＝ 1.05 ÷ 1.02 − 1 ＝ 2.94%（近似式給 3%）。通膨低時差距很小，高通膨時差距很大。<strong>一致性原則：</strong>名目現金流用名目利率折現，實質現金流用<a class="term" href="26-glossary.html#t65" title="名目利率減去通膨率，代表真正的購買力報酬。">實質利率</a>折現，絕不能混用——這是財務分析最常見的錯誤之一。</p>
 
 <h2 id="solve-r">反過來解：隱含報酬率</h2>
 <p>很多實務問題是「已知現金流，反推報酬率」。例如儲蓄險：</p>
@@ -152,7 +152,7 @@
 <details><summary>看詳解</summary><div><p>選分期，等於今天借了 34,200 元，之後每月還 3,000 元、還 12 期。用 <code>=RATE(12,-3000,34200)</code> 得月利率約 0.80%，換算有效年利率約 <strong>10%</strong>。「零利率」其實一點也不零——如果手上有現金，拿折扣比較划算。</p></div></details></div>
 
 <div class="exercise"><p class="ex-q">一筆信貸廣告：「借 50 萬、年利率 2.68%、5 年」，但要先扣開辦費 9,000 元。實際的年利率是多少？</p>
-<details><summary>看詳解</summary><div><p>月付金 ＝ <code>=PMT(2.68%/12,60,-500000)</code> ≈ 8,913 元。但你實際拿到的是 50 萬 − 9,000 ＝ 491,000 元。用 <code>=RATE(60,-8913,491000)×12</code> 得實際年利率約 <strong>3.41%</strong>，比廣告高了 0.7 個<a class="term" href="25-glossary.html#t4" title="兩個百分比相減的單位。利率從 2% 到 3% 是上升 1 個百分點（但上升了 50%）。">百分點</a>。</p></div></details></div>
+<details><summary>看詳解</summary><div><p>月付金 ＝ <code>=PMT(2.68%/12,60,-500000)</code> ≈ 8,913 元。但你實際拿到的是 50 萬 − 9,000 ＝ 491,000 元。用 <code>=RATE(60,-8913,491000)×12</code> 得實際年利率約 <strong>3.41%</strong>，比廣告高了 0.7 個<a class="term" href="26-glossary.html#t4" title="兩個百分比相減的單位。利率從 2% 到 3% 是上升 1 個百分點（但上升了 50%）。">百分點</a>。</p></div></details></div>
 
 <div class="exercise"><p class="ex-q">為什麼「每年 12 萬、共 20 年」的期初年金，價值比期末年金高？在 4% 下各值多少？</p>
 <details><summary>看詳解</summary><div><p>期初年金每一筆都早一期拿到，少折現一期。期末年金 PV ＝ 12 × 13.590 ＝ 163.08 萬；期初年金 ＝ 163.08 × 1.04 ＝ <strong>169.61 萬</strong>。</p></div></details></div>

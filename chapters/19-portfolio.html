@@ -22,11 +22,11 @@
 <article class="content">
 <header class="chapter-head"><span class="seal" aria-hidden="true">十九</span><span class="kicker">第七部：投資學（進階）</span></header>
 <h1>投資組合理論與 CAPM</h1>
-<p class="prereq">進階篇 ・ 建議先讀：第 0 章（<a class="term" href="25-glossary.html#t6" title="每種結果乘以機率後加總，代表重複很多次之後的平均。">期望值</a>、<a class="term" href="25-glossary.html#t7" title="衡量結果偏離平均有多遠。報酬的標準差在金融業稱為波動度。">標準差</a>、<a class="term" href="25-glossary.html#t111" title="兩資產同向變動的程度，從 −1 到 1。相關性越低，分散效果越好。">相關係數</a>）、第 11 章（分散投資）。</p>
-<p class="lede">1952 年，25 歲的研究生哈利・馬可維茲用一篇 14 頁的論文，把「不要把雞蛋放在同一個籃子」變成了數學。十幾年後，夏普等人在這個基礎上推導出資本資產定價模型（CAPM）。兩人在 1990 年共同獲得諾貝爾經濟學獎。這一章是投資學課程的核心。</p>
+<p class="prereq">進階篇 ・ 建議先讀：第 0 章（<a class="term" href="26-glossary.html#t6" title="每種結果乘以機率後加總，代表重複很多次之後的平均。">期望值</a>、<a class="term" href="26-glossary.html#t7" title="衡量結果偏離平均有多遠。報酬的標準差在金融業稱為波動度。">標準差</a>、<a class="term" href="26-glossary.html#t111" title="兩資產同向變動的程度，從 −1 到 1。相關性越低，分散效果越好。">相關係數</a>）、第 11 章（分散投資）。</p>
+<p class="lede">1952 年，24 歲的研究生哈利・馬可維茲用一篇 14 頁的論文，把「不要把雞蛋放在同一個籃子」變成了數學。十幾年後，夏普等人在這個基礎上推導出資本資產定價模型（CAPM）。1990 年，馬可維茲、夏普與米勒（<a class="term" href="26-glossary.html#t148" title="完美市場中，資本結構與股利政策都不影響公司價值。">MM 定理</a>的作者之一）共同獲得諾貝爾經濟學獎。這一章是投資學課程的核心。</p>
 
 <div class="box tldr"><span class="box-title">一句話版本</span>
-<p>投資組合的風險不是個別風險的平均，而取決於資產之間的相關性。理性投資人只會持有「無風險資產 ＋ 市場組合」的某種比例；在這個世界裡，<strong>只有無法分散的<a class="term" href="25-glossary.html#t110" title="影響整體市場、無法透過分散消除的風險。">系統性風險</a>（β）會得到報酬</strong>：E(R) ＝ r<sub>f</sub> ＋ β[E(R<sub>m</sub>) − r<sub>f</sub>]。</p></div>
+<p>投資組合的風險不是個別風險的平均，而取決於資產之間的相關性。理性投資人只會持有「無風險資產 ＋ 市場組合」的某種比例；在這個世界裡，<strong>只有無法分散的<a class="term" href="26-glossary.html#t110" title="影響整體市場、無法透過分散消除的風險。">系統性風險</a>（β）會得到報酬</strong>：E(R) ＝ r<sub>f</sub> ＋ β[E(R<sub>m</sub>) − r<sub>f</sub>]。</p></div>
 
 <div data-toc></div>
 
@@ -42,18 +42,18 @@
 <li>Cov ＝ 0.2 × 0.20 × 0.08 ＝ 0.0032</li>
 <li>σ<sub>p</sub><sup>2</sup> ＝ 0.36 × 0.04 ＋ 0.16 × 0.0064 ＋ 2 × 0.6 × 0.4 × 0.0032 ＝ 0.01696 → σ<sub>p</sub> ＝ <strong>13.0%</strong></li>
 </ol>
-<p>如果不考慮分散效果，直接加權平均標準差會是 0.6 × 20% ＋ 0.4 × 8% ＝ 15.2%。分散讓風險少了 2.2 個<a class="term" href="25-glossary.html#t4" title="兩個百分比相減的單位。利率從 2% 到 3% 是上升 1 個百分點（但上升了 50%）。">百分點</a>。</p>
+<p>如果不考慮分散效果，直接加權平均標準差會是 0.6 × 20% ＋ 0.4 × 8% ＝ 15.2%。分散讓風險少了 2.2 個<a class="term" href="26-glossary.html#t4" title="兩個百分比相減的單位。利率從 2% 到 3% 是上升 1 個百分點（但上升了 50%）。">百分點</a>。</p>
 <p><strong>最小變異組合</strong>的 A 權重 ＝ (σ<sub>B</sub><sup>2</sup> − Cov) ÷ (σ<sub>A</sub><sup>2</sup> ＋ σ<sub>B</sub><sup>2</sup> − 2Cov) ＝ (0.0064 − 0.0032) ÷ (0.04 ＋ 0.0064 − 0.0064) ＝ 8%。</p>
 </div></div>
 
 <h2 id="frontier">效率前緣、資本市場線與分離定理</h2>
 <p>把所有可能的權重組合畫在「風險–報酬」平面上，會得到一條往左彎的曲線。曲線的上半部是<strong>效率前緣</strong>：在同樣風險下報酬最高、同樣報酬下風險最低的組合。下半部是無效率的，沒有理性投資人會選。</p>
-<p>加入無風險資產（例如<a class="term" href="25-glossary.html#t32" title="政府發行的一年以內短期債券，通常以折價發行。">國庫券</a>）後，從<a class="term" href="25-glossary.html#t17" title="幾乎不可能違約的投資報酬，通常以公債殖利率代表。">無風險利率</a>畫一條直線，與效率前緣相切。切點就是<strong>最大夏普比率組合</strong>，這條線叫<strong>資本市場線</strong>（CML）。<strong>夏普比率</strong> ＝ (預期報酬 − 無風險利率) ÷ <a class="term" href="25-glossary.html#t8" title="報酬的標準差，最常用的風險指標，通常以年化表示。">波動度</a>，意思是「每承擔 1 單位風險，換到多少超額報酬」，也就是 CML 的斜率。切點組合就是所有風險組合中，這個比值最高的那一個。</p>
+<p>加入無風險資產（例如<a class="term" href="26-glossary.html#t32" title="政府發行的一年以內短期債券，通常以折價發行。">國庫券</a>）後，從<a class="term" href="26-glossary.html#t17" title="幾乎不可能違約的投資報酬，通常以公債殖利率代表。">無風險利率</a>畫一條直線，與效率前緣相切。切點就是<strong>最大夏普比率組合</strong>，這條線叫<strong>資本市場線</strong>（CML）。<strong>夏普比率</strong> ＝ (預期報酬 − 無風險利率) ÷ <a class="term" href="26-glossary.html#t8" title="報酬的標準差，最常用的風險指標，通常以年化表示。">波動度</a>，意思是「每承擔 1 單位風險，換到多少超額報酬」，也就是 CML 的斜率。切點組合就是所有風險組合中，這個比值最高的那一個。</p>
 
 <div data-widget="frontier"></div>
 
 <div class="box insight"><span class="box-title">分離定理：一個深刻的結論</span>
-<p>不管你多保守或多積極，你都應該持有<strong>同一個風險資產組合</strong>（切點組合），差別只在於把多少錢放在無風險資產。保守的人 30% 切點組合 ＋ 70% 國庫券；積極的人甚至可以借錢，持有 130% 的切點組合。如果所有人都這樣做，切點組合就必須是包含所有資產、依<a class="term" href="25-glossary.html#t89" title="依公司市值決定指數權重，台灣加權指數與 S&amp;P 500 皆採此法。">市值加權</a>的<strong>市場組合</strong>——這就是指數化投資的理論基礎。</p></div>
+<p>不管你多保守或多積極，你都應該持有<strong>同一個風險資產組合</strong>（切點組合），差別只在於把多少錢放在無風險資產。保守的人 30% 切點組合 ＋ 70% 國庫券；積極的人甚至可以借錢，持有 130% 的切點組合。如果所有人都這樣做，切點組合就必須是包含所有資產、依<a class="term" href="26-glossary.html#t89" title="依公司市值決定指數權重，台灣加權指數與 S&amp;P 500 皆採此法。">市值加權</a>的<strong>市場組合</strong>——這就是指數化投資的理論基礎。</p></div>
 
 <h2 id="capm">CAPM：資本資產定價模型</h2>
 <div class="formula">E(R<sub>i</sub>) ＝ r<sub>f</sub> ＋ β<sub>i</sub> × [E(R<sub>m</sub>) − r<sub>f</sub>]
@@ -66,7 +66,7 @@
 <tbody>
 <tr><td>橫軸</td><td>總風險 σ</td><td>系統性風險 β</td></tr>
 <tr><td>線上有誰</td><td>只有「無風險資產＋市場組合」的效率組合</td><td>依 CAPM，所有資產（包括個股）都應該落在線上</td></tr>
-<tr><td>用途</td><td>決定你的<a class="term" href="25-glossary.html#t113" title="股票、債券、現金等資產的比例，是決定長期報酬與波動最重要的因素。">資產配置</a></td><td>決定個別資產的要求報酬、判斷高估或低估</td></tr>
+<tr><td>用途</td><td>決定你的<a class="term" href="26-glossary.html#t113" title="股票、債券、現金等資產的比例，是決定長期報酬與波動最重要的因素。">資產配置</a></td><td>決定個別資產的要求報酬、判斷高估或低估</td></tr>
 </tbody></table></div>
 <p>為什麼個股可以不在 CML 上、卻要在 SML 上？因為個股的總風險可以拆成兩塊：</p>
 <div class="formula">σ<sub>i</sub><sup>2</sup> ＝ β<sub>i</sub><sup>2</sup>σ<sub>m</sub><sup>2</sup> ＋ σ<sub>ε</sub><sup>2</sup>
@@ -74,8 +74,8 @@
 <div data-widget="capm"></div>
 
 <div class="cols">
-  <div><h4>CAPM 的用途</h4><ul><li>估計權益資金成本（第 16 章 <a class="term" href="25-glossary.html#t146" title="加權平均資金成本：E/V × rE ＋ D/V × rD(1 − t)。">WACC</a>）</li><li>判斷股票被高估或低估（落在 SML 之上或之下）</li><li>評估基金經理人是否創造了超額報酬（alpha）</li></ul></div>
-  <div><h4>CAPM 的問題</h4><ul><li>市場組合理論上包含所有資產（包括房地產、人力資本），無法觀察</li><li>實證上，低 β 股票的報酬高於 CAPM 預測，高 β 股票反而偏低（低波動異常）</li><li>小型股、<a class="term" href="25-glossary.html#t20" title="成長較慢但估值便宜、本益比低的股票，常穩定配息。">價值股</a>的長期報酬，β 無法完全解釋</li></ul></div>
+  <div><h4>CAPM 的用途</h4><ul><li>估計權益資金成本（第 16 章 <a class="term" href="26-glossary.html#t146" title="加權平均資金成本：E/V × rE ＋ D/V × rD(1 − t)。">WACC</a>）</li><li>判斷股票被高估或低估（落在 SML 之上或之下）</li><li>評估基金經理人是否創造了超額報酬（alpha）</li></ul></div>
+  <div><h4>CAPM 的問題</h4><ul><li>市場組合理論上包含所有資產（包括房地產、人力資本），無法觀察</li><li>實證上，低 β 股票的報酬高於 CAPM 預測，高 β 股票反而偏低（低波動異常）</li><li>小型股、<a class="term" href="26-glossary.html#t20" title="成長較慢但估值便宜、本益比低的股票，常穩定配息。">價值股</a>的長期報酬，β 無法完全解釋</li></ul></div>
 </div>
 
 <h2 id="performance">績效評估：報酬要經過風險調整</h2>
@@ -101,7 +101,7 @@
 <p>CAPM 只用一個因子（市場）解釋報酬。法馬（Fama）與法蘭奇（French）在 1993 年發現，加入兩個因子能解釋更多：</p>
 <div class="formula">R<sub>i</sub> − r<sub>f</sub> ＝ α ＋ β<sub>m</sub>(R<sub>m</sub> − r<sub>f</sub>) ＋ s × SMB ＋ h × HML ＋ ε
 <span class="where"><strong>SMB</strong>（小減大）：小型股減大型股的報酬　<strong>HML</strong>（高減低）：高淨值市價比（價值股）減低淨值市價比（成長股）的報酬。<br>後來又加入獲利能力（RMW）、投資保守程度（CMA）成為五因子模型；另一個廣為研究的因子是<strong>動能</strong>（過去一年的贏家在短期內傾向繼續贏）。</span></div>
-<p>這些因子為什麼有溢酬？效率市場派認為它們代表某種系統性風險（小型股、價值股在景氣差時更脆弱）；行為學派認為是投資人系統性的偏誤造成的錯誤定價。這個爭論至今沒有定論，但它催生了一整個產業：<strong>Smart Beta <a class="term" href="25-glossary.html#t101" title="在交易所買賣的基金，多數追蹤指數，費用低廉。">ETF</a></strong>（例如低波動、高股息、價值、品質因子 ETF），就是以系統化方式取得這些因子曝險的產品。</p>
+<p>這些因子為什麼有溢酬？效率市場派認為它們代表某種系統性風險（小型股、價值股在景氣差時更脆弱）；行為學派認為是投資人系統性的偏誤造成的錯誤定價。這個爭論至今沒有定論，但它催生了一整個產業：<strong>Smart Beta <a class="term" href="26-glossary.html#t101" title="在交易所買賣的基金，多數追蹤指數，費用低廉。">ETF</a></strong>（例如低波動、高股息、價值、品質因子 ETF），就是以系統化方式取得這些因子曝險的產品。</p>
 <details class="deep"><summary>套利定價理論（APT）</summary>
 <p>羅斯（Ross）在 1976 年提出：只要假設報酬由若干個系統性因子驅動、市場上沒有套利機會，就能推導出「預期報酬 ＝ 無風險利率 ＋ Σ 因子敏感度 × 因子溢酬」，不需要 CAPM 那些關於投資人行為的強假設。它是多因子模型的理論基礎，但實務上要用哪些因子，理論本身沒有告訴你。</p>
 </details>
@@ -116,7 +116,7 @@
 <ul>
 <li><strong>比較基金：</strong>基金月報、晨星網站都會列出年化報酬、標準差、夏普比率與 β。不要只看報酬排行榜——用夏普比率比較，並確認是否有足夠長的期間（第 24 章）。</li>
 <li><strong>看懂 ETF 的風格：</strong>高股息、低波動、價值型 ETF，本質上是在押注某些因子。了解它們的 β 與因子曝險，就知道它們在什麼市場環境會落後大盤。</li>
-<li><strong>決定股債比例：</strong>用上一節的方法，加上第 11 章的<a class="term" href="25-glossary.html#t37" title="假設極端但可能的情境，檢查金融機構的資本是否足以承受。">壓力測試</a>問題。</li>
+<li><strong>決定股債比例：</strong>用上一節的方法，加上第 11 章的<a class="term" href="26-glossary.html#t37" title="假設極端但可能的情境，檢查金融機構的資本是否足以承受。">壓力測試</a>問題。</li>
 <li><strong>檢查自己的持股是不是假分散：</strong>持有 10 檔都是半導體股，相關係數很高，分散效果遠不如你以為的。</li>
 </ul></div>
 
@@ -125,7 +125,7 @@
 <div class="exercise"><p class="ex-q">一支股票與市場的相關係數 0.6、自身波動度 30%、市場波動度 15%。它的 β 是多少？</p>
 <details><summary>看詳解</summary><div><p>β ＝ Cov ÷ Var(m) ＝ ρσ<sub>i</sub>σ<sub>m</sub> ÷ σ<sub>m</sub><sup>2</sup> ＝ ρσ<sub>i</sub> ÷ σ<sub>m</sub> ＝ 0.6 × 30% ÷ 15% ＝ <strong>1.2</strong>。</p></div></details></div>
 
-<div class="exercise"><p class="ex-q">r<sub>f</sub> ＝ 2%、市場<a class="term" href="25-glossary.html#t18" title="因承擔風險而要求的額外報酬。">風險溢酬</a> 6%。一支 β ＝ 0.8 的股票，分析師預期報酬 8%。它被高估還是低估？</p>
+<div class="exercise"><p class="ex-q">r<sub>f</sub> ＝ 2%、市場<a class="term" href="26-glossary.html#t18" title="因承擔風險而要求的額外報酬。">風險溢酬</a> 6%。一支 β ＝ 0.8 的股票，分析師預期報酬 8%。它被高估還是低估？</p>
 <details><summary>看詳解</summary><div><p>CAPM 要求報酬 ＝ 2% ＋ 0.8 × 6% ＝ 6.8%。預期 8% ＞ 6.8%，alpha ＝ ＋1.2%，落在 SML 上方 → <strong>被低估</strong>（以目前價格買入，報酬高於風險所需）。</p></div></details></div>
 
 <div class="exercise"><p class="ex-q">你的組合有 70% 在市場指數基金、30% 在國庫券。r<sub>f</sub> ＝ 3%、市場預期報酬 9%、市場波動度 16%。組合的預期報酬、波動度、β 各是多少？</p>

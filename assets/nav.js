@@ -77,10 +77,16 @@
       ],
     },
     {
+      title: "第九部：實務專題",
+      chapters: [
+        { slug: "25-taiwan-practice", title: "台灣實務：房貸、保險與稅", blurb: "寬限期與機動利率、保單 IRR、房地合一、遺產與贈與。" },
+      ],
+    },
+    {
       title: "附錄",
       chapters: [
-        { slug: "25-glossary", title: "名詞速查表", blurb: "所有重要術語，一頁搜尋。" },
-        { slug: "26-final-exam", title: "期末綜合測驗", blurb: "24 題橫跨全書的自我檢核，附即時計分與解析。" },
+        { slug: "26-glossary", title: "名詞速查表", blurb: "所有重要術語，一頁搜尋。" },
+        { slug: "27-final-exam", title: "期末綜合測驗", blurb: "24 題橫跨全書的自我檢核，附即時計分與解析。" },
       ],
     },
   ];

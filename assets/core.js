@@ -338,7 +338,7 @@
   /* ---------- math helpers ---------- */
   F.math = {
     normPdf: (x) => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI),
-    // Abramowitz–Stegun 7.1.26 approximation, abs error < 7.5e-8
+    // Abramowitz–Stegun 26.2.17 approximation, abs error < 7.5e-8
     normCdf: (x) => {
       const t = 1 / (1 + 0.2316419 * Math.abs(x));
       const d = 0.3989423 * Math.exp((-x * x) / 2);

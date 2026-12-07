@@ -73,14 +73,26 @@
         m: x * a.m + (1 - x) * b.m,
         s: Math.sqrt(x * x * a.s * a.s + (1 - x) * (1 - x) * b.s * b.s + 2 * x * (1 - x) * cov),
       });
-      const xs = range(0, 1.25, 0.01);
-      const pts = xs.map((x) => ({ x, ...port(x) }));
-      const mv = pts.reduce((m, p) => (p.s < m.s ? p : m), pts[0]);
-      const tan = pts.filter((p) => p.s > 0).reduce((m, p) => ((p.m - rf.value) / p.s > (m.m - rf.value) / m.s ? p : m), pts[1]);
-      const sharpe = (tan.m - rf.value) / tan.s;
+      // closed-form minimum-variance and tangency weights (two risky assets)
+      const varA = a.s * a.s;
+      const varB = b.s * b.s;
+      const wMv = (varB - cov) / (varA + varB - 2 * cov || 1e-9);
+      const eA = a.m - rf.value;
+      const eB = b.m - rf.value;
+      const rawA = varB * eA - cov * eB;
+      const rawB = varA * eB - cov * eA;
+      const mvPort = { x: wMv, ...port(wMv) };
+      const tanOk = rawA + rawB > 0 && mvPort.m > rf.value;
+      const wTan = tanOk ? rawA / (rawA + rawB) : NaN;
+      const lo = Math.max(-2, Math.min(0, wMv, tanOk ? wTan : 0) - 0.2);
+      const hi = Math.min(5, Math.max(1.25, tanOk ? wTan + 0.2 : 1.25));
+      const pts = range(lo, hi, (hi - lo) / 200).map((x) => ({ x, ...port(x) }));
+      const mv = mvPort;
+      const tan = tanOk ? { x: wTan, ...port(wTan) } : null;
+      const sharpe = tan ? (tan.m - rf.value) / tan.s : NaN;
       sMV.set(fmt.pct(mv.x, 0));
-      sTan.set(fmt.pct(tan.x, 0));
-      sSharpe.set(sharpe.toFixed(2), "up");
+      sTan.set(tan ? fmt.pct(tan.x, 0) : "無（見說明）");
+      sSharpe.set(tan ? sharpe.toFixed(2) : "—", "up");
       const eff = pts.filter((p) => p.m >= mv.m - 1e-9);
       const ineff = pts.filter((p) => p.m <= mv.m + 1e-9);
       const sMax = Math.max(...pts.map((p) => p.s), 1);
@@ -88,19 +100,19 @@
         series: [
           { color: C.engrave, dash: true, points: ineff.map((p) => ({ x: p.s, y: p.m })).sort((p, q) => p.y - q.y) },
           { color: C.engrave, width: 3, points: eff.map((p) => ({ x: p.s, y: p.m })).sort((p, q) => p.y - q.y) },
-          { color: C.seal, points: [{ x: 0, y: rf.value }, { x: sMax, y: rf.value + sharpe * sMax }] },
+          ...(tan ? [{ color: C.seal, points: [{ x: 0, y: rf.value }, { x: sMax, y: rf.value + sharpe * sMax }] }] : []),
         ],
         markers: [
-          { x: tan.s, y: tan.m, label: "切點組合", color: C.seal },
+          ...(tan ? [{ x: tan.s, y: tan.m, label: "切點組合", color: C.seal }] : []),
           { x: mv.s, y: mv.m, label: "", color: C.engrave },
         ],
         yMin: 0,
-        yMax: Math.max(a.m, b.m) * 1.4,
+        yMax: Math.max(a.m, b.m, ...pts.map((q) => q.m)) * 1.1,
         xFmt: (v) => `${v}%`,
         yFmt: (v) => `${v}%`,
       });
     });
-    w.note("曲線右端 A 的權重超過 100%，代表放空 B、把錢加碼到 A。把 ρ 拉到 −1，最小變異組合的風險會降到 0；拉到 +1，曲線變成直線、分散完全失效。橫軸是波動度（風險），縱軸是預期報酬。任何理性投資人都只會持有紅線上的組合：差別只在於切點組合與無風險資產各放多少。");
+    w.note("A 的權重超過 100%，代表放空 B、把錢加碼到 A。若無風險利率高於最小變異組合的報酬，切點組合就不存在（借錢放在無風險資產反而更好），紅線不會出現。把 ρ 拉到 −1，最小變異組合的風險會降到 0；拉到 +1，曲線變成直線、分散完全失效。橫軸是波動度（風險），縱軸是預期報酬。任何理性投資人都只會持有紅線上的組合：差別只在於切點組合與無風險資產各放多少。");
     return w;
   });
 

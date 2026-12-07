@@ -22,7 +22,7 @@
 <article class="content">
 <header class="chapter-head"><span class="seal" aria-hidden="true">二十一</span><span class="kicker">第七部：投資學（進階）</span></header>
 <h1>衍生品定價</h1>
-<p class="prereq">進階篇 ・ 建議先讀：第 6 章（<a class="term" href="25-glossary.html#t93" title="在交易所交易的標準化遠期合約，以保證金交易並每日結算。">期貨</a>與<a class="term" href="25-glossary.html#t96" title="在未來以約定價格買進（買權）或賣出（賣權）的權利。">選擇權</a>入門）、第 14 章（連續<a class="term" href="25-glossary.html#t104" title="利息再產生利息，時間越長效果越驚人。">複利</a>）、第 0 章（常態分配）。</p>
+<p class="prereq">進階篇 ・ 建議先讀：第 6 章（<a class="term" href="26-glossary.html#t93" title="在交易所交易的標準化遠期合約，以保證金交易並每日結算。">期貨</a>與<a class="term" href="26-glossary.html#t96" title="在未來以約定價格買進（買權）或賣出（賣權）的權利。">選擇權</a>入門）、第 14 章（連續<a class="term" href="26-glossary.html#t104" title="利息再產生利息，時間越長效果越驚人。">複利</a>）、第 0 章（常態分配）。</p>
 <p class="lede">第 6 章介紹了衍生品「是什麼」，這一章回答「值多少」。衍生品定價是金融學中最數學化、也最優雅的部分。整個理論建立在一個簡單的原則上：<strong>市場上不應該存在不用承擔風險就能賺錢的機會</strong>。從這一句話出發，就能推導出期貨價格、買賣權平價，甚至 Black-Scholes 公式。</p>
 
 <div class="box tldr"><span class="box-title">一句話版本</span>
@@ -31,18 +31,18 @@
 <div data-toc></div>
 
 <h2 id="no-arb">無套利原則</h2>
-<p><strong>套利</strong>是指：不需要自己出錢、沒有任何虧損的可能，而且有機會賺錢。在<a class="term" href="25-glossary.html#t2" title="資產能多快、多便宜地換成現金而不必降價求售。現金最高，房地產很低。">流動性</a>好的市場，這種機會會被交易員在幾秒內消滅。所以我們可以假設「均衡時沒有套利」，並用它來推導價格。這個方法不需要知道投資人的風險偏好，也不需要預測未來。</p>
+<p><strong>套利</strong>是指：不需要自己出錢、沒有任何虧損的可能，而且有機會賺錢。在<a class="term" href="26-glossary.html#t2" title="資產能多快、多便宜地換成現金而不必降價求售。現金最高，房地產很低。">流動性</a>好的市場，這種機會會被交易員在幾秒內消滅。所以我們可以假設「均衡時沒有套利」，並用它來推導價格。這個方法不需要知道投資人的風險偏好，也不需要預測未來。</p>
 
 <h2 id="forward">遠期與期貨定價：持有成本模型</h2>
 <div class="formula">F<sub>0</sub> ＝ S<sub>0</sub> × e<sup>(r − q)T</sup>
 <span class="where"><var>S<sub>0</sub></var>：現貨價格　<var>r</var>：無風險利率（連續複利）　<var>q</var>：持有期間的收益率（股利殖利率；商品則為負的倉儲成本加便利收益）　<var>T</var>：到期年數</span></div>
 <p><strong>為什麼？</strong>「今天借錢買現貨、持有到 T」與「今天簽一份遠期合約、T 時付 F 拿到現貨」最後都是拿到一單位資產。第一種方法的成本是借款本息減去持有期間領到的股利，所以 F 必須等於它。</p>
 <div class="worked"><span class="worked-title">例題 21-1：期貨套利</span><div>
-<p>股價指數現貨 100、<a class="term" href="25-glossary.html#t17" title="幾乎不可能違約的投資報酬，通常以公債殖利率代表。">無風險利率</a> 4%、股利<a class="term" href="25-glossary.html#t76" title="以目前價格買入債券並持有到期的年化報酬率，與債券價格反向變動。">殖利率</a> 1%、1 年期。理論期貨價格 ＝ 100 × e<sup>0.03</sup> ≈ <strong>103.05</strong>。</p>
+<p>股價指數現貨 100、<a class="term" href="26-glossary.html#t17" title="幾乎不可能違約的投資報酬，通常以公債殖利率代表。">無風險利率</a> 4%、股利<a class="term" href="26-glossary.html#t76" title="以目前價格買入債券並持有到期的年化報酬率，與債券價格反向變動。">殖利率</a> 1%、1 年期。理論期貨價格 ＝ 100 × e<sup>0.03</sup> ≈ <strong>103.05</strong>。</p>
 <p>如果市場上期貨報 106（太貴）：</p>
 <ol>
 <li>今天借 100 買進現貨，同時賣出期貨（約定一年後以 106 賣出）。</li>
-<li>一年後：<a class="term" href="25-glossary.html#t13" title="合約到期時實際交付資產（實物交割）或結算價差（現金結算）。">交割</a>拿到 106；償還借款本息約 104.08；持有期間股利約 1.01。</li>
+<li>一年後：<a class="term" href="26-glossary.html#t13" title="合約到期時實際交付資產（實物交割）或結算價差（現金結算）。">交割</a>拿到 106；償還借款本息約 104.08；持有期間股利約 1.01。</li>
 <li>無風險獲利約 106 − 104.08 ＋ 1.01 ≈ <strong>2.9</strong>。</li>
 </ol>
 <p>大量套利者這樣做時，現貨被買高、期貨被賣低，價差就消失了。這種「現貨與期貨之間的套利」叫<strong>指數套利</strong>，是期貨價格緊貼理論價格的原因。</p>
@@ -61,7 +61,7 @@
 
 <h2 id="binomial">二項樹：用一步看懂選擇權定價</h2>
 <div class="worked"><span class="worked-title">例題 21-2：一步二項樹</span><div>
-<p>股價 100，一年後只會變成 120 或 80。<a class="term" href="25-glossary.html#t97" title="選擇權約定的交易價格，以及買方支付給賣方的價格。">履約價</a> 100 的買權，到期價值是 20 或 0。無風險利率 5%（年複利）。</p>
+<p>股價 100，一年後只會變成 120 或 80。<a class="term" href="26-glossary.html#t97" title="選擇權約定的交易價格，以及買方支付給賣方的價格。">履約價</a> 100 的買權，到期價值是 20 或 0。無風險利率 5%（年複利）。</p>
 <p><strong>方法一：複製</strong>。買 Δ 股股票、借 B 元，讓兩種情況下都跟買權一樣：</p>
 <ul>
 <li>Δ ＝ (20 − 0) ÷ (120 − 80) ＝ <strong>0.5 股</strong>（這就是 Delta！）</li>
@@ -90,8 +90,8 @@
 <div class="formula">C ＝ S<sub>0</sub>N(d<sub>1</sub>) − K e<sup>−rT</sup>N(d<sub>2</sub>)　　　P ＝ K e<sup>−rT</sup>N(−d<sub>2</sub>) − S<sub>0</sub>N(−d<sub>1</sub>)
 <br>d<sub>1</sub> ＝ [ln(S<sub>0</sub>/K) ＋ (r ＋ σ<sup>2</sup>/2)T] ÷ (σ√T)　　　d<sub>2</sub> ＝ d<sub>1</sub> − σ√T
 <span class="where"><var>N(·)</var>：標準常態累積分配函數　<var>σ</var>：標的年化波動度。<br>五個輸入中，只有 σ 無法直接觀察。N(d<sub>1</sub>) 是買權的 Delta；N(d<sub>2</sub>) 是風險中立世界中買權到期時「價內」的機率。</span></div>
-<p>N(·) 不用查表，試算表輸入 <code>=NORM.S.DIST(d₁,TRUE)</code> 即可；常用值：N(0) ＝ 0.5、N(0.25) ≈ 0.599、N(0.5) ≈ 0.691、N(0.7) ≈ 0.758、N(1) ≈ 0.841。直覺上，d<sub>1</sub> 和 d<sub>2</sub> 衡量「股價高出履約價多少個<a class="term" href="25-glossary.html#t7" title="衡量結果偏離平均有多遠。報酬的標準差在金融業稱為波動度。">標準差</a>」：越價內，N(d) 越接近 1，買權越像直接持有股票。</p>
-<p>假設：股價服從幾何布朗運動（報酬呈常態分配、<a class="term" href="25-glossary.html#t8" title="報酬的標準差，最常用的風險指標，通常以年化表示。">波動度</a>固定）、可以連續交易、沒有交易成本、利率固定、歐式選擇權。</p>
+<p>N(·) 不用查表，試算表輸入 <code>=NORM.S.DIST(d₁,TRUE)</code> 即可；常用值：N(0) ＝ 0.5、N(0.25) ≈ 0.599、N(0.5) ≈ 0.691、N(0.7) ≈ 0.758、N(1) ≈ 0.841。直覺上，d<sub>1</sub> 和 d<sub>2</sub> 衡量「股價高出履約價多少個<a class="term" href="26-glossary.html#t7" title="衡量結果偏離平均有多遠。報酬的標準差在金融業稱為波動度。">標準差</a>」：越價內，N(d) 越接近 1，買權越像直接持有股票。</p>
+<p>假設：股價服從幾何布朗運動（<a class="term" href="26-glossary.html#t195" title="ln(Pt/Pt−1)，可以跨時間相加。">對數報酬</a>呈常態分配、因此股價呈對數常態分配；<a class="term" href="26-glossary.html#t8" title="報酬的標準差，最常用的風險指標，通常以年化表示。">波動度</a>固定）、可以連續交易、沒有交易成本、利率固定、歐式選擇權。</p>
 <div class="worked"><span class="worked-title">例題 21-3</span><div>
 <p>S ＝ K ＝ 100、T ＝ 1 年、r ＝ 3%、σ ＝ 25%。</p>
 <ol>
@@ -104,13 +104,13 @@
 <div data-widget="black-scholes"></div>
 
 <h3>隱含波動度與波動度微笑</h3>
-<p>實務上，交易員是反過來用：把市場上的選擇權價格代入公式，反推出 σ，叫<strong>隱含波動度</strong>。它代表市場對未來波動的預期，第 6 章的 <a class="term" href="25-glossary.html#t98" title="由 S&amp;P 500 選擇權推算的預期波動率，俗稱恐慌指數。">VIX</a> 就是這樣算出來的。如果 Black-Scholes 完全正確，同一標的、不同履約價的隱含波動度應該都一樣。但實際上，股價指數的價外賣權隱含波動度明顯較高（<strong>波動度偏斜</strong>）——因為市場知道真實世界有<a class="term" href="25-glossary.html#t9" title="極端事件發生的頻率遠高於常態分配的預測，是真實金融報酬的特徵。">肥尾</a>與崩盤風險，願意為下檔保護付出更高的價格。這是 1987 年股災之後才出現的現象。</p>
+<p>實務上，交易員是反過來用：把市場上的選擇權價格代入公式，反推出 σ，叫<strong>隱含波動度</strong>。它代表市場對未來波動的預期。第 6 章的 <a class="term" href="26-glossary.html#t98" title="由 S&amp;P 500 選擇權推算的預期波動率，俗稱恐慌指數。">VIX</a> 概念相同，但計算方式不依賴 Black-Scholes：它用一整籃 S&amp;P 500 價外選擇權的價格，直接算出未來 30 天的預期波動度。如果 Black-Scholes 完全正確，同一標的、不同履約價的隱含波動度應該都一樣。但實際上，股價指數的價外賣權隱含波動度明顯較高（<strong>波動度偏斜</strong>）——因為市場知道真實世界有<a class="term" href="26-glossary.html#t9" title="極端事件發生的頻率遠高於常態分配的預測，是真實金融報酬的特徵。">肥尾</a>與崩盤風險，願意為下檔保護付出更高的價格。這是 1987 年股災之後才出現的現象。</p>
 
 <h2 id="greeks">希臘字母：選擇權的風險儀表板</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>希臘字母</th><th>衡量</th><th>買權</th><th>實務意義</th></tr></thead>
 <tbody>
-<tr><td>Delta Δ</td><td>標的價格變動 1 元，選擇權價格變動多少</td><td>0 到 1</td><td>避險比率；約略等於到期價內機率</td></tr>
+<tr><td>Delta Δ</td><td>標的價格變動 1 元，選擇權價格變動多少</td><td>0 到 1</td><td>避險比率（只能粗略當作價內機率的直覺；風險中立下的價內機率其實是 N(d<sub>2</sub>)）</td></tr>
 <tr><td>Gamma Γ</td><td>Delta 隨標的價格的變化率</td><td>正</td><td>價平、快到期時最大；避險要頻繁調整</td></tr>
 <tr><td>Vega ν</td><td>波動度上升 1%，價格變動多少</td><td>正</td><td>買方「做多波動度」</td></tr>
 <tr><td>Theta Θ</td><td>時間經過一天，價格變動多少</td><td>通常為負</td><td>時間價值的流失；賣方每天在「收租」</td></tr>
@@ -120,7 +120,7 @@
 
 <h2 id="strategies">常見選擇權策略</h2>
 <div class="cols">
-  <div><h4>掩護性買權</h4><p>持有股票 ＋ 賣出買權。收權利金增加收益，但放棄大漲的利潤。「收租型」<a class="term" href="25-glossary.html#t101" title="在交易所買賣的基金，多數追蹤指數，費用低廉。">ETF</a> 多採此策略。</p></div>
+  <div><h4>掩護性買權</h4><p>持有股票 ＋ 賣出買權。收權利金增加收益，但放棄大漲的利潤。「收租型」<a class="term" href="26-glossary.html#t101" title="在交易所買賣的基金，多數追蹤指數，費用低廉。">ETF</a> 多採此策略。</p></div>
   <div><h4>保護性賣權</h4><p>持有股票 ＋ 買進賣權。替持股買保險，下跌損失有底限。</p></div>
   <div><h4>價差策略</h4><p>同時買進與賣出不同履約價的買權（或賣權），限制最大獲利與損失，降低權利金成本。</p></div>
   <div><h4>跨式策略</h4><p>同時買進同履約價的買權與賣權。不賭方向，賭「會大漲或大跌」，也就是做多波動度。適合重大事件前。</p></div>
@@ -139,7 +139,7 @@
 <p>上檔被鎖死在票息，下檔幾乎全部承擔——正是第 6 章「賣出賣權」的損益圖。它不是不能買，但你要知道自己是在<strong>賣保險</strong>：平常賺小錢，崩盤時賠大錢；而且銀行通常會從權利金中抽走一部分作為利潤。</p>
 
 <details class="deep"><summary>利率交換的評價</summary>
-<p><a class="term" href="25-glossary.html#t99" title="交換固定利率與浮動利率現金流的合約。">利率交換</a>（付固定、收浮動）在簽約時價值為 0：固定利率被設定成剛好讓兩邊現金流的<a class="term" href="25-glossary.html#t74" title="把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。">現值</a>相等。用第 20 章的<a class="term" href="25-glossary.html#t172" title="今天借錢、t 年後一次還本付息的利率，即零息債券殖利率。">即期利率</a>（s<sub>1</sub> ＝ 3%、s<sub>2</sub> ＝ 3.48%）計算 2 年期交換利率：折現因子 DF<sub>1</sub> ＝ 1 ÷ 1.03、DF<sub>2</sub> ＝ 1 ÷ 1.0348<sup>2</sup>，交換利率 ＝ (1 − DF<sub>2</sub>) ÷ (DF<sub>1</sub> ＋ DF<sub>2</sub>) ≈ <strong>3.47%</strong>。之後利率變動，合約價值就會偏離 0。銀行就是用利率交換，把固定利率房貸的利率風險轉成浮動。</p>
+<p><a class="term" href="26-glossary.html#t99" title="交換固定利率與浮動利率現金流的合約。">利率交換</a>（付固定、收浮動）在簽約時價值為 0：固定利率被設定成剛好讓兩邊現金流的<a class="term" href="26-glossary.html#t74" title="把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。">現值</a>相等。用第 20 章的<a class="term" href="26-glossary.html#t172" title="今天借錢、t 年後一次還本付息的利率，即零息債券殖利率。">即期利率</a>（s<sub>1</sub> ＝ 3%、s<sub>2</sub> ＝ 3.48%）計算 2 年期交換利率：折現因子 DF<sub>1</sub> ＝ 1 ÷ 1.03、DF<sub>2</sub> ＝ 1 ÷ 1.0348<sup>2</sup>，交換利率 ＝ (1 − DF<sub>2</sub>) ÷ (DF<sub>1</sub> ＋ DF<sub>2</sub>) ≈ <strong>3.48%</strong>。之後利率變動，合約價值就會偏離 0。銀行就是用利率交換，把固定利率房貸的利率風險轉成浮動。</p>
 </details>
 
 <div class="box life"><span class="box-title">生活中怎麼用</span>

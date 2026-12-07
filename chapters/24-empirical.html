@@ -22,7 +22,7 @@
 <article class="content">
 <header class="chapter-head"><span class="seal" aria-hidden="true">二十四</span><span class="kicker">第八部：國際財務與風險（進階）</span></header>
 <h1>實證金融與計量方法</h1>
-<p class="prereq">進階篇 ・ 建議先讀：第 0 章（統計概念）、第 19 章（<a class="term" href="25-glossary.html#t167" title="資本資產定價模型：E(R) ＝ rf ＋ β[E(Rm) − rf]。">CAPM</a>）。</p>
+<p class="prereq">進階篇 ・ 建議先讀：第 0 章（統計概念）、第 19 章（<a class="term" href="26-glossary.html#t167" title="資本資產定價模型：E(R) ＝ rf ＋ β[E(Rm) − rf]。">CAPM</a>）。</p>
 <p class="lede">金融學是一門實證科學：理論說 β 決定報酬、市場是有效率的、某個策略能賺錢——這些說法都要拿資料來檢驗。這一章介紹金融研究與量化投資最常用的方法，以及最容易犯的錯。學會它，你就能分辨哪些「研究顯示」值得相信，哪些只是資料的雜訊。</p>
 
 <div class="box tldr"><span class="box-title">一句話版本</span>
@@ -40,7 +40,7 @@
 <h3>年化</h3>
 <ul>
 <li>報酬：月平均對數報酬 × 12；或幾何平均 (∏(1 ＋ R<sub>t</sub>))<sup>12/n</sup> − 1。</li>
-<li><a class="term" href="25-glossary.html#t8" title="報酬的標準差，最常用的風險指標，通常以年化表示。">波動度</a>：月<a class="term" href="25-glossary.html#t7" title="衡量結果偏離平均有多遠。報酬的標準差在金融業稱為波動度。">標準差</a> × √12，日標準差 × √252（一年約 252 個交易日）。這個「平方根時間法則」假設各期報酬互相獨立。</li>
+<li><a class="term" href="26-glossary.html#t8" title="報酬的標準差，最常用的風險指標，通常以年化表示。">波動度</a>：月<a class="term" href="26-glossary.html#t7" title="衡量結果偏離平均有多遠。報酬的標準差在金融業稱為波動度。">標準差</a> × √12，日標準差 × √252（一年約 252 個交易日）。這個「平方根時間法則」假設各期報酬互相獨立。</li>
 </ul>
 
 <h2 id="distribution">報酬分配的形狀</h2>
@@ -50,10 +50,10 @@
 <tr><td>平均數</td><td>中心位置</td><td>日報酬的平均值極小，幾乎被雜訊淹沒</td></tr>
 <tr><td>標準差</td><td>分散程度</td><td>波動度會「群聚」：大波動之後常跟著大波動</td></tr>
 <tr><td>偏態</td><td>左右對稱與否</td><td>指數報酬通常負偏：大跌比大漲更劇烈</td></tr>
-<tr><td>峰態</td><td>尾部厚度</td><td>超額峰態為正（<a class="term" href="25-glossary.html#t9" title="極端事件發生的頻率遠高於常態分配的預測，是真實金融報酬的特徵。">肥尾</a>）：極端事件遠比常態分配預測的多</td></tr>
+<tr><td>峰態</td><td>尾部厚度</td><td>超額峰態為正（<a class="term" href="26-glossary.html#t9" title="極端事件發生的頻率遠高於常態分配的預測，是真實金融報酬的特徵。">肥尾</a>）：極端事件遠比常態分配預測的多</td></tr>
 </tbody></table></div>
 <p>實用的結論：<strong>市場大跌之後，接下來一段時間通常還會劇烈波動</strong>，不會馬上恢復平靜。</p>
-<details class="deep"><summary>GARCH 模型</summary><p>波動度群聚的現象催生了 GARCH 模型（恩格爾因此獲得 2003 年諾貝爾獎）：今天的波動度預測，取決於長期平均波動度、昨天的波動度和昨天的報酬衝擊。風險管理系統普遍用它來動態調整 VaR。</p></details>
+<details class="deep"><summary>ARCH／GARCH 模型</summary><p>波動度群聚的現象催生了恩格爾的 ARCH 模型（他因此獲得 2003 年諾貝爾獎），以及波勒斯列夫在 1986 年延伸的 GARCH 模型：今天的波動度預測，取決於長期平均波動度、昨天的波動度和昨天的報酬衝擊。風險管理系統普遍用它來動態調整 VaR。</p></details>
 
 <h2 id="regression">迴歸：估計 β 與 alpha</h2>
 <div class="formula">R<sub>i,t</sub> − r<sub>f</sub> ＝ α ＋ β(R<sub>m,t</sub> − r<sub>f</sub>) ＋ ε<sub>t</sub>
@@ -97,7 +97,7 @@
 <tbody>
 <tr><td>弱式</td><td>過去的價格與成交量</td><td>報酬的自我相關、技術分析策略回測</td><td>動能效應（過去 3–12 個月的贏家繼續贏）</td></tr>
 <tr><td>半強式</td><td>所有公開資訊</td><td>事件研究、基本面策略回測</td><td>盈餘宣告後漂移、價值效應</td></tr>
-<tr><td>強式</td><td>包括內線消息的所有資訊</td><td>內部人交易的績效</td><td>內部人買賣確實有超額報酬（所以<a class="term" href="25-glossary.html#t38" title="知悉未公開的重大消息而買賣證券，屬刑事犯罪。">內線交易</a>違法）</td></tr>
+<tr><td>強式</td><td>包括內線消息的所有資訊</td><td>內部人交易的績效</td><td>內部人買賣確實有超額報酬（所以<a class="term" href="26-glossary.html#t38" title="知悉未公開的重大消息而買賣證券，屬刑事犯罪。">內線交易</a>違法）</td></tr>
 </tbody></table></div>
 <p>所謂的「異常現象」有三種解釋：(1) 它其實是對某種風險的補償（效率市場派）；(2) 它是投資人行為偏誤造成的錯誤定價（行為學派）；(3) 它根本不存在，只是資料探勘的產物（見下一節）。很多異常在被論文公開之後就變弱了，研究發現發表後的報酬平均下降約三分之一以上。</p>
 
@@ -106,7 +106,7 @@
   <div><h4>委託簿</h4><p>交易所把所有<strong>限價單</strong>（指定價格的買賣單）依價格排列。最高買價叫買價（bid），最低賣價叫賣價（ask），兩者的差叫<strong>買賣價差</strong>。</p></div>
   <div><h4>市價單 vs. 限價單</h4><p>市價單立即以對方最好的價格成交，確定成交但價格不確定；限價單確定價格但不一定成交。</p></div>
   <div><h4>流動性與衝擊成本</h4><p>大單會把委託簿「吃穿」好幾檔價位，平均成交價比報價差，叫<strong>市場衝擊</strong>。小型股價差大、衝擊大，這是一種隱藏成本。</p></div>
-  <div><h4>撮合方式</h4><p>台股盤中採<strong>逐筆交易</strong>（2020 年起），開盤與收盤採集合競價。高頻交易者以極快速度掛單與撤單，提供<a class="term" href="25-glossary.html#t2" title="資產能多快、多便宜地換成現金而不必降價求售。現金最高，房地產很低。">流動性</a>並賺取價差。</p></div>
+  <div><h4>撮合方式</h4><p>台股盤中採<strong>逐筆交易</strong>（2020 年起），開盤與收盤採集合競價。高頻交易者以極快速度掛單與撤單，提供<a class="term" href="26-glossary.html#t2" title="資產能多快、多便宜地換成現金而不必降價求售。現金最高，房地產很低。">流動性</a>並賺取價差。</p></div>
 </div>
 
 <h2 id="backtest">回測的七大陷阱</h2>
@@ -115,7 +115,7 @@
 <li><strong>資料探勘／多重檢定：</strong>測試 100 個毫無意義的策略，平均會有 5 個在 95% 水準下「顯著」。學界因此主張新因子的 t 值至少要超過 3。</li>
 <li><strong>過度擬合：</strong>參數調到完美契合過去，卻失去對未來的預測力。參數越多越危險。</li>
 <li><strong>前視偏誤：</strong>用了當時還不知道的資料。例如用 3 月才公布的年報數字，在 1 月做交易決策。</li>
-<li><strong><a class="term" href="25-glossary.html#t116" title="只看到成功留下來的案例，忽略已經消失的失敗者。">倖存者偏差</a>：</strong>只用「現在還存在」的股票回測，忽略了已經下市倒閉的公司，報酬會被高估。</li>
+<li><strong><a class="term" href="26-glossary.html#t116" title="只看到成功留下來的案例，忽略已經消失的失敗者。">倖存者偏差</a>：</strong>只用「現在還存在」的股票回測，忽略了已經下市倒閉的公司，報酬會被高估。</li>
 <li><strong>忽略交易成本：</strong>手續費、交易稅、買賣價差、市場衝擊。高周轉策略的利潤常常全被吃光。</li>
 <li><strong>樣本期間偏誤：</strong>只在特定市場環境（例如長期利率下降的 2010 年代）有效。</li>
 <li><strong>容量限制：</strong>小資金能賺的策略，放大資金後因衝擊成本失效。</li>

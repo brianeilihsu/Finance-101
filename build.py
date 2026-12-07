@@ -70,7 +70,7 @@ FOOT = """
 """
 
 
-GLOSSARY_SRC = "25-glossary.html"
+GLOSSARY_SRC = "26-glossary.html"
 MIN_TERM_LEN = 2
 # text inside these elements is never auto-linked
 SKIP_TAGS = {"a", "h1", "h2", "h3", "h4", "h5", "svg", "script", "style", "button", "summary",
@@ -222,12 +222,42 @@ def build() -> list[Path]:
     return written
 
 
+class TagBalance(HTMLParser):
+    """Report mismatched or unclosed tags in a fragment."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.stack: list[str] = []
+        self.problems: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in VOID_TAGS:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if self.stack and self.stack[-1] == tag:
+            self.stack.pop()
+        else:
+            self.problems.append(f"line {self.getpos()[0]}: </{tag}> does not close <{self.stack[-1] if self.stack else '-'}>")
+
+
+def check_tags() -> list[str]:
+    errors = []
+    for src in sorted(SRC.glob("*.html")):
+        checker = TagBalance()
+        checker.feed(src.read_text(encoding="utf-8"))
+        errors += [f"{src.name}: {msg}" for msg in checker.problems[:3]]
+        if checker.stack:
+            errors.append(f"{src.name}: unclosed <{checker.stack[-1]}>")
+    return errors
+
+
 def check(pages: list[Path]) -> int:
     registered = set()
     for js in ASSETS.glob("widgets-*.js"):
         registered |= set(re.findall(r'F\.register\("([\w-]+)"', js.read_text(encoding="utf-8")))
 
-    errors = []
+    errors = check_tags()
     for page in pages + [ROOT / "index.html"]:
         html = page.read_text(encoding="utf-8")
         for name in re.findall(r'data-widget="([\w-]+)"', html):

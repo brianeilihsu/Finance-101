@@ -101,48 +101,72 @@
       [["calm", "平靜時期"], ["hike", "只有升息"], ["svb", "SVB 劇本"]],
       "calm",
       (k) => {
-        const preset = { calm: [0, 0], hike: [3, 0], svb: [4, 25] }[k];
+        const preset = { calm: [0, 0], hike: [3, 0], svb: [4, 45] }[k];
         hike.set(preset[0]);
         wd.set(preset[1]);
       }
     );
     hike = w.slider({ label: "利率上升幅度", min: 0, max: 5, step: 0.25, value: 0, fmt: (v) => `${v}%` });
     wd = w.slider({ label: "存款被提領比例", min: 0, max: 60, value: 0, fmt: (v) => `${v}%` });
-    const sLoss = w.stat("債券未實現虧損");
-    const sEq = w.stat("股東權益（市價）");
+    const sLoss = w.stat("帳上藏著的未實現虧損");
+    const sBook = w.stat("帳面股東權益");
+    const sMkt = w.stat("市價股東權益");
     const sState = w.stat("銀行狀態");
     const chart = w.chart(240);
-    w.legend([["現金", C.engrave], ["債券（市價）", C.ledger], ["放款", C.gold], ["存款", C.seal], ["股東權益", C.soft]]);
+    w.legend([["現金", C.engrave], ["債券（市價）", C.ledger], ["放款", C.gold], ["存款", C.seal], ["市價股東權益", C.soft]]);
     const note = w.note("");
+    // Balance sheet (億): cash 10, HTM bonds 60 at cost (duration 6), loans 38; deposits 100, equity 8.
+    const CASH = 10;
+    const BOND_COST = 60;
+    const LOANS = 38;
+    const DEPOSITS = 100;
+    const EQUITY = 8;
+    const DURATION = 6;
+    const BOND_FIRE_DISCOUNT = 0.05; // selling a large block quickly
+    const LOAN_FIRE_DISCOUNT = 0.2; // loans are hard to sell in a hurry
     w.onUpdate(() => {
-      const dur = 6;
-      const bondMkt = 60 * Math.max(0, 1 - dur * (hike.value / 100));
-      const loss = 60 - bondMkt;
-      const withdraw = 100 * (wd.value / 100);
-      const cash = 10;
-      const needSell = Math.max(0, withdraw - cash);
-      const bondLeft = Math.max(0, bondMkt - needSell);
-      const shortfall = Math.max(0, needSell - bondMkt);
-      const cashLeft = Math.max(0, cash - withdraw);
-      const deposits = 100 - withdraw;
-      const assets = cashLeft + bondLeft + 38 - shortfall;
-      const equity = assets - deposits;
-      sLoss.set(loss > 0 ? `−${loss.toFixed(1)} 億` : "0 億", loss > 0 ? "down" : "");
-      sEq.set(`${equity.toFixed(1)} 億`, equity > 0 ? "up" : "down");
-      const state = equity <= 0 ? "資不抵債（倒閉）" : shortfall > 0 ? "流動性枯竭" : equity < 4 ? "資本嚴重不足" : "健全";
-      sState.set(state, equity > 4 && shortfall === 0 ? "up" : "down");
+      const bondMkt = BOND_COST * Math.max(0, 1 - DURATION * (hike.value / 100));
+      const withdraw = DEPOSITS * (wd.value / 100);
+      const cashLeft = Math.max(0, CASH - withdraw);
+      let need = Math.max(0, withdraw - CASH);
+      // 1) sell bonds at market minus a fire-sale discount
+      const bondCash = bondMkt * (1 - BOND_FIRE_DISCOUNT);
+      const fBond = bondCash > 0 ? Math.min(1, need / bondCash) : 0;
+      need -= fBond * bondCash;
+      const bondLoss = fBond * (BOND_COST - bondCash); // realized vs. book cost
+      // 2) then sell loans at a steep discount
+      const loanCash = LOANS * (1 - LOAN_FIRE_DISCOUNT);
+      const fLoan = need > 0 ? Math.min(1, need / loanCash) : 0;
+      need -= fLoan * loanCash;
+      const loanLoss = fLoan * LOANS * LOAN_FIRE_DISCOUNT;
+      const shortfall = Math.max(0, need);
+      const hidden = (1 - fBond) * (BOND_COST - bondMkt);
+      const bookEq = EQUITY - bondLoss - loanLoss;
+      const mktEq = bookEq - hidden;
+      sLoss.set(hidden > 0.05 ? `−${hidden.toFixed(1)} 億` : "0 億", hidden > 0.05 ? "down" : "");
+      sBook.set(`${bookEq.toFixed(1)} 億`, bookEq > 0 ? "" : "down");
+      sMkt.set(`${mktEq.toFixed(1)} 億`, mktEq > 0 ? "up" : "down");
+      let state = "健全";
+      if (shortfall > 0) state = "付不出存款：倒閉";
+      else if (bookEq <= 0) state = "帳面資不抵債：倒閉";
+      else if (mktEq <= 0) state = "經濟上已資不抵債（帳面看不出來）";
+      else if (bookEq < 4) state = "資本嚴重不足";
+      sState.set(state, state === "健全" ? "up" : "down");
       F.barChart(chart, {
         bars: [
-          { label: "資產", parts: [{ value: cashLeft, color: C.engrave }, { value: bondLeft, color: C.ledger }, { value: 38 - shortfall, color: C.gold }] },
-          { label: "負債＋權益", parts: [{ value: deposits, color: C.seal }, { value: Math.max(0, equity), color: C.soft }] },
+          { label: "資產（市價）", parts: [{ value: cashLeft, color: C.engrave }, { value: (1 - fBond) * bondMkt, color: C.ledger }, { value: (1 - fLoan) * LOANS, color: C.gold }] },
+          { label: "負債＋權益", parts: [{ value: DEPOSITS - (withdraw - shortfall), color: C.seal }, { value: Math.max(0, mktEq), color: C.soft }] },
         ],
         yMax: 110,
         yFmt: (v) => `${v}億`,
       });
-      note.textContent =
-        loss > 8 && wd.value === 0
-          ? "注意：就算還沒人提款，債券市價虧損已經吃光股東權益——只是會計上被「持有至到期」藏起來。只要一傳開，擠兌就會開始。這正是 2023 年矽谷銀行（SVB）的劇本。"
-          : "提領超過現金時，銀行只能賤賣債券，把「帳面虧損」變成「實際虧損」，於是更多人恐慌提款——這就是擠兌的惡性循環。";
+      if (wd.value === 0 && hidden > EQUITY) {
+        note.textContent = "還沒有人提款，帳面權益仍是 8 億，看起來很健康；但債券的市價虧損已經超過股東權益——經濟上已經資不抵債，只是被「持有至到期」的會計分類藏起來。只要消息傳開，擠兌就會開始。這正是 2023 年矽谷銀行（SVB）的劇本。";
+      } else if (withdraw > CASH) {
+        note.textContent = "提領超過現金時，銀行只能賤賣債券（再不夠就折價賣放款），把藏起來的虧損一次認列，還要額外吃下賤賣折價——帳面權益隨之崩跌，引發更多人提款。這就是擠兌的惡性循環。";
+      } else {
+        note.textContent = "提款在現金準備的範圍內，銀行不必賣資產。試試看先把利率拉高，再增加提領比例。";
+      }
     });
     return w;
   });
@@ -178,7 +202,7 @@
     w.onUpdate(() => {
       const n = yrs.value;
       const gross = path(r.value / 100, n);
-      const net = path((r.value - fee.value) / 100, n);
+      const net = path((1 + r.value / 100) * (1 - fee.value / 100) - 1, n);
       const prin = range(0, n).map((x) => ({ x, y: init.value * 1e4 + monthly.value * 12 * x }));
       const g = gross[gross.length - 1].y;
       const nn = net[net.length - 1].y;
