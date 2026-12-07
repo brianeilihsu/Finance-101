@@ -4,6 +4,12 @@
 
   const PARTS = [
     {
+      title: "序章：出發前的準備",
+      chapters: [
+        { slug: "00-toolkit", title: "讀懂金融的工具箱", blurb: "機會成本、供需、資產負債、百分點、期望值、波動度、多空與槓桿。" },
+      ],
+    },
+    {
       title: "第一部：錢從哪裡來",
       chapters: [
         { slug: "01-money", title: "錢是什麼", blurb: "從以物易物到法幣：貨幣的本質是「信任」與「記帳」。" },
@@ -39,7 +45,41 @@
       title: "第五部：金融的未來",
       chapters: [
         { slug: "13-crypto", title: "加密貨幣與金融科技", blurb: "比特幣、穩定幣、DeFi、CBDC 與支付革命。" },
-        { slug: "14-glossary", title: "名詞速查表", blurb: "所有重要術語，一頁搜尋。" },
+      ],
+    },
+    {
+      title: "第六部：公司理財（進階）",
+      advanced: true,
+      chapters: [
+        { slug: "14-tvm", title: "貨幣的時間價值", blurb: "年金、永續年金、有效年利率：所有財務計算的共同語言。" },
+        { slug: "15-capital-budgeting", title: "資本預算", blurb: "NPV、IRR、增量現金流：公司要不要做這個投資？" },
+        { slug: "16-capital-structure", title: "資本成本與資本結構", blurb: "WACC、MM 定理、稅盾、財務困境與股利政策。" },
+        { slug: "17-statements", title: "財務報表分析", blurb: "應計會計、杜邦分析、比率分析與盈餘品質。" },
+        { slug: "18-valuation", title: "企業評價", blurb: "FCFF／FCFE 折現、終值、乘數法與併購。" },
+      ],
+    },
+    {
+      title: "第七部：投資學（進階）",
+      advanced: true,
+      chapters: [
+        { slug: "19-portfolio", title: "投資組合理論與 CAPM", blurb: "效率前緣、β、夏普比率、因子模型與 APT。" },
+        { slug: "20-fixed-income", title: "固定收益進階", blurb: "即期與遠期利率、凸性、免疫策略與期限結構理論。" },
+        { slug: "21-derivatives", title: "衍生品定價", blurb: "持有成本、買賣權平價、二項樹、Black-Scholes 與希臘字母。" },
+      ],
+    },
+    {
+      title: "第八部：國際財務與風險（進階）",
+      advanced: true,
+      chapters: [
+        { slug: "22-international", title: "國際財務管理", blurb: "利率平價、購買力平價與企業匯率風險管理。" },
+        { slug: "23-risk", title: "金融機構與風險管理", blurb: "VaR、信用風險、巴塞爾資本規範、資產負債管理。" },
+        { slug: "24-empirical", title: "實證金融與計量方法", blurb: "報酬率統計、迴歸、事件研究與回測的陷阱。" },
+      ],
+    },
+    {
+      title: "附錄",
+      chapters: [
+        { slug: "25-glossary", title: "名詞速查表", blurb: "所有重要術語，一頁搜尋。" },
       ],
     },
   ];

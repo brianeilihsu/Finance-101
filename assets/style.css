@@ -379,3 +379,38 @@ dl.gloss .hidden { display: none; }
 /* wide diagrams scroll sideways on small screens instead of shrinking to illegible */
 .diagram.wide { overflow-x: auto; }
 @media (max-width: 760px) { .diagram.wide svg { min-width: 680px; } }
+
+/* ---------- advanced track: formulas, worked examples, exercises ---------- */
+.formula {
+  margin: 22px 0;
+  padding: 14px 18px;
+  background: var(--surface);
+  border-top: 1px solid var(--rule-blue);
+  border-bottom: 1px solid var(--rule-blue);
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", var(--display);
+  font-size: 20px;
+  line-height: 1.7;
+  text-align: center;
+  overflow-x: auto;
+}
+.formula .where { display: block; margin-top: 6px; font-family: var(--sans); font-size: 14px; color: var(--ink-soft); text-align: left; line-height: 1.7; }
+.formula var, p var, li var, td var { font-style: italic; font-family: "Cambria Math", "Times New Roman", serif; }
+
+.worked { border: 1px solid var(--engrave); border-radius: var(--r-sm); margin: 26px 0; background: var(--surface); }
+.worked .worked-title { display: block; padding: 8px 16px; background: var(--engrave); color: var(--surface); font-family: var(--display); font-size: 16px; }
+.worked > div { padding: 12px 18px 4px; }
+.worked ol, .worked ul { margin-bottom: 10px; }
+
+.prereq { font-size: 15px; color: var(--ink-soft); border-left: 3px solid var(--gold); padding: 4px 0 4px 14px; margin: 0 0 24px; }
+
+.exercises { counter-reset: ex; margin: 26px 0; }
+.exercise { border-top: 1px solid var(--rule); padding: 14px 0 8px; }
+.exercise .ex-q { counter-increment: ex; }
+.exercise .ex-q::before { content: "練習 " counter(ex) "　"; font-family: var(--display); color: var(--seal); }
+.exercise details { margin-top: 8px; }
+.exercise summary { cursor: pointer; color: var(--ledger); font-size: 15px; width: fit-content; }
+.exercise summary:hover { color: var(--seal); }
+.exercise details > div { margin-top: 8px; padding: 12px 16px; background: var(--surface); border-left: 3px solid var(--engrave); font-size: 15.5px; }
+.exercise details > div > :last-child { margin-bottom: 0; }
+
+.course-map td:first-child { white-space: nowrap; font-family: var(--display); }

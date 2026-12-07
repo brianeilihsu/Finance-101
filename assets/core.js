@@ -302,6 +302,78 @@
     });
   };
 
+  /**
+   * Scatter plot with optional fitted line.
+   * @param {SVGSVGElement} svg
+   * @param {{points:{x:number,y:number}[], line?:{a:number,b:number,color?:string}, color?:string, xFmt?:(n:number)=>string, yFmt?:(n:number)=>string}} cfg
+   */
+  F.scatterChart = (svg, cfg) => {
+    const { points, line, color = F.C.ledger, xFmt = String, yFmt = String } = cfg;
+    const f = frame(svg, { l: 62, r: 16, t: 14, b: 26 });
+    const xs = points.map((p) => p.x);
+    const ys = points.map((p) => p.y);
+    const pad = (lo, hi) => [lo - (hi - lo) * 0.05, hi + (hi - lo) * 0.05];
+    const [xMin, xMax] = pad(Math.min(...xs), Math.max(...xs));
+    const [yMin, yMax] = pad(Math.min(...ys), Math.max(...ys));
+    const sx = (v) => f.x0 + ((v - xMin) / (xMax - xMin || 1)) * (f.x1 - f.x0);
+    const sy = drawYAxis(svg, f, yMin, yMax, yFmt, 4);
+    const xStep = niceStep(xMax - xMin, 6);
+    for (let v = Math.ceil(xMin / xStep) * xStep; v <= xMax + 1e-9; v += xStep) {
+      const t = F.svgEl("text", { x: sx(v), y: f.y0 + 17, "text-anchor": "middle" });
+      t.textContent = xFmt(v);
+      svg.appendChild(t);
+    }
+    points.forEach((p) => svg.appendChild(F.svgEl("circle", { cx: sx(p.x), cy: sy(p.y), r: 3, style: `fill:${color};opacity:.55` })));
+    if (line) {
+      const clip = addClip(svg, f);
+      svg.appendChild(
+        F.svgEl("line", {
+          x1: sx(xMin), y1: sy(line.a + line.b * xMin), x2: sx(xMax), y2: sy(line.a + line.b * xMax),
+          "clip-path": clip, style: `stroke:${line.color || F.C.seal};stroke-width:2.2`,
+        })
+      );
+    }
+  };
+
+  /* ---------- math helpers ---------- */
+  F.math = {
+    normPdf: (x) => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI),
+    // Abramowitz–Stegun 7.1.26 approximation, abs error < 7.5e-8
+    normCdf: (x) => {
+      const t = 1 / (1 + 0.2316419 * Math.abs(x));
+      const d = 0.3989423 * Math.exp((-x * x) / 2);
+      const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return x > 0 ? 1 - p : p;
+    },
+    // inverse normal CDF (Acklam), good to ~1e-9 for 0<p<1
+    normInv: (p) => {
+      const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+      const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+      const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+      const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+      const lo = 0.02425;
+      if (p < lo) {
+        const q = Math.sqrt(-2 * Math.log(p));
+        return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+      }
+      if (p > 1 - lo) return -F.math.normInv(1 - p);
+      const q = p - 0.5;
+      const r = q * q;
+      return ((((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q) / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+    },
+    // deterministic PRNG so simulated data is stable between renders
+    rng: (seed) => {
+      let s = seed >>> 0;
+      return () => {
+        s = (s + 0x6d2b79f5) >>> 0;
+        let t = s;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    },
+  };
+
   /* ---------- quiz (markup-driven) ---------- */
   const initQuiz = (root) => {
     root.classList.add("widget", "quiz");

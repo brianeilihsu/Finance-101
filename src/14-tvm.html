@@ -1,0 +1,132 @@
+<!-- title: 貨幣的時間價值 -->
+<!-- part: 第六部：公司理財（進階） -->
+<!-- desc: 終值、現值、年金、永續年金、成長年金、有效年利率、名目與實質利率：所有財務計算的共同語言，附練習題詳解。 -->
+<p class="prereq">進階篇 ・ 建議先讀：第 0 章（工具箱）、第 4 章（利率與債券）。需要的數學：次方與分數。</p>
+<p class="lede">大學財務管理課的第一個月，幾乎都在教這一章。原因很簡單：債券定價、股票估值、資本預算、房貸、退休規劃、保險精算——全都只是把同一組公式套在不同的現金流上。學會這一章，你就學會了金融的「文法」。</p>
+
+<div class="box tldr"><span class="box-title">一句話版本</span>
+<p>不同時間點的錢不能直接相加。要比較，就必須先用利率把它們「搬」到同一個時間點：往未來搬叫<strong>複利（求終值）</strong>，往現在搬叫<strong>折現（求現值）</strong>。年金、永續年金只是「很多筆錢一起搬」的捷徑公式。</p></div>
+
+<div data-toc></div>
+
+<h2 id="timeline">畫出時間軸</h2>
+<p>專業人士解任何財務問題的第一步，都是畫時間軸：標出每一筆現金流發生在哪個時間點、是流入（＋）還是流出（−）。</p>
+<figure class="diagram">
+<svg viewBox="0 0 640 140" role="img" aria-label="現金流時間軸範例：第 0 期支出 100，第 1 到 3 期各收入 40">
+  <line x1="40" y1="70" x2="600" y2="70" style="stroke:var(--ink);stroke-width:1.5"/>
+  <g>
+    <line x1="80" y1="62" x2="80" y2="78" style="stroke:var(--ink)"/><text x="80" y="100" text-anchor="middle">0（今天）</text>
+    <line x1="240" y1="62" x2="240" y2="78" style="stroke:var(--ink)"/><text x="240" y="100" text-anchor="middle">1</text>
+    <line x1="400" y1="62" x2="400" y2="78" style="stroke:var(--ink)"/><text x="400" y="100" text-anchor="middle">2</text>
+    <line x1="560" y1="62" x2="560" y2="78" style="stroke:var(--ink)"/><text x="560" y="100" text-anchor="middle">3</text>
+  </g>
+  <text x="80" y="45" text-anchor="middle" style="fill:var(--seal)">−100</text>
+  <text x="240" y="45" text-anchor="middle" style="fill:var(--engrave)">＋40</text>
+  <text x="400" y="45" text-anchor="middle" style="fill:var(--engrave)">＋40</text>
+  <text x="560" y="45" text-anchor="middle" style="fill:var(--engrave)">＋40</text>
+  <text x="600" y="128" text-anchor="end" class="soft">期數（年）</text>
+</svg>
+<figcaption>時間 0 ＝ 今天，時間 1 ＝ 第一期期末。慣例是現金流發生在每期「期末」，除非另有說明。</figcaption>
+</figure>
+
+<h2 id="fv-pv">終值與現值</h2>
+<div class="formula">FV ＝ PV × (1 ＋ r)<sup>n</sup>　　　PV ＝ FV ÷ (1 ＋ r)<sup>n</sup>
+<span class="where"><var>PV</var>：現值（今天的價值）　<var>FV</var>：終值（n 期後的價值）　<var>r</var>：每期利率　<var>n</var>：期數。<br>(1 ＋ r)<sup>n</sup> 叫「複利因子」，1 ÷ (1 ＋ r)<sup>n</sup> 叫「折現因子」。</span></div>
+
+<div class="worked"><span class="worked-title">例題 14-1</span><div>
+<p>(a) 100 萬存 10 年，年利率 5%，到期有多少？(b) 10 年後的 100 萬，以 5% 折現，今天值多少？</p>
+<ol>
+<li>(a) FV ＝ 100 × 1.05<sup>10</sup> ＝ 100 × 1.6289 ＝ <strong>162.89 萬</strong>。</li>
+<li>(b) PV ＝ 100 ÷ 1.6289 ＝ <strong>61.39 萬</strong>。</li>
+</ol>
+<p>兩題是同一件事的兩個方向：今天的 61.39 萬和 10 年後的 100 萬，在 5% 的利率下是「等值」的。</p>
+</div></div>
+
+<h3>多筆現金流：逐筆搬動、再相加</h3>
+<p>現值具有「可加性」：多筆現金流的現值，等於各筆現值的加總。所以任何複雜的現金流，都可以拆成一筆一筆處理：</p>
+<div class="formula">PV ＝ CF<sub>1</sub> ÷ (1＋r) ＋ CF<sub>2</sub> ÷ (1＋r)<sup>2</sup> ＋ … ＋ CF<sub>n</sub> ÷ (1＋r)<sup>n</sup></div>
+<p>這條式子就是第 4 章的債券定價、第 5 章的股票估值、第 15 章的 NPV 的共同骨架。</p>
+
+<h2 id="annuity">年金：固定金額、固定間隔</h2>
+<p>每期金額相同、間隔相同的一串現金流叫<strong>年金</strong>（annuity），例如房貸月付金、債券票息、退休金月領。逐筆加總太累，於是有了公式：</p>
+<div class="formula">年金現值 PV ＝ C × [1 − (1＋r)<sup>−n</sup>] ÷ r
+<br>年金終值 FV ＝ C × [(1＋r)<sup>n</sup> − 1] ÷ r
+<span class="where"><var>C</var>：每期金額。這是「期末年金」（每期期末付款）。若每期「期初」付款（例如房租、保費），叫<strong>期初年金</strong>，把上面的結果再乘以 (1＋r) 即可。</span></div>
+
+<div data-widget="annuity"></div>
+
+<div class="worked"><span class="worked-title">例題 14-2：房貸月付金</span><div>
+<p>貸款 1,000 萬、年利率 2.2%、30 年、每月本息平均攤還，每月要繳多少？</p>
+<ol>
+<li>換成月：每期利率 r ＝ 2.2% ÷ 12 ＝ 0.1833%，期數 n ＝ 360。</li>
+<li>貸款金額就是「未來 360 期月付金」的現值：1,000 萬 ＝ C × [1 − (1.001833)<sup>−360</sup>] ÷ 0.001833。</li>
+<li>解出 C ＝ <strong>37,970 元</strong>。總共繳 37,970 × 360 ＝ 1,366.9 萬，其中利息約 367 萬。</li>
+</ol>
+<p>第 10 章的貸款模擬器，背後就是這條公式。</p>
+</div></div>
+
+<h2 id="perpetuity">永續年金與成長型年金</h2>
+<p>當年金的期數 n 趨近無限大，(1＋r)<sup>−n</sup> 趨近 0，公式簡化成：</p>
+<div class="formula">永續年金 PV ＝ C ÷ r　　　成長型永續年金 PV ＝ C<sub>1</sub> ÷ (r − g)
+<span class="where"><var>g</var>：現金流每期成長率（必須 g &lt; r）。<var>C<sub>1</sub></var>：下一期（第 1 期）的現金流，不是今天的。</span></div>
+<p>第二條就是第 5 章的<strong>高登成長模型</strong>，也是第 18 章 DCF 計算「終值」的公式。永續年金看似抽象，但英國政府真的發行過沒有到期日的永續公債（consol），至今仍有許多銀行發行永續債。</p>
+<div class="formula">成長型年金（有限期）PV ＝ C<sub>1</sub> ÷ (r − g) × [1 − ((1＋g) ÷ (1＋r))<sup>n</sup>]</div>
+<div class="worked"><span class="worked-title">例題 14-3</span><div>
+<p>一間店面每年租金淨收入 3 萬（明年起），預期永續，折現率 5%：價值 ＝ 3 ÷ 0.05 ＝ <strong>60 萬</strong>。如果租金每年成長 2%：價值 ＝ 3 ÷ (0.05 − 0.02) ＝ <strong>100 萬</strong>。一個 2% 的成長假設，讓價值增加了 67%——這就是為什麼估值對成長率如此敏感。</p>
+</div></div>
+
+<h2 id="ear">名目利率、有效利率與連續複利</h2>
+<p>銀行標示的「年利率」通常是<strong>名目年利率（APR）</strong>：每期利率 × 每年期數。但如果一年計息多次，利息會再生利息，實際一年的報酬會更高，叫<strong>有效年利率（EAR）</strong>。</p>
+<div class="formula">EAR ＝ (1 ＋ APR ÷ m)<sup>m</sup> − 1　　　連續複利：EAR ＝ e<sup>APR</sup> − 1
+<span class="where"><var>m</var>：每年計息次數。e ≈ 2.71828。連續複利在衍生品定價（第 21 章）中是標準慣例。</span></div>
+
+<div data-widget="ear"></div>
+
+<h2 id="real">名目與實質：精確版的費雪方程式</h2>
+<p>第 0 章用了近似式「實質 ≈ 名目 − 通膨」。精確版本是：</p>
+<div class="formula">(1 ＋ 名目利率) ＝ (1 ＋ 實質利率) × (1 ＋ 通膨率)</div>
+<p>名目 5%、通膨 2%：實質 ＝ 1.05 ÷ 1.02 − 1 ＝ 2.94%（近似式給 3%）。通膨低時差距很小，高通膨時差距很大。<strong>一致性原則：</strong>名目現金流用名目利率折現，實質現金流用實質利率折現，絕不能混用——這是財務分析最常見的錯誤之一。</p>
+
+<h2 id="solve-r">反過來解：隱含報酬率</h2>
+<p>很多實務問題是「已知現金流，反推報酬率」。例如儲蓄險：</p>
+<div class="worked"><span class="worked-title">例題 14-4：儲蓄險的真實報酬</span><div>
+<p>一張儲蓄險：每年年初繳 10 萬、繳 6 年（共 60 萬），第 10 年底領回 65 萬。業務員說「總共多領 5 萬，報酬 8.3%」。真實的年化報酬率是多少？</p>
+<ol>
+<li>時間軸：時間 0～5 各 −10 萬，時間 10 為 ＋65 萬。</li>
+<li>找一個 r，使所有現金流的現值加總等於 0。這要用試誤法或試算表的 IRR 函數。</li>
+<li>解得 r ≈ <strong>1.07%</strong>。</li>
+</ol>
+<p>「8.3%」是 10 年的累積報酬，而且把每一筆錢都當成從第一天就投入。換算成年化報酬，只比定存略高，還鎖住 10 年、提前解約要虧本金。這就是學會 TVM 之後，你再也不會被這種話術騙到的原因。</p>
+</div></div>
+
+<h2 id="exercises">練習題</h2>
+<div class="exercises">
+<div class="exercise"><p class="ex-q">每月存 1 萬元、年報酬 6%（以每月 0.5% 計），30 年後有多少錢？</p>
+<details><summary>看詳解</summary><div><p>月年金終值：FV ＝ 10,000 × [(1.005)<sup>360</sup> − 1] ÷ 0.005 ＝ 10,000 × 1,004.5 ≈ <strong>1,004.5 萬</strong>。本金只投入 360 萬，其餘約 645 萬是複利的貢獻。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">退休後每年需要 60 萬生活費（年底提領）、預計 25 年、資產報酬 4%。退休當天需要準備多少？</p>
+<details><summary>看詳解</summary><div><p>年金現值：PV ＝ 60 × [1 − 1.04<sup>−25</sup>] ÷ 0.04 ＝ 60 × 15.622 ≈ <strong>937 萬</strong>。（若考慮通膨讓生活費每年成長，要改用成長型年金公式，金額會更高。）</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">卡債的名目年利率 15%、每月計息，有效年利率是多少？</p>
+<details><summary>看詳解</summary><div><p>EAR ＝ (1 ＋ 0.15 ÷ 12)<sup>12</sup> − 1 ＝ 1.0125<sup>12</sup> − 1 ≈ <strong>16.08%</strong>。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">一份退休金第一年領 50 萬，之後每年隨通膨成長 3%，共領 30 年，折現率 6%。現值是多少？</p>
+<details><summary>看詳解</summary><div><p>成長型年金：PV ＝ 50 ÷ (0.06 − 0.03) × [1 − (1.03 ÷ 1.06)<sup>30</sup>] ＝ 1,666.7 × 0.5774 ≈ <strong>962 萬</strong>。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">想在 30 年後累積 1,500 萬，年報酬 6%（每月 0.5%），每月要存多少？</p>
+<details><summary>看詳解</summary><div><p>由年金終值反推 C：C ＝ FV × r ÷ [(1＋r)<sup>n</sup> − 1] ＝ 15,000,000 × 0.005 ÷ 5.0226 ≈ <strong>14,933 元</strong>。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">為什麼「每年 12 萬、共 20 年」的期初年金，價值比期末年金高？在 4% 下各值多少？</p>
+<details><summary>看詳解</summary><div><p>期初年金每一筆都早一期拿到，少折現一期。期末年金 PV ＝ 12 × 13.590 ＝ 163.08 萬；期初年金 ＝ 163.08 × 1.04 ＝ <strong>169.61 萬</strong>。</p></div></details></div>
+</div>
+
+<section class="takeaways"><span class="seal" aria-hidden="true">要</span>
+<h3>本章重點</h3>
+<ol>
+<li>不同時間點的錢必須先折算到同一時點才能比較；先畫時間軸。</li>
+<li>FV ＝ PV(1＋r)<sup>n</sup>；現值可以逐筆加總。</li>
+<li>年金、永續年金、成長型永續年金是加總的捷徑；C<sub>1</sub>÷(r−g) 會在估值中反覆出現。</li>
+<li>比較利率要用有效年利率；名目與實質現金流要用對應的利率折現。</li>
+<li>已知現金流反推報酬率（IRR）是看穿金融商品話術的關鍵技能。</li>
+</ol>
+</section>

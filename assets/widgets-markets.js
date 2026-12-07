@@ -81,11 +81,11 @@
     const w = F.widget(root, {
       title: "如果你是央行總裁：泰勒法則",
       tag: "第 3 章",
-      sub: "泰勒法則是央行訂利率的經驗公式：建議利率 = 中性實質利率 + 通膨 + 0.5 ×（通膨 − 目標）+ 0.5 × 產出缺口。真實央行不會照抄，但大方向常常吻合。",
+      sub: "泰勒法則是央行訂利率的經驗公式：建議利率 = 中性實質利率 + 通膨 + 0.5 ×（通膨 − 目標 2%）+ 0.5 × 產出缺口。通膨高於目標、或經濟過熱，就該升息；反之降息。真實央行不會照抄，但大方向常常吻合。",
     });
     const pi = w.slider({ label: "目前通膨率", min: -2, max: 10, step: 0.1, value: 3, fmt: (v) => `${v.toFixed(1)}%` });
-    const gap = w.slider({ label: "產出缺口（經濟過熱為正）", min: -6, max: 4, step: 0.1, value: 0, fmt: (v) => `${v.toFixed(1)}%` });
-    const rstar = w.slider({ label: "中性實質利率 r*", min: 0, max: 3, step: 0.1, value: 0.8, fmt: (v) => `${v.toFixed(1)}%` });
+    const gap = w.slider({ label: "產出缺口（+2% = 經濟比正常水準熱 2%）", min: -6, max: 4, step: 0.1, value: 0, fmt: (v) => `${v.toFixed(1)}%` });
+    const rstar = w.slider({ label: "中性實質利率 r*（不踩油門也不踩煞車）", min: 0, max: 3, step: 0.1, value: 0.8, fmt: (v) => `${v.toFixed(1)}%` });
     const target = 2;
     const sRate = w.stat("建議政策利率");
     const sReal = w.stat("隱含實質利率");
@@ -140,7 +140,8 @@
     const years = w.slider({ label: "剩餘年期", min: 1, max: 30, value: 10, fmt: (v) => `${v} 年` });
     const y = w.slider({ label: "市場殖利率", min: 0, max: 12, step: 0.1, value: 4, fmt: (v) => `${v.toFixed(1)}%` });
     const sPrice = w.stat("債券價格");
-    const sDur = w.stat("存續期間");
+    const sDur = w.stat("麥考利存續期間");
+    const sMod = w.stat("修正存續期間");
     const sShock = w.stat("殖利率 +1% 時");
     const chart = w.chart(230);
     w.legend([["這張債券", C.engrave], ["同票息 2 年期債券", C.ledger]]);
@@ -151,6 +152,7 @@
       const PAR_TOLERANCE = 0.005;
       sPrice.set(fmt.dec(p, 2), p > 100 + PAR_TOLERANCE ? "up" : p < 100 - PAR_TOLERANCE ? "down" : "");
       sDur.set(`${dMac.toFixed(1)} 年`);
+      sMod.set(`${(dMac / (1 + y.value / 100)).toFixed(1)}`);
       sShock.set(fmt.signedPct(p2 / p - 1), "down");
       const xs = range(0, 12, 0.2);
       F.lineChart(chart, {
@@ -200,7 +202,7 @@
   /* Ch5 — Gordon growth valuation */
   F.register("valuation", (root) => {
     const w = F.widget(root, {
-      title: "一張股票值多少？（股利折現模型）",
+      title: "一張股票值多少？（高登成長模型）",
       tag: "第 5 章",
       sub: "股價 ≈ 明年股利 ÷（要求報酬率 − 長期成長率）。這個公式很粗糙，但它揭露一件事：估值對「成長率」和「利率」超級敏感。",
     });
@@ -285,7 +287,7 @@
       shortCall: { name: "賣出買權", f: (S, K, p) => p - Math.max(S - K, 0), text: "收權利金，但若大漲要賠到無上限。很多人「穩穩收租」直到某天一次賠光。" },
       shortPut: { name: "賣出賣權", f: (S, K, p) => p - Math.max(K - S, 0), text: "收權利金，承諾跌破 K 時用 K 價接貨。平常小賺，崩盤時大賠——「在壓路機前撿銅板」。" },
     };
-    const w = F.widget(root, { title: "選擇權到期損益圖", tag: "第 6 章", sub: "履約價 K、權利金 p。橫軸是到期時標的價格，縱軸是每單位損益。" });
+    const w = F.widget(root, { title: "選擇權到期損益圖", tag: "第 6 章", sub: "假設標的現在價格是 100。履約價 K、權利金 p；橫軸是到期時的標的價格，縱軸是每單位損益。買方付權利金取得權利，賣方收權利金承擔義務——兩者的損益剛好相反。" });
     const pick = w.buttons(Object.entries(kinds).map(([k, v]) => [k, v.name]), "longCall");
     const K = w.slider({ label: "履約價 K", min: 80, max: 120, value: 100 });
     const p = w.slider({ label: "權利金 p", min: 1, max: 15, step: 0.5, value: 5 });

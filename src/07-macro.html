@@ -99,6 +99,8 @@
   <div><h4>落後指標</h4><ul><li>失業率</li><li>CPI</li><li>企業放款餘額</li></ul></div>
 </div>
 
+<p>PMI 為什麼以 50 為榮枯線？因為它是一份問卷：每月詢問企業的採購經理，新訂單、生產、雇用等項目比上個月「變好、持平、還是變差」。指數 ＝ 回答變好的比例 ＋ 一半回答持平的比例。所以 50 代表變好與變差的人一樣多；高於 50 表示擴張，低於 50 表示收縮。</p>
+
 <div class="box tw"><span class="box-title">台灣景氣對策信號（景氣燈號）</span>
 <p>國家發展委員會每月公布，綜合 9 項指標（包括貨幣總計數 M1B、股價指數、工業生產、出口、製造業銷售等）打分數：</p>
 <div class="table-wrap"><table>
@@ -111,6 +113,40 @@
 <tr><td style="color:var(--ledger)">● 藍燈</td><td class="num">9–16</td><td>景氣低迷</td></tr>
 </tbody></table></div>
 <p>台股有一句流傳很久的口訣：「藍燈買股票、紅燈賣股票」。這反映了市場領先經濟的特性，但並非每次都準確，只能當參考。</p></div>
+
+<h2 id="models">三個最基本的總經模型</h2>
+<p>前面的指標告訴你「經濟現在怎樣」；模型則告訴你「為什麼會這樣」。大學總體經濟學的起點是這三個：</p>
+<h3>1. 費雪方程式：名目利率的組成</h3>
+<div class="formula">名目利率 ≈ 實質利率 ＋ 預期通膨</div>
+<p>如果大家預期通膨會從 2% 升到 5%，在實質報酬不變的前提下，名目利率也得上升約 3 個百分點。這解釋了為什麼通膨預期失控時，長期利率會一路飆升。</p>
+<h3>2. 貨幣數量學說：錢太多會怎樣</h3>
+<div class="formula">M × V ＝ P × Y
+<span class="where">M：貨幣數量　V：貨幣流通速度（一元一年被花幾次）　P：物價水準　Y：實質產出</span></div>
+<p>這是一個恆等式：全社會花掉的錢（M×V）一定等於買到的東西的總價值（P×Y）。如果 V 和 Y 變動不大，M 增加就會反映在 P 上升——這就是「錢印太多會通膨」的邏輯。但 2008 年後 M 大增、通膨卻沒上來，因為 V 大幅下降（錢被囤在銀行體系裡沒有花出去）。</p>
+<h3>3. 總需求–總供給（AD–AS）：區分兩種衝擊</h3>
+<figure class="diagram">
+<svg viewBox="0 0 640 300" role="img" aria-label="總需求總供給圖：需求衝擊讓物價與產出同向移動，供給衝擊讓物價與產出反向移動">
+  <line x1="60" y1="270" x2="600" y2="270" class="edge"/>
+  <line x1="60" y1="270" x2="60" y2="20" class="edge"/>
+  <text x="600" y="290" text-anchor="end" class="soft">實質產出 Y</text>
+  <text x="68" y="30" class="soft">物價 P</text>
+  <path d="M120 60 L 520 250" style="stroke:var(--engrave);stroke-width:2.5;fill:none"/>
+  <path d="M190 40 L 590 230" style="stroke:var(--engrave);stroke-width:2;fill:none;stroke-dasharray:6 5"/>
+  <text x="520" y="245" text-anchor="end" style="fill:var(--engrave)">AD</text>
+  <text x="560" y="205" style="fill:var(--engrave)">AD′（需求增加）</text>
+  <path d="M120 250 L 520 60" style="stroke:var(--seal);stroke-width:2.5;fill:none"/>
+  <path d="M60 210 L 440 30" style="stroke:var(--seal);stroke-width:2;fill:none;stroke-dasharray:6 5"/>
+  <text x="525" y="60" style="fill:var(--seal)">AS</text>
+  <text x="300" y="40" style="fill:var(--seal)">AS′（供給衝擊）</text>
+  <circle cx="320" cy="155" r="5" style="fill:var(--ink)"/>
+  <text x="330" y="175" class="soft">原本的均衡</text>
+</svg>
+<figcaption>AD：物價越低，大家買得越多。AS：物價越高，企業越願意生產。兩線交點決定物價與產出。</figcaption>
+</figure>
+<div class="cols">
+  <div><h4>需求衝擊（AD 移動）</h4><p>例如政府發錢、降息、股市大漲。AD 右移後，<strong>產出與物價一起上升</strong>。對策很清楚：太熱就升息。</p></div>
+  <div><h4>供給衝擊（AS 移動）</h4><p>例如油價暴漲、疫情導致供應鏈中斷。AS 左移後，<strong>物價上升、產出卻下降</strong>——這就是停滯性通膨，也是央行最難處理的局面。</p></div>
+</div>
 
 <h2 id="fiscal">財政政策：政府的那隻手</h2>
 <p>除了央行的貨幣政策，政府也可以用<strong>財政政策</strong>影響經濟：增加支出、減稅（擴張性）或減少支出、加稅（緊縮性）。</p>

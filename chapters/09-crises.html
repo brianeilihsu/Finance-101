@@ -14,6 +14,8 @@
 <script src="../assets/core.js" defer></script>
 <script src="../assets/widgets-markets.js" defer></script>
 <script src="../assets/widgets-life.js" defer></script>
+<script src="../assets/widgets-corporate.js" defer></script>
+<script src="../assets/widgets-quant.js" defer></script>
 </head>
 <body>
 <main>
@@ -52,7 +54,7 @@
 <h2 id="timeline">四百年危機年表</h2>
 <div class="timeline">
   <div class="ev"><div class="yr">1637</div><h4>荷蘭鬱金香狂熱</h4><p>稀有鬱金香球根的期貨合約價格飆到一棟房子的價格，然後在幾週內崩盤。實際經濟影響可能被誇大了，但它成為投機泡沫的代名詞。</p></div>
-  <div class="ev"><div class="yr">1720</div><h4>英國南海泡沫</h4><p>南海公司以承接國債換取貿易特權，股價一年內漲近十倍後崩盤。牛頓也在其中虧了一大筆，留下名言：「我能計算天體的運行，卻無法計算人類的瘋狂。」</p></div>
+  <div class="ev"><div class="yr">1720</div><h4>英國南海泡沫</h4><p>南海公司以承接國債換取貿易特權，股價一年內漲近十倍後崩盤。牛頓也在其中虧了一大筆，據傳他說過：「我能計算天體的運行，卻無法計算人類的瘋狂。」</p></div>
   <div class="ev big"><div class="yr">1929</div><h4>華爾街股災與大蕭條</h4><p>美國股市用融資（保證金只要一成）瘋狂上漲後崩盤，引發銀行擠兌潮，數千家銀行倒閉，失業率升到 25%。</p></div>
   <div class="ev"><div class="yr">1987</div><h4>黑色星期一</h4><p>道瓊指數單日暴跌 22.6%，至今仍是史上最大單日跌幅。電腦程式化交易的「投資組合保險」加劇了拋售。</p></div>
   <div class="ev"><div class="yr">1989–1990</div><h4>日本泡沫破裂</h4><p>日經指數 1989 年底見頂 38,915 點，之後一路下跌，直到 2024 年才重回高點——等了 34 年。地產泡沫破裂後，銀行背負大量壞帳，日本陷入「失落的三十年」。</p></div>
@@ -63,7 +65,7 @@
   <div class="ev big"><div class="yr">2007–2009</div><h4>全球金融海嘯</h4><p>美國次級房貸崩潰，雷曼兄弟倒閉，全球金融體系瀕臨癱瘓。大蕭條以來最嚴重的危機。</p></div>
   <div class="ev"><div class="yr">2010–2012</div><h4>歐債危機</h4><p>希臘、愛爾蘭、葡萄牙、西班牙、義大利公債被市場拋售，歐元一度被認為可能解體，直到德拉吉「不惜一切代價」。</p></div>
   <div class="ev"><div class="yr">2020</div><h4>新冠疫情崩盤</h4><p>S&amp;P 500 在一個多月內跌約 34%，連美國公債市場都一度失靈。聯準會無限量 QE，市場以史上最快速度反彈。</p></div>
-  <div class="ev"><div class="yr">2022</div><h4>加密貨幣寒冬與英國退休金危機</h4><p>Terra/Luna 崩盤、FTX 倒閉；英國減稅預算引發公債暴跌，退休基金的槓桿策略爆倉，英國央行緊急進場。</p></div>
+  <div class="ev"><div class="yr">2022</div><h4>加密貨幣寒冬與英國退休金危機</h4><p>Terra/Luna 崩盤、FTX 倒閉；英國政府宣布大規模舉債減稅，英國公債暴跌。許多退休基金採用「負債驅動投資」（LDI）策略，用衍生品槓桿持有長天期公債；債價暴跌觸發追繳保證金，基金被迫賣出更多公債籌錢，債價跌得更深，英國央行只好緊急進場買債止血。</p></div>
   <div class="ev big"><div class="yr">2023</div><h4>矽谷銀行與瑞士信貸</h4><p>美國第 16 大銀行在 48 小時內倒閉；百年老店瑞士信貸被瑞銀併購。</p></div>
 </div>
 
@@ -147,6 +149,29 @@
 <li><strong>影子銀行擠兌：</strong>投資銀行靠隔夜附買回市場借短期資金，抵押品就是這些房貸證券。當抵押品價值受到質疑，資金瞬間被抽走。</li>
 <li><strong>大到不能倒：</strong>政府救了貝爾斯登、AIG、房利美與房地美，卻讓雷曼倒閉。雷曼倒閉引發的混亂讓政府確信：某些機構真的大到不能倒——這又製造了新的道德風險。</li>
 </ul>
+<figure class="diagram">
+<svg viewBox="0 0 680 300" role="img" aria-label="證券化分券瀑布圖：損失由最底層的權益層先吸收，再到中間層，最後才到優先層">
+  <rect x="30" y="40" width="160" height="220" rx="4" class="node"/>
+  <text x="110" y="140" text-anchor="middle">一籃子房貸</text>
+  <text x="110" y="160" text-anchor="middle" class="soft">幾千筆，共 100 億</text>
+  <path d="M190 150 H 250" class="edge"/>
+  <rect x="250" y="40" width="180" height="140" rx="2" class="n-ledger"/>
+  <text x="340" y="104" text-anchor="middle">優先層 70 億</text>
+  <text x="340" y="124" text-anchor="middle" class="soft">利率最低，評等 AAA</text>
+  <rect x="250" y="184" width="180" height="40" rx="2" class="n-gold"/>
+  <text x="340" y="209" text-anchor="middle">中間層 20 億（BBB）</text>
+  <rect x="250" y="228" width="180" height="32" rx="2" class="n-seal"/>
+  <text x="340" y="249" text-anchor="middle">權益層 10 億</text>
+  <text x="450" y="68">收到的房貸本息：</text>
+  <text x="450" y="88" class="soft">由上往下依序分配</text>
+  <text x="450" y="200">發生的違約損失：</text>
+  <text x="450" y="220" class="soft">由下往上依序吸收</text>
+  <path d="M455 240 C 470 160, 470 120, 455 96" style="stroke:var(--seal);stroke-width:2;fill:none;stroke-dasharray:5 4"/>
+</svg>
+<figcaption>分券（tranche）：同一池房貸切成風險不同的幾層。只要損失不超過 10%，優先層就毫髮無傷，所以拿到 AAA。</figcaption>
+</figure>
+<p>分券的邏輯在「房貸違約彼此獨立」時是成立的：各地房價有漲有跌，總損失很少超過 10%。但 2007 年起<strong>全美房價同時下跌</strong>，違約大量同時發生，損失一路吃穿權益層、中間層，連 AAA 的優先層都受傷。更糟的是 CDO：它把很多池房貸的「中間層」再收集起來重新切一次，又切出大量 AAA。底層資產一出事，這些層層包裝的證券就一起崩潰。</p>
+
 <div class="box tw"><span class="box-title">台灣的連動債風暴</span>
 <p>2008 年許多台灣民眾透過銀行理專購買「連動債」，其中不少與雷曼兄弟相關，被包裝成「保本」「穩健配息」。雷曼倒閉後投資人血本無歸，引發大規模申訴與抗爭。這是台灣金融消費者保護的重要轉折點，之後才有了《金融消費者保護法》（2011 年）與金融評議中心。<strong>教訓：任何你看不懂的商品，都不要買。</strong></p></div>
 
@@ -156,7 +181,10 @@
 
 <h2 id="svb">深入解剖：2023 年矽谷銀行</h2>
 <p>矽谷銀行（SVB）的客戶多是科技新創公司。2020–2021 年新創募資熱潮，存款暴增；SVB 把大量存款拿去買<strong>長天期美國公債與房貸證券</strong>——信用風險極低，但利率風險極高。</p>
-<p>2022 年聯準會急升息，這些債券市價大跌，未實現虧損超過股東權益。同時新創募資轉冷，開始提領存款。SVB 被迫賣債、認列虧損並宣布增資，消息在科技圈的群組裡瘋傳，<strong>一天之內被要求提領超過 400 億美元</strong>——這是數位時代的擠兌速度。2023 年 3 月 10 日，SVB 被監管機關接管。</p>
+<p>2022 年聯準會急升息，這些債券市價大跌，未實現虧損超過股東權益。</p>
+<div class="box insight"><span class="box-title">「持有至到期」與「未實現虧損」</span>
+<p>銀行買進債券時要分類。歸為「持有至到期」的債券，帳上按買進成本記錄，市價下跌不會反映在損益和資本上——這部分的跌價叫<strong>未實現虧損</strong>（還沒賣掉，所以虧損還沒「實現」）。只要真的能一直持有到期，就能領回面額，虧損不會真的發生。但如果被迫在到期前賣掉，帳上藏著的虧損就會一次<strong>認列</strong>。SVB 的問題在於：存款戶隨時可以把錢領走，所以「一直持有到期」這個前提根本靠不住。</p></div>
+<p>同時新創募資轉冷，開始提領存款。SVB 被迫賣債、認列虧損並宣布增資，消息在科技圈的群組裡瘋傳，<strong>一天之內被要求提領超過 400 億美元</strong>——這是數位時代的擠兌速度。2023 年 3 月 10 日，SVB 被監管機關接管。</p>
 <p>來試試看，你能讓一家銀行倒掉需要什麼條件：</p>
 
 <div data-widget="bankrun"></div>

@@ -50,6 +50,8 @@ HEAD = """<!doctype html>
 <script src="../assets/core.js" defer></script>
 <script src="../assets/widgets-markets.js" defer></script>
 <script src="../assets/widgets-life.js" defer></script>
+<script src="../assets/widgets-corporate.js" defer></script>
+<script src="../assets/widgets-quant.js" defer></script>
 </head>
 <body>
 <main>

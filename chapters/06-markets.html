@@ -14,6 +14,8 @@
 <script src="../assets/core.js" defer></script>
 <script src="../assets/widgets-markets.js" defer></script>
 <script src="../assets/widgets-life.js" defer></script>
+<script src="../assets/widgets-corporate.js" defer></script>
+<script src="../assets/widgets-quant.js" defer></script>
 </head>
 <body>
 <main>
@@ -49,7 +51,7 @@
 <div class="cols">
   <div><h4>即期</h4><p>現在的匯率，兩個營業日內交割。</p></div>
   <div><h4>遠期</h4><p>今天約定未來某天用某個匯率交換。出口商用它鎖住收入。</p></div>
-  <div><h4>換匯（FX Swap）</h4><p>現在換過去、未來換回來。台灣壽險業大量使用它來避險。</p></div>
+  <div><h4>換匯（FX Swap）</h4><p>現在換過去、未來換回來。台灣壽險業大量使用它來避險（為什麼需要避險，見<a href="08-global.html#taiwan">第 8 章</a>）。</p></div>
 </div>
 <p>匯率由什麼決定、它如何影響台灣，我們在<a href="08-global.html">第 8 章</a>詳談。</p>
 
@@ -71,6 +73,12 @@
 <p>期貨是一份標準化合約：<strong>雙方約定在未來某天，以今天談好的價格買賣某樣東西</strong>。</p>
 <div class="box analogy"><span class="box-title">為什麼需要期貨？</span>
 <p>一個種小麥的農夫，擔心收成時麥價崩跌；一家麵包工廠，擔心麥價暴漲。兩人在播種時就簽約：「半年後用每噸 X 元交易」。農夫鎖住了收入，工廠鎖住了成本，雙方都消除了風險。這就是<strong>避險</strong>，也是期貨市場最初的用途（芝加哥期貨交易所 1848 年成立時就是交易穀物）。</p></div>
+<div class="cols">
+  <div><h4>多方（多單）</h4><p>約定未來「買進」的一方。價格上漲時賺錢。</p></div>
+  <div><h4>空方（空單）</h4><p>約定未來「賣出」的一方。價格下跌時賺錢。</p></div>
+  <div><h4>平倉與交割</h4><p>到期前做一筆反向交易把部位了結叫<strong>平倉</strong>（持有多單就賣出同一口合約）。不平倉就要在到期時<strong>交割</strong>：實物交割（真的交貨）或現金結算（只結算價差，台指期就是這樣）。</p></div>
+</div>
+<p><strong>放空</strong>是同樣概念在股市的版本：先向別人借股票來賣，之後再買回來還。例如以 100 元借券賣出，跌到 80 元時買回歸還，賺 20 元；但若漲到 150 元，就要賠 50 元——理論上虧損沒有上限。在台灣，散戶透過「融券」放空；反過來向券商借錢買股票叫「融資」。融資買進的股票跌太多、擔保品不足又沒補錢時，會被券商強制賣出，俗稱<strong>斷頭</strong>。</p>
 <p>期貨交易只需要繳<strong>保證金</strong>（合約價值的一小部分），所以天生就有槓桿。以台指期為例，保證金大約只有合約價值的一成左右，等於約 10 倍槓桿。每天收盤後會依市價結算盈虧（每日結算），保證金不足時就要補繳，否則會被強制平倉。</p>
 
 <div data-widget="leverage"></div>
@@ -82,6 +90,7 @@
   <div><h4>賣權（Put）</h4><p>以履約價<strong>賣出</strong>的權利。標的大跌時賺錢。本質是一份「保險」。</p></div>
 </div>
 
+<p>每一份選擇權都有買賣兩方：買方付出權利金、取得權利；<strong>賣方</strong>收下權利金，承擔「對方要履約時必須配合」的義務。買方最多賠掉權利金，賣方的潛在損失則可能非常大。選擇權所依附的資產（股票、指數、匯率……）稱為<strong>標的</strong>。</p>
 <div data-widget="options"></div>
 
 <p>選擇權的價格（權利金）受幾個因素影響：標的價格與履約價的距離、到期時間（越長越貴）、<strong>波動率</strong>（越不確定越貴）、利率。著名的 <strong>Black-Scholes 公式</strong>（1973 年）讓選擇權定價變得系統化，作者之一後來獲得諾貝爾經濟學獎——但他們參與的避險基金 LTCM 也在 1998 年因槓桿過高而倒閉（<a href="09-crises.html">第 9 章</a>）。</p>

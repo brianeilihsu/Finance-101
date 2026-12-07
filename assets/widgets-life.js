@@ -54,7 +54,7 @@
     const w = F.widget(root, {
       title: "新台幣升值，誰開心誰哭？",
       tag: "第 8 章",
-      sub: "以 1 美元 = 30 元新台幣為基準。拉動匯率，看看同一筆美元對不同的人代表多少新台幣。數字越小代表台幣越強（升值）。",
+      sub: "以 1 美元 = 30 元新台幣為基準。預設的 28.5 代表台幣升值了 5%。拉動匯率，看看同一筆美元對不同的人代表多少新台幣、比基準時多或少多少。數字越小代表台幣越強（升值）。",
     });
     const rate = w.slider({ label: "1 美元兌新台幣", min: 25, max: 35, step: 0.1, value: 28.5, fmt: (v) => v.toFixed(1) });
     const base = 30;
@@ -66,7 +66,7 @@
     ];
     const stats = rows.map(([label]) => w.stat(label));
     const chart = w.chart(200);
-    w.legend([["換算台幣相對基準的變化（對自己有利為正）", C.engrave]]);
+    w.legend([["受益（相對基準）", C.up], ["受害（相對基準）", C.down]]);
     w.onUpdate(() => {
       const fx = rate.value;
       rows.forEach(([, usd, side], i) => {
@@ -95,8 +95,19 @@
       tag: "第 9 章",
       sub: "銀行有 100 億存款、8 億股東權益。資產：現金 10 億、長天期債券 60 億（存續期間 6 年）、放款 38 億。升息讓債券跌價，存款戶開始提領……",
     });
-    const hike = w.slider({ label: "利率上升幅度", min: 0, max: 5, step: 0.25, value: 0, fmt: (v) => `${v}%` });
-    const wd = w.slider({ label: "存款被提領比例", min: 0, max: 60, value: 0, fmt: (v) => `${v}%` });
+    let hike;
+    let wd;
+    w.buttons(
+      [["calm", "平靜時期"], ["hike", "只有升息"], ["svb", "SVB 劇本"]],
+      "calm",
+      (k) => {
+        const preset = { calm: [0, 0], hike: [3, 0], svb: [4, 25] }[k];
+        hike.set(preset[0]);
+        wd.set(preset[1]);
+      }
+    );
+    hike = w.slider({ label: "利率上升幅度", min: 0, max: 5, step: 0.25, value: 0, fmt: (v) => `${v}%` });
+    wd = w.slider({ label: "存款被提領比例", min: 0, max: 60, value: 0, fmt: (v) => `${v}%` });
     const sLoss = w.stat("債券未實現虧損");
     const sEq = w.stat("股東權益（市價）");
     const sState = w.stat("銀行狀態");
@@ -292,8 +303,14 @@
       tag: "第 11 章",
       sub: "每支股票年波動 35%，彼此相關係數 ρ。持有越多檔、等權重，組合波動會怎樣？",
     });
+    let rho;
+    w.buttons(
+      [["same", "同產業股票 ρ≈0.7"], ["global", "全球股票 ρ≈0.3"], ["mixed", "股票加債券 ρ≈0"]],
+      "global",
+      (k) => rho.set({ same: 0.7, global: 0.3, mixed: 0 }[k])
+    );
     const n = w.slider({ label: "持有股票數", min: 1, max: 100, value: 20, fmt: (v) => `${v} 檔` });
-    const rho = w.slider({ label: "股票間相關係數 ρ", min: 0, max: 1, step: 0.05, value: 0.3, fmt: (v) => v.toFixed(2) });
+    rho = w.slider({ label: "股票間相關係數 ρ", min: 0, max: 1, step: 0.05, value: 0.3, fmt: (v) => v.toFixed(2) });
     const sig = 35;
     const sVol = w.stat("組合年波動");
     const sFloor = w.stat("無法分散的下限");
