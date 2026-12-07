@@ -419,3 +419,6 @@ dl.gloss .hidden { display: none; }
 a.term { color: inherit; text-decoration: underline dotted var(--engrave); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: help; }
 a.term:hover { color: var(--engrave); }
 dl.gloss dt:target, dl.gloss dt:target + dd { background: var(--gold-soft); }
+
+/* final exam score */
+.score { position: sticky; top: 10px; z-index: 5; display: inline-block; background: var(--ink); color: var(--surface); padding: 6px 14px; border-radius: var(--r-sm); font-size: 15px; }

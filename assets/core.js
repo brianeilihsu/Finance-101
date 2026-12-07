@@ -375,6 +375,14 @@
   };
 
   /* ---------- quiz (markup-driven) ---------- */
+  const tally = { answered: new Set(), correct: new Set() };
+  const updateScore = () => {
+    const el = document.querySelector(".score");
+    if (!el) return;
+    const total = document.querySelectorAll(".quiz").length;
+    el.textContent = `已作答 ${tally.answered.size} ／ ${total} 題，答對 ${tally.correct.size} 題`;
+  };
+
   const initQuiz = (root) => {
     root.classList.add("widget", "quiz");
     const explain = root.querySelector(".explain");
@@ -388,6 +396,11 @@
         });
         if (!btn.hasAttribute("data-correct")) btn.classList.add("wrong");
         if (explain) explain.hidden = false;
+        if (!tally.answered.has(root)) {
+          tally.answered.add(root);
+          if (btn.hasAttribute("data-correct")) tally.correct.add(root);
+          updateScore();
+        }
       });
     });
   };

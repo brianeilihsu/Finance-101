@@ -80,6 +80,7 @@
       title: "附錄",
       chapters: [
         { slug: "25-glossary", title: "名詞速查表", blurb: "所有重要術語，一頁搜尋。" },
+        { slug: "26-final-exam", title: "期末綜合測驗", blurb: "24 題橫跨全書的自我檢核，附即時計分與解析。" },
       ],
     },
   ];
