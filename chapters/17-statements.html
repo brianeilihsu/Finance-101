@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 財務報表分析｜Finance 101</title>
+<meta name="description" content="借貸記帳與應計基礎、三表如何連動、比率分析五大類、杜邦分析、現金轉換循環，以及辨識財報造假的警訊。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%23c23b22' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23c23b22'%3E財%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/core.js" defer></script>
+<script src="../assets/widgets-markets.js" defer></script>
+<script src="../assets/widgets-life.js" defer></script>
+<script src="../assets/widgets-corporate.js" defer></script>
+<script src="../assets/widgets-quant.js" defer></script>
+</head>
+<body>
+<main>
+<article class="content">
+<header class="chapter-head"><span class="seal" aria-hidden="true">十七</span><span class="kicker">第六部：公司理財（進階）</span></header>
+<h1>財務報表分析</h1>
+<p class="prereq">進階篇 ・ 建議先讀：第 5 章（財報三表入門）。</p>
+<p class="lede">第 5 章用一家手搖飲店介紹了三張報表長什麼樣子。這一章往下挖一層：數字是怎麼被記錄出來的？三張表之間如何互相勾稽？怎麼用比率看出一家公司的體質？以及最重要的——怎麼看出財報在說謊？</p>
+
+<div class="box tldr"><span class="box-title">一句話版本</span>
+<p>會計用「應計基礎」記錄經濟事實，讓利潤更能反映經營成果，但也給了管理層判斷與操弄的空間。分析財報的關鍵是：<strong>用比率做比較（跟歷史、跟同業），用現金流驗證利潤</strong>。</p></div>
+
+<div data-toc></div>
+
+<h2 id="double-entry">複式簿記：每筆交易都記兩次</h2>
+<p>會計的基本規則從 15 世紀威尼斯商人沿用至今：<strong>每一筆交易都同時影響至少兩個帳戶，而且左右（借方、貸方）金額相等</strong>。所以資產負債表永遠平衡。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>帳戶類型</th><th>增加記在</th><th>減少記在</th></tr></thead>
+<tbody>
+<tr><td>資產、費用</td><td>借方（左）</td><td>貸方（右）</td></tr>
+<tr><td>負債、權益、收入</td><td>貸方（右）</td><td>借方（左）</td></tr>
+</tbody></table></div>
+<div class="worked"><span class="worked-title">例題 17-1：金融茶的第一個月</span><div>
+<div class="table-wrap"><table>
+<thead><tr><th>交易</th><th>借方</th><th>貸方</th></tr></thead>
+<tbody>
+<tr><td>股東出資 500 萬</td><td>現金 500</td><td>股本 500</td></tr>
+<tr><td>向銀行借款 300 萬</td><td>現金 300</td><td>銀行借款 300</td></tr>
+<tr><td>買設備 650 萬</td><td>設備 650</td><td>現金 650</td></tr>
+<tr><td>賣飲料給企業客戶 80 萬，下個月才收錢</td><td>應收帳款 80</td><td>營業收入 80</td></tr>
+<tr><td>用掉茶葉牛奶成本 30 萬</td><td>營業成本 30</td><td>存貨 30</td></tr>
+<tr><td>設備本月折舊 10 萬</td><td>折舊費用 10</td><td>累計折舊 10</td></tr>
+</tbody></table></div>
+<p>注意第 4 筆：還沒收到錢，營收就已經入帳了。本月淨利是 80 − 30 − 10 ＝ 40 萬，但這個月從營業活動收到的現金是 0。<strong>利潤與現金在時間上分離</strong>，這就是應計會計的本質。</p>
+</div></div>
+
+<h2 id="accrual">應計基礎：利潤是「估計」出來的</h2>
+<p><strong>現金基礎</strong>在收付現金時才記錄；<strong>應計基礎</strong>（權責發生制）在經濟事件發生時就記錄：商品交付就認列營收（不管收到錢沒有），資源被使用就認列費用（不管付錢沒有）。應計基礎更能反映經營成果，但它依賴大量的判斷：</p>
+<ul>
+<li><strong>營收認列：</strong>什麼時候算「完成交付」？長期合約要依進度認列多少？</li>
+<li><strong>折舊與攤銷：</strong>設備能用幾年？殘值多少？改變年限就能改變利潤。</li>
+<li><strong><a class="term" href="25-glossary.html#t30" title="收不回來的放款或應收帳款。銀行要預先提列備抵呆帳。">呆帳</a>準備：</strong>應收帳款有多少收不回來？</li>
+<li><strong>存貨評價：</strong>存貨跌價要提列多少損失？</li>
+<li><strong>資產減損：</strong>併購產生的商譽，是否已經不值那麼多？</li>
+</ul>
+
+<h3>攤銷後成本 vs. 公允價值</h3>
+<p>金融資產有兩種主要的衡量方式。<strong>攤銷後成本</strong>以買進成本為基礎，市價漲跌不影響帳面（適用於「持有收取現金流」的資產，例如第 9 章 SVB 的<a class="term" href="25-glossary.html#t27" title="按成本衡量、打算持有到到期日的債券分類，市價波動不影響帳面。">持有至到期</a>債券）。<strong>公允價值</strong>依市價重新衡量，波動直接進入損益或其他綜合損益。同一張債券，選不同分類，財報看起來會完全不同——這就是為什麼 SVB 的帳面資本看起來充足，經濟上卻早已資不抵債。</p>
+
+<h2 id="linkage">三張表如何連動</h2>
+<figure class="diagram">
+<svg viewBox="0 0 680 280" role="img" aria-label="三張財報的連動關係：損益表的淨利流入保留盈餘與現金流量表，現金流量表的期末現金對應資產負債表的現金">
+  <defs><marker id="ah17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+  <rect x="20" y="30" width="190" height="210" rx="4" class="n-gold"/>
+  <text x="115" y="56" text-anchor="middle" style="font-weight:700">損益表</text>
+  <text x="115" y="84" text-anchor="middle" class="soft">營收</text>
+  <text x="115" y="104" text-anchor="middle" class="soft">− 成本、費用、折舊</text>
+  <text x="115" y="124" text-anchor="middle" class="soft">− 利息、稅</text>
+  <text x="115" y="160" text-anchor="middle">＝ 淨利</text>
+  <rect x="245" y="30" width="190" height="210" rx="4" class="n-ledger"/>
+  <text x="340" y="56" text-anchor="middle" style="font-weight:700">現金流量表</text>
+  <text x="340" y="84" text-anchor="middle" class="soft">淨利</text>
+  <text x="340" y="104" text-anchor="middle" class="soft">＋ 折舊 ± 營運資金變動</text>
+  <text x="340" y="124" text-anchor="middle" class="soft">＝ 營業現金流</text>
+  <text x="340" y="144" text-anchor="middle" class="soft">＋ 投資、融資現金流</text>
+  <text x="340" y="180" text-anchor="middle">＝ 現金增減</text>
+  <rect x="470" y="30" width="190" height="210" rx="4" class="n-engrave"/>
+  <text x="565" y="56" text-anchor="middle" style="font-weight:700">資產負債表</text>
+  <text x="565" y="90" text-anchor="middle">現金</text>
+  <text x="565" y="112" text-anchor="middle" class="soft">應收、存貨、設備…</text>
+  <text x="565" y="146" text-anchor="middle" class="soft">負債</text>
+  <text x="565" y="180" text-anchor="middle">保留盈餘</text>
+  <text x="565" y="200" text-anchor="middle" class="soft">（權益的一部分）</text>
+  <path d="M175 156 C 210 120, 230 90, 290 84" class="edge" marker-end="url(#ah17)"/>
+  <path d="M170 166 C 300 260, 440 230, 515 186" class="edge" marker-end="url(#ah17)"/>
+  <path d="M390 176 C 430 150, 470 110, 538 92" class="edge" marker-end="url(#ah17)"/>
+  <text x="330" y="268" text-anchor="middle" class="soft">淨利 − 股利 → 保留盈餘增加</text>
+</svg>
+<figcaption>淨利同時流入現金流量表的起點與資產負債表的保留盈餘；現金流量表的結果就是資產負債表上現金的變動。</figcaption>
+</figure>
+
+<h2 id="ratios">比率分析五大類</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>類別</th><th>指標</th><th>公式</th><th>回答的問題</th></tr></thead>
+<tbody>
+<tr><td rowspan="3">獲利能力</td><td>毛利率</td><td>毛利 ÷ 營收</td><td>產品有多少定價能力？</td></tr>
+<tr><td>營業利益率</td><td>營業利益 ÷ 營收</td><td>本業經營效率？</td></tr>
+<tr><td>ROE／ROA</td><td>淨利 ÷ 權益／淨利 ÷ 資產</td><td>資本創造多少報酬？</td></tr>
+<tr><td rowspan="3">經營效率</td><td>資產周轉率</td><td>營收 ÷ 總資產</td><td>資產用得多有效率？</td></tr>
+<tr><td>存貨周轉天數</td><td>存貨 ÷ 營業成本 × 365</td><td>貨放多久才賣掉？</td></tr>
+<tr><td>應收帳款天數</td><td>應收帳款 ÷ 營收 × 365</td><td>多久收得到錢？</td></tr>
+<tr><td rowspan="2">短期償債</td><td>流動比率</td><td>流動資產 ÷ 流動負債</td><td>一年內的債付得出來嗎？</td></tr>
+<tr><td>速動比率</td><td>（流動資產 − 存貨）÷ 流動負債</td><td>不靠賣存貨也付得出來嗎？</td></tr>
+<tr><td rowspan="2">長期償債</td><td>負債權益比</td><td>負債 ÷ 權益</td><td><a class="term" href="25-glossary.html#t95" title="用借來的錢或保證金放大部位，同時放大獲利與虧損。">槓桿</a>多高？</td></tr>
+<tr><td>利息保障倍數</td><td>EBIT ÷ 利息費用</td><td>獲利夠付利息幾次？</td></tr>
+<tr><td rowspan="2">市場價值</td><td><a class="term" href="25-glossary.html#t84" title="股價除以 EPS，代表市場願意為每一元獲利支付的價格。">本益比</a>、<a class="term" href="25-glossary.html#t85" title="股價除以每股淨值。">股價淨值比</a></td><td>股價 ÷ EPS、股價 ÷ 每股淨值</td><td>市場的評價多高？</td></tr>
+<tr><td>EV／<a class="term" href="25-glossary.html#t161" title="稅息折舊攤銷前利潤，常用於 EV/EBITDA 估值倍數。">EBITDA</a></td><td><a class="term" href="25-glossary.html#t160" title="股權價值 ＋ 淨負債，代表整個公司營運資產的價值。">企業價值</a> ÷ 稅息折舊攤銷前利潤</td><td>不受資本結構影響的估值倍數</td></tr>
+</tbody></table></div>
+<p>比率本身沒有意義，<strong>比較</strong>才有意義：跟自己的歷史比（趨勢）、跟同業比（相對位置）。科技業和銀行業的「正常」負債比天差地遠。</p>
+
+<h2 id="dupont">杜邦分析：拆解 ROE</h2>
+<div class="formula">ROE ＝ 淨利 ÷ 權益 ＝ (淨利 ÷ 營收) × (營收 ÷ 資產) × (資產 ÷ 權益)
+<br>　　＝ 淨利率 × 資產周轉率 × 權益乘數</div>
+<div data-widget="dupont"></div>
+<p>杜邦分析的價值在於回答「ROE 高，是因為好生意還是因為借很多錢？」靠高淨利率（品牌、技術護城河）賺到的 ROE，品質遠高於靠高槓桿撐起來的 ROE。巴菲特偏愛「不靠槓桿就能維持高 ROE」的公司。</p>
+
+<h2 id="ccc">現金轉換循環</h2>
+<div class="formula">現金轉換循環 ＝ 存貨天數 ＋ 應收帳款天數 − 應付帳款天數</div>
+<p>它衡量公司從「付錢給供應商」到「從客戶收到錢」要等幾天。天數越長，需要越多<a class="term" href="25-glossary.html#t143" title="存貨、應收帳款等營運所需的周轉資金（流動資產減流動負債）。">營運資金</a>。有些公司的循環是負的：例如大型通路商先從消費者收到現金，過幾十天才付款給供應商——等於供應商免費借錢給它擴張。快速成長卻現金轉換循環很長的公司，即使賺錢也可能周轉不靈。</p>
+
+<h2 id="quality">盈餘品質與財報造假的警訊</h2>
+<div class="box warn"><span class="box-title">紅旗清單</span>
+<ul>
+<li><strong>營業現金流長期低於淨利：</strong>利潤只在紙上，沒有變成現金。最重要的單一警訊。</li>
+<li><strong>應收帳款成長遠快於營收：</strong>可能是放寬收款條件衝業績，甚至是虛構客戶。</li>
+<li><strong>存貨暴增：</strong>產品賣不掉，或把成本藏在存貨裡。</li>
+<li><strong>頻繁出現「一次性」項目：</strong>每年都有一次性損失或利益，就不是一次性。</li>
+<li><strong>把費用資本化：</strong>把應該當期認列的費用列為資產，分好幾年攤提，美化當期利潤。</li>
+<li><strong>更換會計師、財報延遲公布、財務長離職。</strong></li>
+<li><strong>複雜的關係人交易、大量海外子公司、資金流向難以追蹤。</strong></li>
+<li><strong>利潤持續剛好達到或略高於分析師預期：</strong>可能是盈餘管理。</li>
+</ul></div>
+<div class="timeline">
+  <div class="ev"><div class="yr">2001</div><h4>安隆（Enron）</h4><p>美國能源巨擘利用大量特殊目的公司把負債藏在表外、虛增獲利。倒閉後連帶拖垮簽證會計師事務所安達信，促成了 2002 年的《沙賓法案》（強化內控與經理人簽證責任）。</p></div>
+  <div class="ev"><div class="yr">2004</div><h4>博達科技</h4><p>台灣上市公司以虛增營收、假的海外應收帳款與存款掏空公司，爆發後下市，是台灣財報造假的經典案例，推動了國內公司治理與獨立董事制度的改革。</p></div>
+  <div class="ev"><div class="yr">2020</div><h4>瑞幸咖啡</h4><p>中國咖啡連鎖在美國上市後，被揭露虛構約 22 億人民幣的銷售額，下市退出美國市場。</p></div>
+</div>
+
+<h2 id="exercises">練習題</h2>
+<div class="exercises">
+<div class="exercise"><p class="ex-q">公司 A：淨利率 5%、資產周轉率 2、權益乘數 1.5。公司 B：淨利率 2%、資產周轉率 1、權益乘數 7.5。兩家的 ROE 各是多少？你比較喜歡哪一家？</p>
+<details><summary>看詳解</summary><div><p>A：5% × 2 × 1.5 ＝ <strong>15%</strong>。B：2% × 1 × 7.5 ＝ <strong>15%</strong>。ROE 相同，但 A 的 ROA 是 10%、B 只有 2%，B 的 ROE 幾乎全靠槓桿（負債佔資產約 87%）。景氣反轉時 B 的風險高得多，所以多數分析師會偏好 A。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">一家公司營收年增 10%，應收帳款年增 45%，營業現金流連續三年為負但淨利持續成長。你的解讀是？</p>
+<details><summary>看詳解</summary><div><p>典型的盈餘品質警訊：營收可能是靠放寬賒銷條件甚至虛構交易「做」出來的，利潤沒有轉換成現金。下一步應該檢查主要客戶名單、帳齡分析、呆帳提列是否足夠、是否有關係人交易。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">某公司存貨天數 60 天、應收帳款天數 45 天、應付帳款天數 30 天，現金轉換循環是多少？若年營業成本 3.65 億，大約需要多少營運資金？</p>
+<details><summary>看詳解</summary><div><p>60 ＋ 45 − 30 ＝ <strong>75 天</strong>。每天營業成本約 100 萬，粗估需要約 75 × 100 萬 ＝ <strong>7,500 萬</strong>的營運資金來支撐這個循環。若能把應付帳款天數延長到 60 天，循環縮短為 45 天，可以釋放約 3,000 萬現金。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">公司把設備的耐用年限從 5 年改成 10 年，對當期淨利、現金流、資產負債表各有什麼影響？</p>
+<details><summary>看詳解</summary><div><p>每年折舊費用減半 → <strong>淨利上升</strong>；稅負因此增加，所以現金流其實略為<strong>減少</strong>（<a class="term" href="25-glossary.html#t144" title="折舊可以抵稅而節省的稅額：折舊 × 稅率。">折舊稅盾</a>變小）；資產帳面價值下降得比較慢 → <strong>資產較高</strong>。現金流沒有變好，只有帳面利潤變好看，這就是為什麼要用現金流驗證利潤。</p></div></details></div>
+</div>
+
+<section class="takeaways"><span class="seal" aria-hidden="true">要</span>
+<h3>本章重點</h3>
+<ol>
+<li>複式簿記讓每筆交易左右平衡；應計基礎讓利潤與現金在時間上分離。</li>
+<li>利潤包含大量估計：營收認列、折舊、呆帳、減損；攤銷後成本與公允價值會讓同一資產看起來完全不同。</li>
+<li>比率分析分為獲利、效率、短期償債、長期償債、市場價值五類，重點是與歷史和同業比較。</li>
+<li>杜邦分析拆解 ROE 的來源，區分好生意與高槓桿。</li>
+<li>營業現金流長期低於淨利，是財報品質最重要的警訊。</li>
+</ol>
+</section>
+</article>
+</main>
+</body>
+</html>

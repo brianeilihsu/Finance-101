@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 實證金融與計量方法｜Finance 101</title>
+<meta name="description" content="簡單與對數報酬、偏態峰態與肥尾、迴歸估計 β、假設檢定與 alpha 的顯著性、事件研究、效率市場檢定、市場微結構，以及回測的七大陷阱。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%23c23b22' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23c23b22'%3E財%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/core.js" defer></script>
+<script src="../assets/widgets-markets.js" defer></script>
+<script src="../assets/widgets-life.js" defer></script>
+<script src="../assets/widgets-corporate.js" defer></script>
+<script src="../assets/widgets-quant.js" defer></script>
+</head>
+<body>
+<main>
+<article class="content">
+<header class="chapter-head"><span class="seal" aria-hidden="true">二十四</span><span class="kicker">第八部：國際財務與風險（進階）</span></header>
+<h1>實證金融與計量方法</h1>
+<p class="prereq">進階篇 ・ 建議先讀：第 0 章（統計概念）、第 19 章（<a class="term" href="25-glossary.html#t167" title="資本資產定價模型：E(R) ＝ rf ＋ β[E(Rm) − rf]。">CAPM</a>）。</p>
+<p class="lede">金融學是一門實證科學：理論說 β 決定報酬、市場是有效率的、某個策略能賺錢——這些說法都要拿資料來檢驗。這一章介紹金融研究與量化投資最常用的方法，以及最容易犯的錯。學會它，你就能分辨哪些「研究顯示」值得相信，哪些只是資料的雜訊。</p>
+
+<div class="box tldr"><span class="box-title">一句話版本</span>
+<p>金融資料雜訊極大、訊號極小。要證明一個策略或基金經理人真的有本事，需要的資料往往比你想像的多得多；而<strong>測試越多種策略，越容易「找到」純屬巧合的贏家</strong>。</p></div>
+
+<div data-toc></div>
+
+<h2 id="returns">報酬率的兩種算法</h2>
+<div class="formula">簡單報酬 R ＝ P<sub>t</sub> ÷ P<sub>t−1</sub> − 1　　　對數報酬 r ＝ ln(P<sub>t</sub> ÷ P<sub>t−1</sub>) ＝ ln(1 ＋ R)</div>
+<div class="cols">
+  <div><h4>簡單報酬</h4><p>可以跨資產加權平均：投資組合報酬 ＝ 各資產報酬 × 權重的加總。報告績效時使用。</p></div>
+  <div><h4>對數報酬</h4><p>可以跨時間相加：多期總報酬 ＝ 各期對數報酬的加總。統計建模時使用，也比較接近常態分配。</p></div>
+</div>
+<p>先漲 50% 再跌 50%：簡單報酬平均是 0%，但對數報酬是 ln(1.5) ＋ ln(0.5) ＝ 0.405 − 0.693 ＝ −0.288，換回來是 e<sup>−0.288</sup> − 1 ＝ −25%，正確反映你的錢從 100 變成 75。</p>
+<h3>年化</h3>
+<ul>
+<li>報酬：月平均對數報酬 × 12；或幾何平均 (∏(1 ＋ R<sub>t</sub>))<sup>12/n</sup> − 1。</li>
+<li><a class="term" href="25-glossary.html#t8" title="報酬的標準差，最常用的風險指標，通常以年化表示。">波動度</a>：月<a class="term" href="25-glossary.html#t7" title="衡量結果偏離平均有多遠。報酬的標準差在金融業稱為波動度。">標準差</a> × √12，日標準差 × √252（一年約 252 個交易日）。這個「平方根時間法則」假設各期報酬互相獨立。</li>
+</ul>
+
+<h2 id="distribution">報酬分配的形狀</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>統計量</th><th>衡量</th><th>股票報酬的典型特徵</th></tr></thead>
+<tbody>
+<tr><td>平均數</td><td>中心位置</td><td>日報酬的平均值極小，幾乎被雜訊淹沒</td></tr>
+<tr><td>標準差</td><td>分散程度</td><td>波動度會「群聚」：大波動之後常跟著大波動</td></tr>
+<tr><td>偏態</td><td>左右對稱與否</td><td>指數報酬通常負偏：大跌比大漲更劇烈</td></tr>
+<tr><td>峰態</td><td>尾部厚度</td><td>超額峰態為正（<a class="term" href="25-glossary.html#t9" title="極端事件發生的頻率遠高於常態分配的預測，是真實金融報酬的特徵。">肥尾</a>）：極端事件遠比常態分配預測的多</td></tr>
+</tbody></table></div>
+<p>波動度群聚的現象催生了 <strong>GARCH 模型</strong>（恩格爾因此獲得 2003 年諾貝爾獎）：今天的波動度預測，取決於昨天的波動度和昨天的報酬衝擊。風險管理系統普遍用它來動態調整 VaR。</p>
+
+<h2 id="regression">迴歸：估計 β 與 alpha</h2>
+<div class="formula">R<sub>i,t</sub> − r<sub>f</sub> ＝ α ＋ β(R<sub>m,t</sub> − r<sub>f</sub>) ＋ ε<sub>t</sub>
+<span class="where">最小平方法（OLS）找出讓誤差平方和最小的 α 與 β。β 的估計值 ＝ Cov(R<sub>i</sub>, R<sub>m</sub>) ÷ Var(R<sub>m</sub>)。<br><strong>R²</strong>：報酬變異中能被市場解釋的比例。<strong>標準誤</strong>：估計值本身的不確定性。</span></div>
+<div data-widget="beta-reg"></div>
+
+<h2 id="testing">假設檢定：alpha 是真的嗎？</h2>
+<p>一檔基金過去 5 年平均每年打敗大盤 2%，這是經理人的實力還是運氣？用 <strong>t 統計量</strong>判斷：</p>
+<div class="formula">t ＝ 估計值 ÷ 標準誤　　　alpha 的標準誤 ≈ 追蹤誤差 ÷ √年數
+<span class="where">一般以 |t| ＞ 2 作為「統計上顯著」的門檻（約 95% 信心水準，不太可能是純粹的運氣）。</span></div>
+<div class="worked"><span class="worked-title">例題 24-1：要多少年才能證明實力？</span><div>
+<p>一位經理人真的有本事，每年平均 alpha 2%，追蹤誤差 6%。</p>
+<ul>
+<li>5 年：t ＝ 2 ÷ (6 ÷ √5) ＝ 0.75 → 不顯著。</li>
+<li>要讓 t ＝ 2：√年數 ＝ 2 × 6 ÷ 2 ＝ 6 → 需要 <strong>36 年</strong>的績效紀錄。</li>
+</ul>
+<p>也就是說，即使一個經理人真的有實力，在他的整個職業生涯中，我們可能都無法用統計證明這件事。反過來，一個毫無實力的經理人連續 5 年打敗大盤，也完全不稀奇——在數千檔基金中，靠運氣辦到的會有很多。</p>
+</div></div>
+
+<h2 id="event">事件研究法</h2>
+<p>想知道某個事件（財報公布、併購宣布、股利調整、納入指數）對股價的影響，就用事件研究法：</p>
+<ol>
+<li>用事件前的一段期間（估計窗口，例如前 250 天）估計正常報酬模型，例如市場模型 R<sub>i</sub> ＝ α ＋ βR<sub>m</sub>。</li>
+<li>在事件窗口（例如事件前後各 5 天）計算<strong>異常報酬</strong> AR ＝ 實際報酬 − 正常報酬。</li>
+<li>把異常報酬加總成<strong>累積異常報酬</strong>（CAR），並對許多同類事件取平均、檢定是否顯著異於 0。</li>
+</ol>
+<p>經典發現：併購宣布時，被收購方的 CAR 顯著為正（約 20–30%），收購方接近 0 或為負（呼應第 18 章）；財報優於預期的公司，在公布後數週仍持續有正的異常報酬，叫<strong>盈餘宣告後漂移</strong>（PEAD），被視為市場效率的反例之一。</p>
+
+<h2 id="emh">檢驗市場效率</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>形式</th><th>價格已反映</th><th>檢驗方法</th><th>代表性的反例</th></tr></thead>
+<tbody>
+<tr><td>弱式</td><td>過去的價格與成交量</td><td>報酬的自我相關、技術分析策略回測</td><td>動能效應（過去 3–12 個月的贏家繼續贏）</td></tr>
+<tr><td>半強式</td><td>所有公開資訊</td><td>事件研究、基本面策略回測</td><td>盈餘宣告後漂移、價值效應</td></tr>
+<tr><td>強式</td><td>包括內線消息的所有資訊</td><td>內部人交易的績效</td><td>內部人買賣確實有超額報酬（所以<a class="term" href="25-glossary.html#t38" title="知悉未公開的重大消息而買賣證券，屬刑事犯罪。">內線交易</a>違法）</td></tr>
+</tbody></table></div>
+<p>所謂的「異常現象」有三種解釋：(1) 它其實是對某種風險的補償（效率市場派）；(2) 它是投資人行為偏誤造成的錯誤定價（行為學派）；(3) 它根本不存在，只是資料探勘的產物（見下一節）。很多異常在被論文公開之後就變弱了，研究發現發表後的報酬平均下降約三分之一以上。</p>
+
+<h2 id="microstructure">市場微結構：價格是怎麼成交的</h2>
+<div class="cols">
+  <div><h4>委託簿</h4><p>交易所把所有<strong>限價單</strong>（指定價格的買賣單）依價格排列。最高買價叫買價（bid），最低賣價叫賣價（ask），兩者的差叫<strong>買賣價差</strong>。</p></div>
+  <div><h4>市價單 vs. 限價單</h4><p>市價單立即以對方最好的價格成交，確定成交但價格不確定；限價單確定價格但不一定成交。</p></div>
+  <div><h4>流動性與衝擊成本</h4><p>大單會把委託簿「吃穿」好幾檔價位，平均成交價比報價差，叫<strong>市場衝擊</strong>。小型股價差大、衝擊大，這是一種隱藏成本。</p></div>
+  <div><h4>撮合方式</h4><p>台股盤中採<strong>逐筆交易</strong>（2020 年起），開盤與收盤採集合競價。高頻交易者以極快速度掛單與撤單，提供<a class="term" href="25-glossary.html#t2" title="資產能多快、多便宜地換成現金而不必降價求售。現金最高，房地產很低。">流動性</a>並賺取價差。</p></div>
+</div>
+
+<h2 id="backtest">回測的七大陷阱</h2>
+<div class="box warn"><span class="box-title">為什麼「回測年化 30%」的策略上線就虧錢</span>
+<ol>
+<li><strong>資料探勘／多重檢定：</strong>測試 100 個毫無意義的策略，平均會有 5 個在 95% 水準下「顯著」。學界因此主張新因子的 t 值至少要超過 3。</li>
+<li><strong>過度擬合：</strong>參數調到完美契合過去，卻失去對未來的預測力。參數越多越危險。</li>
+<li><strong>前視偏誤：</strong>用了當時還不知道的資料。例如用 3 月才公布的年報數字，在 1 月做交易決策。</li>
+<li><strong><a class="term" href="25-glossary.html#t116" title="只看到成功留下來的案例，忽略已經消失的失敗者。">倖存者偏差</a>：</strong>只用「現在還存在」的股票回測，忽略了已經下市倒閉的公司，報酬會被高估。</li>
+<li><strong>忽略交易成本：</strong>手續費、交易稅、買賣價差、市場衝擊。高周轉策略的利潤常常全被吃光。</li>
+<li><strong>樣本期間偏誤：</strong>只在特定市場環境（例如長期利率下降的 2010 年代）有效。</li>
+<li><strong>容量限制：</strong>小資金能賺的策略，放大資金後因衝擊成本失效。</li>
+</ol>
+<p>防禦方法：保留從未碰過的「樣本外」資料做最終驗證；記錄你總共測試了幾種策略；用經濟邏輯解釋報酬來源，而不是只看數字。</p></div>
+
+<h2 id="tools">實務工具</h2>
+<p>金融業的實證分析主要使用 Excel（建模、財報分析）、Python（pandas、statsmodels、scikit-learn）、R 與 SQL。常用資料庫包括台灣經濟新報（TEJ）、Bloomberg、Refinitiv、CRSP 與 Compustat（美國學術研究標準資料庫）。台灣證交所、櫃買中心、央行與主計總處的網站則提供大量免費的官方資料。</p>
+
+<h2 id="exercises">練習題</h2>
+<div class="exercises">
+<div class="exercise"><p class="ex-q">一檔股票的月報酬標準差是 6%。年化波動度大約是多少？日報酬標準差呢（以每月 21 個交易日計）？</p>
+<details><summary>看詳解</summary><div><p>年化 ＝ 6% × √12 ≈ <strong>20.8%</strong>。日 ＝ 6% ÷ √21 ≈ <strong>1.31%</strong>。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">迴歸結果：β ＝ 1.15、標準誤 0.20。β 是否顯著異於 1？是否顯著異於 0？</p>
+<details><summary>看詳解</summary><div><p>檢定 β ＝ 1：t ＝ (1.15 − 1) ÷ 0.20 ＝ 0.75，<strong>不顯著</strong>，無法說它比大盤更敏感。檢定 β ＝ 0：t ＝ 1.15 ÷ 0.20 ＝ 5.75，<strong>非常顯著</strong>。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">一位研究員測試了 200 種技術指標組合，發現其中 12 種在 5% 顯著水準下有超額報酬。你應該對這個結果多興奮？</p>
+<details><summary>看詳解</summary><div><p>不太興奮。即使所有策略都無效，200 × 5% ＝ <strong>10 種</strong>預期會純粹因為運氣而「顯著」。找到 12 種與運氣預期差不多。應該要求更嚴格的門檻（例如 t ＞ 3 或多重檢定校正），並在樣本外資料上驗證。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">一個回測使用「目前的 S&amp;P 500 成分股」回測過去 20 年的選股策略。這有什麼問題？</p>
+<details><summary>看詳解</summary><div><p><strong>倖存者偏差＋前視偏誤</strong>：目前的成分股是過去 20 年「活下來而且長大」的公司，20 年前根本無法知道哪些公司會在今天的名單上。回測報酬會被嚴重高估。應該使用「每個時間點當時」的成分股名單。</p></div></details></div>
+</div>
+
+<section class="takeaways"><span class="seal" aria-hidden="true">要</span>
+<h3>本章重點</h3>
+<ol>
+<li>簡單報酬可跨資產加總，對數報酬可跨時間加總；波動度以 √時間 年化。</li>
+<li>金融報酬有負偏、肥尾與波動度群聚。</li>
+<li>OLS 迴歸估計 β 與 alpha；用 t 統計量判斷顯著性，而證明 alpha 往往需要數十年資料。</li>
+<li>事件研究法衡量消息對股價的影響；效率市場有弱式、半強式、強式三種檢定。</li>
+<li>回測要防範資料探勘、過度擬合、前視偏誤、倖存者偏差與交易成本。</li>
+</ol>
+</section>
+</article>
+</main>
+</body>
+</html>

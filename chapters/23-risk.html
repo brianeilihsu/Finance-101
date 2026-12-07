@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23 金融機構與風險管理｜Finance 101</title>
+<meta name="description" content="市場風險（VaR、ES、壓力測試）、信用風險（PD、LGD、EAD）、巴塞爾資本規範、利率與流動性風險、保險業的商業模式，以及台灣的金融監理架構。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%23c23b22' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23c23b22'%3E財%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/core.js" defer></script>
+<script src="../assets/widgets-markets.js" defer></script>
+<script src="../assets/widgets-life.js" defer></script>
+<script src="../assets/widgets-corporate.js" defer></script>
+<script src="../assets/widgets-quant.js" defer></script>
+</head>
+<body>
+<main>
+<article class="content">
+<header class="chapter-head"><span class="seal" aria-hidden="true">二十三</span><span class="kicker">第八部：國際財務與風險（進階）</span></header>
+<h1>金融機構與風險管理</h1>
+<p class="prereq">進階篇 ・ 建議先讀：第 2 章（銀行）、第 9 章（金融危機）、第 20 章（<a class="term" href="25-glossary.html#t77" title="債券價格對利率變動的敏感度。殖利率變動 1%，價格約反向變動「存續期間」個百分點。">存續期間</a>）。</p>
+<p class="lede">金融機構賺的就是「承擔風險」的錢：銀行承擔借款人違約的風險、保險公司承擔理賠的風險、券商承擔市場波動的風險。所以對金融機構來說，風險管理不是後勤部門，而是核心業務。這一章介紹業界與監理機關實際使用的工具，以及台灣的金融監理是怎麼運作的。</p>
+
+<div class="box tldr"><span class="box-title">一句話版本</span>
+<p>金融機構的風險分為市場、信用、<a class="term" href="25-glossary.html#t2" title="資產能多快、多便宜地換成現金而不必降價求售。現金最高，房地產很低。">流動性</a>、作業風險等幾大類。量化工具（VaR、預期損失）讓風險可以被衡量和比較；資本規範（巴塞爾協定）要求機構保留足夠的資本吸收<strong>非預期</strong>損失；壓力測試則提醒大家：模型在危機中常常失靈。</p></div>
+
+<div data-toc></div>
+
+<h2 id="types">風險地圖</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>風險</th><th>定義</th><th>主要工具</th><th>經典失敗案例</th></tr></thead>
+<tbody>
+<tr><td>市場風險</td><td>利率、匯率、股價、商品價格變動造成的損失</td><td>VaR、ES、敏感度（<a class="term" href="25-glossary.html#t176" title="殖利率變動一個基點，部位價值變動的金額。">DV01</a>、希臘字母）、壓力測試</td><td>LTCM（1998）</td></tr>
+<tr><td>信用風險</td><td>交易對手無法履行義務</td><td>PD／LGD／EAD、<a class="term" href="25-glossary.html#t78" title="評等機構對發行人違約風險的評分，BBB− 以上為投資等級。">信用評等</a>、擔保品、分散</td><td>次貸危機（2008）</td></tr>
+<tr><td>流動性風險</td><td>無法以合理成本取得資金或變現資產</td><td>流動性覆蓋比率、資金缺口分析</td><td>北岩銀行（2007）、SVB（2023）</td></tr>
+<tr><td>利率風險（銀行簿）</td><td>資產與負債重新定價時點不一致</td><td>重定價缺口、存續期間缺口、淨利息收入模擬</td><td>美國儲貸危機（1980 年代）</td></tr>
+<tr><td>作業風險</td><td>內部流程、人員、系統或外部事件</td><td>內控、職能分離、損失事件資料庫</td><td>霸菱銀行（1995，交易員隱藏虧損）</td></tr>
+</tbody></table></div>
+
+<h2 id="var">市場風險：VaR 與預期短缺</h2>
+<div class="formula">VaR（常態假設）＝ 部位 × σ × √持有天數 × z<sub>信賴水準</sub>
+<br>預期短缺 ES ＝ 損失超過 VaR 時的平均損失
+<span class="where">z<sub>95%</sub> ≈ 1.645、z<sub>99%</sub> ≈ 2.326。常態假設下，99% ES ≈ 2.665σ。<br>「平方根法則」：持有天數變成 10 倍，VaR 只變成 √10 ≈ 3.16 倍（假設每日報酬獨立）。</span></div>
+<div class="worked"><span class="worked-title">例題 23-1</span><div>
+<p>一個 1 億元的股票部位，每日<a class="term" href="25-glossary.html#t8" title="報酬的標準差，最常用的風險指標，通常以年化表示。">波動度</a> 1.2%。</p>
+<ul>
+<li>1 天 99% VaR ＝ 1 億 × 1.2% × 2.326 ≈ <strong>279 萬</strong>：「100 天中大約有 99 天，單日損失不會超過 279 萬。」</li>
+<li>10 天 99% VaR ＝ 279 萬 × √10 ≈ <strong>883 萬</strong>。</li>
+<li>1 天 99% ES ≈ 1 億 × 1.2% × 2.665 ≈ <strong>320 萬</strong>：「在最糟的那 1% 的日子裡，平均損失 320 萬。」</li>
+</ul>
+</div></div>
+<div data-widget="var"></div>
+<p>VaR 的三種算法：<strong>參數法</strong>（假設分配，如上）、<strong>歷史模擬法</strong>（直接用過去幾年的真實報酬重演）、<strong>蒙地卡羅法</strong>（模擬大量情境，適合含<a class="term" href="25-glossary.html#t96" title="在未來以約定價格買進（買權）或賣出（賣權）的權利。">選擇權</a>的複雜部位）。每天收盤後，交易室會比對實際損益與 VaR，計算「突破次數」做<strong>回溯測試</strong>，檢驗模型是否低估風險。</p>
+<div class="box warn"><span class="box-title">VaR 的限制與壓力測試</span>
+<p>VaR 只說門檻、不說超過後多慘；它依賴歷史資料，而危機中波動度與相關性會同時飆升（所有資產一起跌，分散效果消失）；它還可能讓人產生虛假的安全感。所以監理機關要求銀行同時做<strong>壓力測試</strong>：假設發生極端但可能的情境（例如房價跌 30%、失業率升到 10%、利率急升 3 個<a class="term" href="25-glossary.html#t4" title="兩個百分比相減的單位。利率從 2% 到 3% 是上升 1 個百分點（但上升了 50%）。">百分點</a>），檢查資本是否仍然足夠。美國<a class="term" href="25-glossary.html#t53" title="美國中央銀行體系，負責最大就業與物價穩定的雙重使命。">聯準會</a> 2009 年起每年對大型銀行做壓力測試，結果直接影響銀行能發多少股利。</p></div>
+
+<h2 id="credit">信用風險：預期損失與非預期損失</h2>
+<div class="formula">預期損失 EL ＝ PD × LGD × EAD
+<span class="where"><var>PD</var>：違約機率　<var>LGD</var>：違約損失率（＝ 1 − 回收率）　<var>EAD</var>：違約時的曝險金額</span></div>
+<p>一筆 1,000 萬的企業放款，PD ＝ 2%、LGD ＝ 45%，預期損失 ＝ 1,000 萬 × 2% × 45% ＝ <strong>9 萬</strong>。</p>
+<ul>
+<li><strong>預期損失</strong>是「做這門生意的正常成本」，應該反映在放款利率裡，並提列<strong>備抵呆帳</strong>。</li>
+<li><strong>非預期損失</strong>是實際損失超過預期的部分（例如景氣衰退時違約集中發生），要靠<strong>資本</strong>來吸收。這就是銀行需要資本的根本原因。</li>
+<li>違約的<strong>相關性</strong>是關鍵：一個投資組合的貸款如果會同時違約（同產業、同地區、都跟房價有關），非預期損失就會大幅增加——2008 年的核心教訓。</li>
+</ul>
+<p>個人信用評分（例如台灣的聯徵中心信用評分）與企業信用評等，都是在估計 PD。擔保品降低 LGD；設定授信額度與分散則控制 EAD 與集中度。</p>
+
+<h2 id="basel">巴塞爾資本規範</h2>
+<div class="timeline">
+  <div class="ev"><div class="yr">1988</div><h4>巴塞爾一</h4><p>首次訂出國際一致的資本要求：資本至少佔風險性資產的 8%。風險權重很粗糙（企業放款一律 100%）。</p></div>
+  <div class="ev"><div class="yr">2004</div><h4>巴塞爾二</h4><p>三大支柱：最低資本要求（允許大型銀行用內部模型估計風險）、監理審查、市場紀律（資訊揭露）。2008 年證明內部模型可能嚴重低估風險。</p></div>
+  <div class="ev big"><div class="yr">2010 起</div><h4>巴塞爾三</h4><p>提高資本的「品質」與「數量」：普通股權益第一類資本比率最低 4.5%，加上 2.5% 的資本保留緩衝；對系統性重要銀行額外加碼。新增<a class="term" href="25-glossary.html#t95" title="用借來的錢或保證金放大部位，同時放大獲利與虧損。">槓桿</a>比率（不看風險權重，防止模型被操弄）、流動性覆蓋比率（LCR：高品質流動資產要足以應付 30 天的壓力流出）與淨穩定資金比率（NSFR：長期資產要用穩定資金支應）。</p></div>
+</div>
+<div class="formula">資本適足率 ＝ 合格資本 ÷ 風險性資產（RWA）
+<br>RWA ＝ Σ 曝險金額 × 風險權重</div>
+
+<h2 id="alm">利率風險與資產負債管理</h2>
+<p>銀行「借短放長」，所以對利率很敏感。兩種衡量方法：</p>
+<div class="cols">
+  <div><h4>重定價缺口（看損益）</h4><p>一年內會重新訂價的資產減去負債。缺口 ＝ −200 億時，利率上升 1%，一年的淨利息收入約減少 2 億。</p></div>
+  <div><h4>存續期間缺口（看價值）</h4><p>資產與負債存續期間的差異，衡量利率變動對淨值（經濟價值）的影響，就是第 20 章例題 20-2 的方法。</p></div>
+</div>
+<p>SVB 的失敗，本質上就是存續期間缺口過大：資產是長天期債券，負債是隨時能提走的活期存款。</p>
+
+<h2 id="insurance">保險業：另一種金融中介</h2>
+<p>保險公司先收保費、後理賠，中間的時間差讓它累積了一大筆資金（巴菲特稱之為「浮存金」）。它的獲利有兩個來源：</p>
+<div class="cols">
+  <div><h4>承保利潤</h4><p>保費收入 − 理賠 − 營運費用。產險業常用<strong>綜合率</strong>（理賠與費用 ÷ 保費）衡量，低於 100% 代表承保本業賺錢。</p></div>
+  <div><h4>投資收益</h4><p>把浮存金投資在債券、股票、不動產。壽險業的負債期限長達數十年，是長天期債券的主要買家。</p></div>
+</div>
+<div class="box tw"><span class="box-title">台灣壽險業的利差損與制度轉型</span>
+<p>1990 年代台灣壽險業賣出大量保證利率 6–8% 的保單，之後市場利率長期走低，投資報酬追不上當年承諾的利率，形成長達二十多年的<strong>利差損</strong>。這也是台灣壽險業大舉投資海外高收益資產、承擔匯率風險的背景。2026 年起，台灣壽險業正式接軌國際財務報導準則 IFRS 17 與新一代清償能力制度（TW-ICS），負債改以市場利率重新衡量，讓過去被成本法掩蓋的利率風險攤在陽光下。</p></div>
+
+<h2 id="regulation">台灣的金融監理架構</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>機構</th><th>職責</th></tr></thead>
+<tbody>
+<tr><td>金融監督管理委員會（金管會）</td><td>統一監理銀行、證券、<a class="term" href="25-glossary.html#t93" title="在交易所交易的標準化遠期合約，以保證金交易並每日結算。">期貨</a>、保險。轄下有銀行局、證券期貨局、保險局、檢查局。</td></tr>
+<tr><td>中央銀行</td><td>貨幣政策、匯率、支付系統、金融穩定；房市信用管制。</td></tr>
+<tr><td>中央<a class="term" href="25-glossary.html#t49" title="銀行倒閉時保障存款人的制度。台灣每家銀行每人最高 300 萬元，美國 25 萬美元。">存款保險</a>公司</td><td>存款保險、問題金融機構處理。</td></tr>
+<tr><td>證交所、櫃買中心、期交所</td><td>市場營運與自律監理：上市審查、交易監視、資訊揭露。</td></tr>
+<tr><td>金融消費評議中心</td><td>處理金融消費爭議（2011 年依《金融消費者保護法》成立）。</td></tr>
+<tr><td>法務部調查局、檢察署</td><td>偵辦內線交易、操縱股價、掏空、洗錢等金融犯罪。</td></tr>
+</tbody></table></div>
+<h3>市場紀律的紅線</h3>
+<ul>
+<li><strong>內線交易：</strong>知悉尚未公開、足以影響股價的重大消息（例如財報、併購），在消息公開前（及公開後 18 小時內）買賣股票，屬刑事犯罪。</li>
+<li><strong>操縱股價：</strong>連續以高價買入、相對成交、散布不實消息等方式影響市場價格。</li>
+<li><strong>財報不實與掏空：</strong>第 17 章的博達案即是。</li>
+<li><strong>洗錢防制（AML）與認識客戶（KYC）：</strong>開戶要求身分驗證、大額或可疑交易要申報；這也是你開戶時要填一堆資料的原因。</li>
+</ul>
+
+<h2 id="exercises">練習題</h2>
+<div class="exercises">
+<div class="exercise"><p class="ex-q">一個 5,000 萬的外匯部位，日波動度 0.6%。求 1 天 95% VaR 與 1 天 99% VaR。</p>
+<details><summary>看詳解</summary><div><p>95%：5,000 萬 × 0.6% × 1.645 ≈ <strong>49.4 萬</strong>。99%：5,000 萬 × 0.6% × 2.326 ≈ <strong>69.8 萬</strong>。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">銀行有一筆 5 億的放款，PD 1.5%、擔保品使回收率為 70%。預期損失是多少？若沒有擔保品、回收率只有 30% 呢？</p>
+<details><summary>看詳解</summary><div><p>有擔保：LGD ＝ 30%，EL ＝ 5 億 × 1.5% × 30% ＝ <strong>225 萬</strong>。無擔保：LGD ＝ 70%，EL ＝ 5 億 × 1.5% × 70% ＝ <strong>525 萬</strong>。擔保品大幅降低了預期損失，所以有擔保放款的利率較低。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">一家銀行風險性資產 2,000 億、普通股權益 150 億。若最低要求（含緩衝）為 7%，它的資本適足嗎？還能再承作多少風險權重 100% 的放款？</p>
+<details><summary>看詳解</summary><div><p>比率 ＝ 150 ÷ 2,000 ＝ 7.5% ＞ 7%，符合。最多可支撐的 RWA ＝ 150 ÷ 7% ≈ 2,143 億，還能再增加約 <strong>143 億</strong>的 100% 風險權重放款。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">為什麼 99% 的 VaR 在 2008 年經常被「突破」好幾次，遠多於「每 100 天 1 次」？</p>
+<details><summary>看詳解</summary><div><p>(1) 模型用平靜時期的資料估計波動度，危機時波動度暴增；(2) 真實報酬有<a class="term" href="25-glossary.html#t9" title="極端事件發生的頻率遠高於常態分配的預測，是真實金融報酬的特徵。">肥尾</a>，常態分配低估了極端事件；(3) 危機中資產相關性同時上升，分散效果消失；(4) 流動性枯竭，無法以模型假設的價格出場。</p></div></details></div>
+</div>
+
+<section class="takeaways"><span class="seal" aria-hidden="true">要</span>
+<h3>本章重點</h3>
+<ol>
+<li>金融機構面對市場、信用、流動性、利率、作業風險；風險管理是核心業務。</li>
+<li>VaR 衡量門檻損失，ES 衡量尾部平均損失；兩者都要搭配壓力測試與回溯測試。</li>
+<li>信用的預期損失 ＝ PD × LGD × EAD，靠訂價與備抵吸收；非預期損失靠資本吸收。</li>
+<li>巴塞爾三提高資本品質，加入槓桿比率與流動性規範。</li>
+<li>保險業靠承保與投資兩條腿賺錢；台灣的監理由金管會、央行、存保與交易所分工。</li>
+</ol>
+</section>
+</article>
+</main>
+</body>
+</html>

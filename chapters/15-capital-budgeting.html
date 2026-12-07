@@ -23,7 +23,7 @@
 <header class="chapter-head"><span class="seal" aria-hidden="true">十五</span><span class="kicker">第六部：公司理財（進階）</span></header>
 <h1>資本預算</h1>
 <p class="prereq">進階篇 ・ 建議先讀：第 14 章（貨幣的時間價值）、第 5 章（財報三表）。</p>
-<p class="lede">台積電要不要在海外蓋一座新廠？一家咖啡連鎖要不要開第 100 家店？這些動輒數億、數千億的決策，背後的核心工具都一樣：估計專案會帶來的現金流，用資金成本折現，看看創造的價值是正還是負。這就是資本預算，也是公司理財最核心的一章。</p>
+<p class="lede">台積電要不要在海外蓋一座新廠？一家咖啡連鎖要不要開第 100 家店？這些動輒數億、數千億的決策，背後的核心工具都一樣：估計專案會帶來的現金流，用資金成本<a class="term" href="25-glossary.html#t74" title="把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。">折現</a>，看看創造的價值是正還是負。這就是資本預算，也是公司理財最核心的一章。</p>
 
 <div class="box tldr"><span class="box-title">一句話版本</span>
 <p><strong>NPV ＞ 0 就投資。</strong>NPV 是專案所有「增量、稅後、現金」流量，用適當風險的資金成本折現後的加總，代表這個專案為股東創造的價值。IRR、回收期都只是輔助，它們在某些情況下會給出錯誤答案。</p></div>
@@ -33,7 +33,7 @@
 <h2 id="npv">淨現值：唯一可靠的決策法則</h2>
 <div class="formula">NPV ＝ −I<sub>0</sub> ＋ CF<sub>1</sub>÷(1＋r) ＋ CF<sub>2</sub>÷(1＋r)<sup>2</sup> ＋ … ＋ CF<sub>n</sub>÷(1＋r)<sup>n</sup>
 <span class="where"><var>I<sub>0</sub></var>：期初投資　<var>CF<sub>t</sub></var>：第 t 年的增量自由現金流　<var>r</var>：資金成本（風險相當的投資，投資人要求的報酬率；第 16 章教你怎麼算）。</span></div>
-<p>NPV 的意義：如果你接受這個專案，公司價值會增加 NPV 這麼多。NPV ＝ 0 代表專案的報酬剛好等於投資人的機會成本——不賺不賠；NPV ＞ 0 代表超額報酬。</p>
+<p>NPV 的意義：如果你接受這個專案，公司價值會增加 NPV 這麼多。NPV ＝ 0 代表專案的報酬剛好等於投資人的<a class="term" href="25-glossary.html#t0" title="選擇某件事時，放棄的「次佳選擇」能帶來的價值。利率與要求報酬率本質上都是機會成本。">機會成本</a>——不賺不賠；NPV ＞ 0 代表超額報酬。</p>
 <p>為什麼 NPV 是最好的法則？因為它同時滿足三件事：<strong>考慮了貨幣時間價值、使用了全部的現金流、用了正確的風險調整折現率</strong>。而且 NPV 可以相加：兩個獨立專案的 NPV 加起來，就是同時做兩個的價值。</p>
 
 <h2 id="cashflow">估計增量現金流：魔鬼在這裡</h2>
@@ -63,7 +63,7 @@
 <tr><td>＝ 營業現金流</td><td class="num"></td><td class="num">320</td><td class="num">320</td></tr>
 <tr><td>資本支出／設備稅後殘值</td><td class="num">−1,000</td><td class="num"></td><td class="num">＋120</td></tr>
 <tr><td>營運資金</td><td class="num">−100</td><td class="num"></td><td class="num">＋100</td></tr>
-<tr class="total"><td>自由現金流</td><td class="num">−1,100</td><td class="num">320</td><td class="num">540</td></tr>
+<tr class="total"><td><a class="term" href="25-glossary.html#t87" title="營業現金流減去資本支出，公司可自由分配的現金。">自由現金流</a></td><td class="num">−1,100</td><td class="num">320</td><td class="num">540</td></tr>
 </tbody></table></div>
 <ul>
 <li>設備帳面價值已折舊到 0，賣 150 萬全部是利得，要繳 20% 的稅：稅後殘值 ＝ 150 × 0.8 ＝ 120。</li>
@@ -98,7 +98,7 @@
 <div class="table-wrap"><table>
 <thead><tr><th>法則</th><th>做法</th><th>優點</th><th>缺點</th></tr></thead>
 <tbody>
-<tr><td>回收期</td><td>多久能收回投資</td><td>簡單，反映流動性風險</td><td>忽略時間價值與回收後的現金流</td></tr>
+<tr><td>回收期</td><td>多久能收回投資</td><td>簡單，反映<a class="term" href="25-glossary.html#t2" title="資產能多快、多便宜地換成現金而不必降價求售。現金最高，房地產很低。">流動性</a>風險</td><td>忽略時間價值與回收後的現金流</td></tr>
 <tr><td>折現回收期</td><td>用現值算回收期</td><td>考慮了時間價值</td><td>仍忽略回收後的現金流</td></tr>
 <tr><td>獲利指數 PI</td><td>未來現金流現值 ÷ 期初投資</td><td>資本有限時，可用來排序專案</td><td>互斥專案時可能與 NPV 衝突</td></tr>
 <tr><td>會計報酬率</td><td>平均會計利潤 ÷ 平均投資</td><td>資料取得容易</td><td>用利潤而非現金，忽略時間價值</td></tr>
@@ -118,7 +118,7 @@
 <h3>實質選擇權：NPV 沒算到的彈性</h3>
 <p>傳統 NPV 假設決策是「現在做或不做、做了就不能改」。但現實中，管理層有彈性：</p>
 <ul>
-<li><strong>擴張選擇權：</strong>先開一家試點店，成功再展店。第一家店本身 NPV 可能是負的，但它買到了「未來擴張的權利」。</li>
+<li><strong>擴張<a class="term" href="25-glossary.html#t96" title="在未來以約定價格買進（買權）或賣出（賣權）的權利。">選擇權</a>：</strong>先開一家試點店，成功再展店。第一家店本身 NPV 可能是負的，但它買到了「未來擴張的權利」。</li>
 <li><strong>延遲選擇權：</strong>等市場更明朗再投資。</li>
 <li><strong>放棄選擇權：</strong>專案失敗時可以止損、出售設備。</li>
 </ul>
@@ -139,7 +139,7 @@
 <details><summary>看詳解</summary><div><p>NPV ＝ −1,100 ＋ 320 × [1 − 1.12<sup>−4</sup>] ÷ 0.12 ＋ 540 ÷ 1.12<sup>5</sup> ≈ <strong>＋178.4 萬</strong>，仍然接受。只要資金成本低於 IRR（約 17.9%），NPV 就是正的。</p></div></details></div>
 
 <div class="exercise"><p class="ex-q">一家公司三年前花 200 萬做了市場調查，現在要決定是否推出新產品。這 200 萬要不要計入現金流？</p>
-<details><summary>看詳解</summary><div><p>不要。它是<strong>沉沒成本</strong>：無論現在做什麼決定，這筆錢都回不來了，所以與決策無關。</p></div></details></div>
+<details><summary>看詳解</summary><div><p>不要。它是<strong><a class="term" href="25-glossary.html#t1" title="已經發生、無論做什麼決定都收不回來的成本，理性決策時應該忽略。">沉沒成本</a></strong>：無論現在做什麼決定，這筆錢都回不來了，所以與決策無關。</p></div></details></div>
 
 <div class="exercise"><p class="ex-q">現金流 −100、＋230、−132，請驗證 10% 與 20% 都是 IRR。資金成本 15% 時 NPV 是多少？</p>
 <details><summary>看詳解</summary><div><p>r＝10%：−100 ＋ 230÷1.1 − 132÷1.21 ＝ −100 ＋ 209.09 − 109.09 ＝ 0。r＝20%：−100 ＋ 191.67 − 91.67 ＝ 0。r＝15%：−100 ＋ 200 − 99.81 ≈ <strong>＋0.19</strong>。NPV 只在 10% 到 20% 之間為正，用 IRR 法則根本無法判斷。</p></div></details></div>

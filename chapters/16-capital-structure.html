@@ -22,8 +22,8 @@
 <article class="content">
 <header class="chapter-head"><span class="seal" aria-hidden="true">十六</span><span class="kicker">第六部：公司理財（進階）</span></header>
 <h1>資本成本與資本結構</h1>
-<p class="prereq">進階篇 ・ 建議先讀：第 15 章（資本預算）。第 19 章會正式推導 CAPM，本章先借用它的結論。</p>
-<p class="lede">上一章說「用資金成本折現」，但資金成本從哪裡來？這一章回答兩個相關的問題：公司籌錢的成本是多少（WACC）？以及公司應該借多少錢、發多少股票（資本結構）？後者催生了兩座諾貝爾獎，也是金融學最優雅的理論之一。</p>
+<p class="prereq">進階篇 ・ 建議先讀：第 15 章（資本預算）。第 19 章會正式推導 <a class="term" href="25-glossary.html#t167" title="資本資產定價模型：E(R) ＝ rf ＋ β[E(Rm) − rf]。">CAPM</a>，本章先借用它的結論。</p>
+<p class="lede">上一章說「用資金成本<a class="term" href="25-glossary.html#t74" title="把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。">折現</a>」，但資金成本從哪裡來？這一章回答兩個相關的問題：公司籌錢的成本是多少（WACC）？以及公司應該借多少錢、發多少股票（資本結構）？後者催生了兩座諾貝爾獎，也是金融學最優雅的理論之一。</p>
 
 <div class="box tldr"><span class="box-title">一句話版本</span>
 <p>WACC 是股東與債權人要求報酬的加權平均，是評估公司「平均風險」專案的折現率。MM 定理證明：在完美市場中，借多借少不會改變公司價值；現實中，<strong>利息可以抵稅</strong>讓舉債有好處，<strong>財務困境成本</strong>讓舉債有壞處，兩者的平衡決定了合理的負債水準。</p></div>
@@ -38,14 +38,14 @@
 <h3>權益資金成本：股東要多少？</h3>
 <p>股東沒有合約保證的報酬，只能推估。兩種主流方法：</p>
 <ul>
-<li><strong>CAPM：</strong>r<sub>E</sub> ＝ r<sub>f</sub> ＋ β × 市場風險溢酬。β 衡量股票相對大盤的系統性風險（第 19 章詳述）。</li>
+<li><strong>CAPM：</strong>r<sub>E</sub> ＝ r<sub>f</sub> ＋ β × 市場<a class="term" href="25-glossary.html#t18" title="因承擔風險而要求的額外報酬。">風險溢酬</a>。β 衡量股票相對大盤的<a class="term" href="25-glossary.html#t110" title="影響整體市場、無法透過分散消除的風險。">系統性風險</a>（第 19 章詳述）。</li>
 <li><strong>股利成長模型：</strong>由 P<sub>0</sub> ＝ D<sub>1</sub> ÷ (r − g) 反推：r<sub>E</sub> ＝ D<sub>1</sub> ÷ P<sub>0</sub> ＋ g。只適用於穩定配息、穩定成長的公司。</li>
 </ul>
 <h3>負債資金成本：債權人要多少？</h3>
-<p>用公司現有債券的<strong>殖利率</strong>（不是票面利率），或同信用評等公司的借款利率。重點是「現在」借錢要付多少，而不是過去借的利率。</p>
+<p>用公司現有債券的<strong><a class="term" href="25-glossary.html#t76" title="以目前價格買入債券並持有到期的年化報酬率，與債券價格反向變動。">殖利率</a></strong>（不是<a class="term" href="25-glossary.html#t75" title="債券每年固定支付的利息占面額的比例。">票面利率</a>），或同<a class="term" href="25-glossary.html#t78" title="評等機構對發行人違約風險的評分，BBB− 以上為投資等級。">信用評等</a>公司的借款利率。重點是「現在」借錢要付多少，而不是過去借的利率。</p>
 
 <div class="worked"><span class="worked-title">例題 16-1：計算 WACC</span><div>
-<p>某上市公司股票市值 600 億、負債市值 400 億。無風險利率 3%、β ＝ 1.2、市場風險溢酬 5.5%；公司債殖利率 4.5%；稅率 20%。</p>
+<p>某上市公司股票市值 600 億、負債市值 400 億。<a class="term" href="25-glossary.html#t17" title="幾乎不可能違約的投資報酬，通常以公債殖利率代表。">無風險利率</a> 3%、β ＝ 1.2、市場風險溢酬 5.5%；公司債殖利率 4.5%；稅率 20%。</p>
 <ol>
 <li>r<sub>E</sub> ＝ 3% ＋ 1.2 × 5.5% ＝ 9.6%</li>
 <li>稅後 r<sub>D</sub> ＝ 4.5% × (1 − 0.2) ＝ 3.6%</li>
@@ -64,7 +64,7 @@
 <tr><td>損益兩平：50 萬</td><td class="num">0.40</td><td class="num">0.40</td></tr>
 <tr><td>景氣好：100 萬</td><td class="num">0.80</td><td class="num">1.20</td></tr>
 </tbody></table></div>
-<p>槓桿讓 EPS 在景氣好時更高、景氣差時更低：<strong>平均報酬提高了，風險也提高了</strong>。所以股東在有槓桿時會要求更高的報酬——這就是 MM 第二定理的直覺。</p>
+<p><a class="term" href="25-glossary.html#t95" title="用借來的錢或保證金放大部位，同時放大獲利與虧損。">槓桿</a>讓 EPS 在景氣好時更高、景氣差時更低：<strong>平均報酬提高了，風險也提高了</strong>。所以股東在有槓桿時會要求更高的報酬——這就是 MM 第二定理的直覺。</p>
 </div></div>
 
 <h2 id="mm">MM 定理：資本結構無關論</h2>
@@ -86,7 +86,7 @@
 <div class="cols">
   <div><h4>抵換理論</h4><p>最適負債 ＝ 稅盾的好處與<strong>財務困境成本</strong>的平衡點。困境成本包括：直接成本（律師、破產程序）與間接成本（客戶不敢買、供應商要求現金、員工離職、被迫放棄好專案）。獲利穩定、有形資產多的公司（公用事業）可以多借；獲利波動大、無形資產為主的公司（生技、軟體）應少借。</p></div>
   <div><h4>融資順位理論</h4><p>經理人比外部投資人更了解公司（資訊不對稱）。發行新股會被市場解讀為「經理人覺得股價高估了」，股價因此下跌。所以公司偏好的順序是：<strong>內部資金 → 舉債 → 最後才發新股</strong>。這解釋了為什麼最賺錢的公司往往負債最少。</p></div>
-  <div><h4>代理成本</h4><p>負債可以約束經理人：每年必須付利息，就不能把現金浪費在沒效益的帝國擴張上（自由現金流假說）。但負債太高時，股東可能偏好高風險賭博（反正輸了是債權人買單），債權人因此要求更嚴格的契約條款。</p></div>
+  <div><h4>代理成本</h4><p>負債可以約束經理人：每年必須付利息，就不能把現金浪費在沒效益的帝國擴張上（<a class="term" href="25-glossary.html#t87" title="營業現金流減去資本支出，公司可自由分配的現金。">自由現金流</a>假說）。但負債太高時，股東可能偏好高風險賭博（反正輸了是債權人買單），債權人因此要求更嚴格的契約條款。</p></div>
 </div>
 
 <h3>β 的槓桿調整</h3>
@@ -101,7 +101,7 @@
 <li><strong>訊號效果：</strong>公司很少削減股利，所以宣布提高股利是「管理層對未來有信心」的訊號，股價通常會漲；削減股利則會重挫。</li>
 <li><strong>顧客效應：</strong>退休族偏好穩定配息，年輕投資人偏好成長。公司的股利政策會吸引特定類型的股東。</li>
 <li><strong>代理問題：</strong>把現金還給股東，可以避免經理人亂花。</li>
-<li><strong>庫藏股：</strong>比現金股利更有彈性（不會被視為長期承諾），近年美國公司回饋股東的主要方式。</li>
+<li><strong><a class="term" href="25-glossary.html#t91" title="公司買回自家股票，減少流通股數，是回饋股東的方式之一。">庫藏股</a>：</strong>比現金股利更有彈性（不會被視為長期承諾），近年美國公司回饋股東的主要方式。</li>
 </ul>
 
 <h2 id="governance">代理問題與公司治理</h2>
@@ -126,8 +126,8 @@
 <div class="exercise"><p class="ex-q">可比公司的 β 為 1.5、D/E ＝ 1、稅率 20%。你的公司 D/E ＝ 0.25，適用的 β 是多少？</p>
 <details><summary>看詳解</summary><div><p>先去槓桿：β<sub>U</sub> ＝ 1.5 ÷ [1 ＋ 0.8 × 1] ＝ 0.833。再加槓桿：β<sub>L</sub> ＝ 0.833 × [1 ＋ 0.8 × 0.25] ＝ <strong>1.0</strong>。</p></div></details></div>
 
-<div class="exercise"><p class="ex-q">為什麼一家公司宣布現金增資（發行新股）時，股價常常下跌？</p>
-<details><summary>看詳解</summary><div><p>融資順位理論：經理人掌握更多內部資訊，傾向在股價被高估時發行新股。市場知道這一點，就把增資解讀為「股價可能偏高」的訊號而下修股價。此外，新股也會稀釋每股盈餘。</p></div></details></div>
+<div class="exercise"><p class="ex-q">為什麼一家公司宣布現金<a class="term" href="25-glossary.html#t29" title="公司發行新股向股東籌措資金。">增資</a>（發行新股）時，股價常常下跌？</p>
+<details><summary>看詳解</summary><div><p>融資順位理論：經理人掌握更多內部資訊，傾向在股價被高估時發行新股。市場知道這一點，就把增資解讀為「股價可能偏高」的訊號而下修股價。此外，新股也會稀釋<a class="term" href="25-glossary.html#t83" title="稅後淨利除以流通股數。">每股盈餘</a>。</p></div></details></div>
 </div>
 
 <section class="takeaways"><span class="seal" aria-hidden="true">要</span>

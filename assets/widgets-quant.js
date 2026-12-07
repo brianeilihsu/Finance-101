@@ -64,7 +64,7 @@
     const sTan = w.stat("切點組合（A 權重）");
     const sSharpe = w.stat("最大夏普比率");
     const chart = w.chart(260);
-    w.legend([["A/B 組合（虛線段為無效率）", C.engrave], ["資本市場線 CML", C.seal]]);
+    w.legend([["A/B 組合（實線為效率前緣、虛線為無效率段，綠點為最小變異組合）", C.engrave], ["資本市場線 CML", C.seal]]);
     w.onUpdate(() => {
       const a = { m: muA.value, s: sdA.value };
       const b = { m: muB.value, s: sdB.value };
@@ -73,7 +73,7 @@
         m: x * a.m + (1 - x) * b.m,
         s: Math.sqrt(x * x * a.s * a.s + (1 - x) * (1 - x) * b.s * b.s + 2 * x * (1 - x) * cov),
       });
-      const xs = range(-0.2, 1.4, 0.01);
+      const xs = range(0, 1.25, 0.01);
       const pts = xs.map((x) => ({ x, ...port(x) }));
       const mv = pts.reduce((m, p) => (p.s < m.s ? p : m), pts[0]);
       const tan = pts.filter((p) => p.s > 0).reduce((m, p) => ((p.m - rf.value) / p.s > (m.m - rf.value) / m.s ? p : m), pts[1]);
@@ -91,8 +91,8 @@
           { color: C.seal, points: [{ x: 0, y: rf.value }, { x: sMax, y: rf.value + sharpe * sMax }] },
         ],
         markers: [
-          { x: tan.s, y: tan.m, label: "切點（市場組合）", color: C.seal },
-          { x: mv.s, y: mv.m, label: "最小變異", color: C.engrave },
+          { x: tan.s, y: tan.m, label: "切點組合", color: C.seal },
+          { x: mv.s, y: mv.m, label: "", color: C.engrave },
         ],
         yMin: 0,
         yMax: Math.max(a.m, b.m) * 1.4,
@@ -299,11 +299,16 @@
       sBS.set(fmt.dec(bsVal, 3));
       sQ.set(fmt.pct(one.p, 1));
       const ns = range(1, 80);
+      const path = ns.map((nn) => ({ x: nn, y: crr(...args, nn, amer, isCall).price }));
+      const ys = path.map((pt) => pt.y).concat(bsVal);
+      const spread = Math.max(...ys) - Math.min(...ys) || 1;
       F.lineChart(chart, {
-        series: [{ color: C.engrave, width: 1.6, points: ns.map((nn) => ({ x: nn, y: crr(...args, nn, amer, isCall).price })) }],
+        series: [{ color: C.engrave, width: 1.6, points: path }],
+        yMin: Math.max(0, Math.min(...ys) - spread * 0.15),
+        yMax: Math.max(...ys) + spread * 0.15,
         hlines: [{ y: bsVal, label: amer ? "BS（歐式）——美式較高" : "Black-Scholes", color: C.seal }],
         xFmt: (v) => `N=${v}`,
-        yFmt: (v) => fmt.dec(v, 1),
+        yFmt: (v) => fmt.dec(v, 2),
       });
     });
     w.note("注意：風險中立機率 p 不是股價真的上漲的機率。定價靠的是「複製」：用股票與借貸組出一個在每個節點都跟選擇權一模一樣的投資組合，它的成本就是選擇權的價格——不需要知道股價真實的漲跌機率。美式賣權可以提前履約，所以價格高於歐式。");

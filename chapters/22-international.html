@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22 國際財務管理｜Finance 101</title>
+<meta name="description" content="拋補與未拋補利率平價、購買力平價、實質匯率、國際費雪效果、企業的三種匯率曝險與避險工具、國際投資與國家風險。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%23c23b22' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23c23b22'%3E財%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/core.js" defer></script>
+<script src="../assets/widgets-markets.js" defer></script>
+<script src="../assets/widgets-life.js" defer></script>
+<script src="../assets/widgets-corporate.js" defer></script>
+<script src="../assets/widgets-quant.js" defer></script>
+</head>
+<body>
+<main>
+<article class="content">
+<header class="chapter-head"><span class="seal" aria-hidden="true">二十二</span><span class="kicker">第八部：國際財務與風險（進階）</span></header>
+<h1>國際財務管理</h1>
+<p class="prereq">進階篇 ・ 建議先讀：第 8 章（全球金融體系）、第 21 章（無套利原則）。</p>
+<p class="lede">台積電的營收大多以美元計價、成本有很大一部分是新台幣；壽險公司的資產是美元債券、負債是新台幣保單；你的退休金可能有一半投資在海外。匯率不只是新聞上的數字，它直接決定企業的獲利和你的財富。這一章教你用平價關係理解匯率，並學會管理匯率風險。</p>
+
+<div class="box tldr"><span class="box-title">一句話版本</span>
+<p>四個平價關係把利率、通膨、即期與遠期匯率串在一起。其中<strong>拋補利率平價</strong>由套利強制成立；其他幾個只是長期傾向，短期經常失靈。企業面對交易、換算、經濟三種匯率曝險，可以用遠期、<a class="term" href="25-glossary.html#t96" title="在未來以約定價格買進（買權）或賣出（賣權）的權利。">選擇權</a>和自然避險管理。</p></div>
+
+<div data-toc></div>
+
+<h2 id="cip">拋補利率平價（CIP）</h2>
+<div class="formula">F ÷ S ＝ (1 ＋ i<sub>本國</sub>) ÷ (1 ＋ i<sub>外國</sub>)
+<span class="where">以 USD/TWD 報價（1 美元兌多少台幣）：<var>F</var>：遠期匯率　<var>S</var>：即期匯率　<var>i<sub>本國</sub></var>：台幣利率　<var>i<sub>外國</sub></var>：美元利率。</span></div>
+<p>兩種「拿台幣存一年」的方法必須給出相同結果：(a) 直接存台幣；(b) 換成美元存美元利率，同時用遠期合約鎖定一年後換回台幣的匯率。因為 (b) 完全沒有匯率風險（已經「拋補」），如果兩者不相等就有無風險套利。</p>
+<div class="worked"><span class="worked-title">例題 22-1</span><div>
+<p>即期 31.00、台幣 1 年利率 1.7%、美元 1 年利率 4.0%。</p>
+<ol>
+<li>F ＝ 31.00 × 1.017 ÷ 1.040 ＝ <strong>30.31</strong>。</li>
+<li>遠期比即期低約 0.69 元：美元遠期「<strong>貼水</strong>」約 2.2%，大致等於兩國利差（1.7% − 4.0%）。</li>
+<li>直覺：存美元多拿了 2.3% 的利息，但遠期換回台幣時少拿約 2.2%，兩者抵銷。</li>
+</ol>
+</div></div>
+<div data-widget="cip"></div>
+<div class="box tw"><span class="box-title">台灣壽險業的避險成本</span>
+<p>壽險公司持有美元債券、負債是台幣，如果用換匯交易把美元「換回」台幣避險，就要承擔上面的遠期貼水。美台利差 2–3 個<a class="term" href="25-glossary.html#t4" title="兩個百分比相減的單位。利率從 2% 到 3% 是上升 1 個百分點（但上升了 50%）。">百分點</a>時，<strong>完全避險的成本會吃掉美元債券相對台幣債券的大部分利差優勢</strong>。所以壽險業往往只避險一部分，承擔剩下的匯率風險。台灣也為此設計了「外匯價格變動準備金」機制，讓壽險業在台幣升值時能用準備金吸收匯損。這是 CIP 在真實世界中最直接的應用之一。</p></div>
+
+<h2 id="uip">未拋補利率平價（UIP）與遠期溢價之謎</h2>
+<p>如果不簽遠期合約、直接承擔匯率風險呢？UIP 主張：<strong>預期匯率變動 ≈ 兩國利差</strong>，也就是高利率貨幣應該預期貶值，剛好抵銷利差。</p>
+<p>但實證上 UIP 經常失靈：高利率貨幣平均而言<em>沒有</em>貶值那麼多，甚至還升值，這叫<strong>遠期溢價之謎</strong>。這正是第 8 章<a class="term" href="25-glossary.html#t72" title="借入低利貨幣、投資高利貨幣賺取利差。平倉時常引發劇烈波動。">套利交易</a>（借低利貨幣、買高利貨幣）長期有利可圖的原因。代價是偶發的劇烈崩跌：套利交易的報酬分配有明顯的左尾，就像「平常撿銅板、偶爾被壓路機輾過」。</p>
+
+<h2 id="ppp">購買力平價（PPP）</h2>
+<div class="formula">絕對 PPP：S ＝ P<sub>本國</sub> ÷ P<sub>外國</sub>
+<br>相對 PPP：預期匯率變動率 ≈ π<sub>本國</sub> − π<sub>外國</sub>
+<span class="where"><var>π</var>：通膨率。通膨較高的國家，貨幣傾向貶值。</span></div>
+<p>例：台灣通膨 2%、美國 3%，即期 31.00。依相對 PPP，一年後預期匯率 ≈ 31.00 × 1.02 ÷ 1.03 ≈ 30.70（台幣升值約 1%）。</p>
+<p>PPP 在短期幾乎沒有解釋力（匯率主要受資金流動影響），但在長期（10 年以上）與高通膨國家相當有效。偏離 PPP 的程度用<strong>實質匯率</strong>衡量：</p>
+<div class="formula">實質匯率 ＝ 名目匯率 × P<sub>外國</sub> ÷ P<sub>本國</sub></div>
+<p>實質匯率上升，代表本國商品相對便宜、出口競爭力上升。各國央行與國際機構常用「實質有效匯率指數」（對多個貿易夥伴加權）判斷一國貨幣是否被高估或低估。</p>
+
+<h2 id="fisher">國際費雪效果</h2>
+<p>把<a class="term" href="25-glossary.html#t24" title="名目利率 ≈ 實質利率 ＋ 預期通膨。">費雪方程式</a>（名目利率 ≈ <a class="term" href="25-glossary.html#t65" title="名目利率減去通膨率，代表真正的購買力報酬。">實質利率</a> ＋ 預期通膨）與相對 PPP 結合：如果各國實質利率相同，那麼<strong>利差就反映通膨差</strong>，而通膨差又反映預期匯率變動。四個平價關係形成一個閉環：</p>
+<div class="chain">
+  <span class="step">利差</span><span class="to">↔</span>
+  <span class="step">遠期溢價／貼水（CIP，套利強制）</span><span class="to">↔</span>
+  <span class="step">預期匯率變動（UIP）</span><span class="to">↔</span>
+  <span class="step">通膨差（PPP）</span><span class="to">↔</span>
+  <span class="step">利差（國際費雪）</span>
+</div>
+
+<h2 id="exposure">企業的三種匯率曝險</h2>
+<div class="cols">
+  <div><h4>交易曝險</h4><p>已經簽約、將來以外幣收付的現金流。例如三個月後要收 100 萬美元貨款。最明確、也最容易避險。</p></div>
+  <div><h4>換算曝險</h4><p>編製合併財報時，把海外子公司的外幣報表換算成本國貨幣產生的帳面損益。影響財報數字，但不一定影響現金。</p></div>
+  <div><h4>經濟曝險</h4><p>匯率長期變動對公司競爭力與未來現金流的影響。例如台幣長期升值，讓台灣出口商對日韓競爭者失去價格優勢。最重要，也最難避險。</p></div>
+</div>
+
+<h3>避險工具比較</h3>
+<div class="worked"><span class="worked-title">例題 22-2：出口商的三種選擇</span><div>
+<p>出口商三個月後收到 100 萬美元。即期 31.00、三個月遠期 30.83；一個<a class="term" href="25-glossary.html#t97" title="選擇權約定的交易價格，以及買方支付給賣方的價格。">履約價</a> 30.80、三個月期的美元賣權，權利金每美元 0.25 元。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>三個月後即期匯率</th><th class="num">不避險</th><th class="num">遠期避險</th><th class="num">買美元賣權</th></tr></thead>
+<tbody>
+<tr><td>29.50（台幣大升）</td><td class="num">2,950 萬</td><td class="num">3,083 萬</td><td class="num">3,055 萬</td></tr>
+<tr><td>30.83</td><td class="num">3,083 萬</td><td class="num">3,083 萬</td><td class="num">3,058 萬</td></tr>
+<tr><td>32.00（台幣大貶）</td><td class="num">3,200 萬</td><td class="num">3,083 萬</td><td class="num">3,175 萬</td></tr>
+</tbody></table></div>
+<p>賣權那一欄已扣除 25 萬權利金：匯率低於 30.80 時以 30.80 履約，高於時放棄履約、以市價賣出。遠期把結果完全鎖死；選擇權像保險，保住下檔、保留上檔，代價是權利金。沒有哪一種永遠最好，取決於公司對風險的容忍度。</p>
+</div></div>
+<ul>
+<li><strong>自然避險：</strong>讓收入與成本使用同一種貨幣。例如在美國設廠、以美元採購原料、借美元貸款，讓美元的流入與流出互相抵銷。台灣企業赴海外設廠，部分原因就是這個。</li>
+<li><strong>提前或延後收付：</strong>預期台幣升值時，提早把美元換成台幣。</li>
+<li><strong>計價貨幣選擇：</strong>盡量以本國貨幣報價，把匯率風險轉給對方（取決於議價能力）。</li>
+</ul>
+
+<h2 id="investment">國際投資與國家風險</h2>
+<p>投資海外資產的本國貨幣報酬，由兩部分組成：</p>
+<div class="formula">(1 ＋ R<sub>台幣</sub>) ＝ (1 ＋ R<sub>當地</sub>) × (1 ＋ 匯率變動)</div>
+<p>美股一年漲 10%，但同期美元對台幣貶值 5%，台灣投資人的實際報酬只有約 4.5%。匯率是海外投資額外的波動來源，但也提供了分散效果：台股與台幣常常一起漲（外資匯入時），所以持有美元資產在台灣股市大跌時往往能緩衝。</p>
+<p><strong>本土偏誤</strong>：各國投資人都過度偏重本國資產，即使國際分散能顯著降低風險。原因包括資訊、熟悉度、交易成本、匯率風險與法規。</p>
+<p><strong>國家風險</strong>包括政治風險（徵收、資本管制、制裁）、主權違約風險與移轉風險（外匯被限制匯出）。評估方法包括主權<a class="term" href="25-glossary.html#t78" title="評等機構對發行人違約風險的評分，BBB− 以上為投資等級。">信用評等</a>、主權 CDS 利差、政治風險指數。在資本預算中，常見做法是在<a class="term" href="25-glossary.html#t74" title="把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。">折現</a>率中加入國家<a class="term" href="25-glossary.html#t18" title="因承擔風險而要求的額外報酬。">風險溢酬</a>，或直接在現金流中反映可能的不利情境。</p>
+
+<h2 id="exercises">練習題</h2>
+<div class="exercises">
+<div class="exercise"><p class="ex-q">歐元 1 年利率 2%、美元 1 年利率 4.5%、EUR/USD 即期 1.10（1 歐元兌 1.10 美元）。1 年期遠期 EUR/USD 是多少？</p>
+<details><summary>看詳解</summary><div><p>這裡報價是「1 歐元兌多少美元」，美元是計價貨幣（本國）、歐元是基準貨幣（外國）：F ＝ 1.10 × 1.045 ÷ 1.02 ≈ <strong>1.127</strong>。利率較低的歐元，遠期呈現升水。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">台灣投資人買了一檔美國 <a class="term" href="25-glossary.html#t101" title="在交易所買賣的基金，多數追蹤指數，費用低廉。">ETF</a>，一年上漲 8%；同期 USD/TWD 從 32.0 變成 30.4。台幣報酬是多少？</p>
+<details><summary>看詳解</summary><div><p>匯率變動 ＝ 30.4 ÷ 32.0 − 1 ＝ −5%。台幣報酬 ＝ 1.08 × 0.95 − 1 ＝ <strong>2.6%</strong>。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">一家台灣進口商三個月後要支付 50 萬美元，最怕什麼？應該用遠期買進還是賣出美元？如果用選擇權，應該買買權還是賣權？</p>
+<details><summary>看詳解</summary><div><p>進口商怕<strong>美元升值（台幣貶值）</strong>，因為要付出更多台幣。應該<strong>預購遠期美元</strong>（今天鎖定買入匯率），或<strong>買進美元買權</strong>（設定買入匯率的上限）。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">A 國通膨 10%、B 國通膨 2%，A 對 B 的匯率是 100。依相對 PPP，一年後匯率大約是多少？</p>
+<details><summary>看詳解</summary><div><p>A 國貨幣應貶值約 8%：100 × 1.10 ÷ 1.02 ≈ <strong>107.8</strong>（1 單位 B 國貨幣兌換的 A 國貨幣變多）。</p></div></details></div>
+</div>
+
+<section class="takeaways"><span class="seal" aria-hidden="true">要</span>
+<h3>本章重點</h3>
+<ol>
+<li>拋補利率平價由套利強制：F/S ＝ (1 ＋ i<sub>本國</sub>)/(1 ＋ i<sub>外國</sub>)；它決定了避險成本。</li>
+<li>未拋補利率平價經常失靈（遠期溢價之謎），這是套利交易的報酬來源與風險來源。</li>
+<li><a class="term" href="25-glossary.html#t71" title="長期而言，匯率應使同一商品在各國價格相同。大麥克指數是其通俗版本。">購買力平價</a>短期無效、長期有效；實質匯率衡量貨幣高估或低估。</li>
+<li>企業有交易、換算、經濟三種曝險；工具包括遠期、選擇權與自然避險。</li>
+<li>海外投資報酬 ＝ 當地報酬 × 匯率變動；國際分散有效，但要管理匯率與國家風險。</li>
+</ol>
+</section>
+</article>
+</main>
+</body>
+</html>

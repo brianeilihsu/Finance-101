@@ -97,7 +97,7 @@
     const w = F.widget(root, {
       title: "投資專案評估：NPV 與 IRR",
       tag: "第 15 章",
-      sub: "期初投入一筆資本支出，之後每年產生現金流（逐年成長），專案結束時有殘值。右邊的曲線叫「NPV 剖面」：折現率越高，NPV 越低；曲線穿過 0 的那一點就是 IRR。",
+      sub: "期初投入一筆資本支出，之後每年產生現金流（逐年成長），專案結束時有殘值。下方的曲線叫「NPV 剖面」：折現率越高，NPV 越低；曲線穿過 0 的那一點就是 IRR。",
     });
     const capex = w.slider({ label: "期初投資", min: 100, max: 2000, step: 50, value: 1000, fmt: (v) => `${v} 萬` });
     const cf1 = w.slider({ label: "第一年現金流", min: 20, max: 500, step: 10, value: 180, fmt: (v) => `${v} 萬` });
@@ -157,11 +157,11 @@
     const tax = w.slider({ label: "公司所得稅率", min: 0, max: 40, value: 20, fmt: (v) => `${v}%` });
     const lev = w.slider({ label: "負債佔公司價值 D/V", min: 0, max: 90, value: 40, fmt: (v) => `${v}%` });
     const sRe = w.stat("股東要求報酬 rₑ");
-    const sRd = w.stat("負債成本 r_d");
+    const sRd = w.stat("負債成本");
     const sW = w.stat("稅後 WACC");
     const sOpt = w.stat("WACC 最低點");
     const chart = w.chart(240);
-    w.legend([["權益成本 rₑ", C.seal], ["負債成本 r_d", C.ledger], ["稅後 WACC", C.engrave]]);
+    w.legend([["權益成本 rₑ", C.seal], ["負債成本", C.ledger], ["稅後 WACC", C.engrave]]);
     // Teaching model:
     //   WACC(D/V) = rᵤ × (1 − t × D/V)        ← MM with corporate taxes (tax shield)
     //             + k × max(0, D/V − 25%)²     ← expected financial-distress cost

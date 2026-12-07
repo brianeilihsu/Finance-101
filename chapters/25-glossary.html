@@ -29,131 +29,252 @@
 
 <div data-toc></div>
 
+<h2 id="g-basics">基礎概念</h2>
+<dl class="gloss">
+<dt id="t0">機會成本<small>Opportunity cost</small></dt><dd>選擇某件事時，放棄的「次佳選擇」能帶來的價值。利率與要求報酬率本質上都是機會成本。<a href="00-toolkit.html#opportunity">序章</a></dd>
+<dt id="t1">沉沒成本<small>Sunk cost</small></dt><dd>已經發生、無論做什麼決定都收不回來的成本，理性決策時應該忽略。<a href="00-toolkit.html#opportunity">序章</a></dd>
+<dt id="t2">流動性<small>Liquidity</small></dt><dd>資產能多快、多便宜地換成現金而不必降價求售。現金最高，房地產很低。<a href="00-toolkit.html#positions">序章</a></dd>
+<dt id="t3">股東權益<small>Shareholders' equity</small></dt><dd>資產減去負債，真正屬於股東的部分。個人版本稱為淨值。<a href="00-toolkit.html#balance">序章</a></dd>
+<dt id="t4">百分點<small>Percentage point</small></dt><dd>兩個百分比相減的單位。利率從 2% 到 3% 是上升 1 個百分點（但上升了 50%）。<a href="00-toolkit.html#returns">序章</a></dd>
+<dt id="t5">基點<small>Basis point, bp</small></dt><dd>0.01 個百分點。升息 25 個基點 ＝ 0.25 個百分點，台灣俗稱一碼。<a href="00-toolkit.html#returns">序章</a></dd>
+<dt id="t6">期望值<small>Expected value</small></dt><dd>每種結果乘以機率後加總，代表重複很多次之後的平均。<a href="00-toolkit.html#risk">序章</a></dd>
+<dt id="t7">標準差<small>Standard deviation</small></dt><dd>衡量結果偏離平均有多遠。報酬的標準差在金融業稱為波動度。<a href="00-toolkit.html#risk">序章</a></dd>
+<dt id="t8">波動度<small>Volatility</small></dt><dd>報酬的標準差，最常用的風險指標，通常以年化表示。<a href="00-toolkit.html#risk">序章</a></dd>
+<dt id="t9">肥尾<small>Fat tails</small></dt><dd>極端事件發生的頻率遠高於常態分配的預測，是真實金融報酬的特徵。<a href="00-toolkit.html#risk">序章</a></dd>
+<dt id="t10">放空<small>Short selling</small></dt><dd>借入資產先賣出、之後買回歸還，價格下跌時獲利，理論上虧損沒有上限。<a href="06-markets.html#futures">第 6 章</a></dd>
+<dt id="t11">多單<small>Long position</small></dt><dd>約定未來買進或已經持有的部位，價格上漲時獲利。相對的是空單。<a href="06-markets.html#futures">第 6 章</a></dd>
+<dt id="t12">平倉<small>Close out</small></dt><dd>以反向交易了結既有部位。<a href="06-markets.html#futures">第 6 章</a></dd>
+<dt id="t13">交割<small>Settlement</small></dt><dd>合約到期時實際交付資產（實物交割）或結算價差（現金結算）。<a href="06-markets.html#futures">第 6 章</a></dd>
+<dt id="t14" data-nolink>融資<small>Margin buying (Taiwan)</small></dt><dd>在台股向券商借錢買股票。擔保維持率不足又沒補錢時會被強制賣出，俗稱斷頭。融券則是借股票來賣（放空）。<a href="06-markets.html#futures">第 6 章</a></dd>
+<dt id="t15">斷頭<small>Forced liquidation</small></dt><dd>融資或保證金交易的擔保品不足時，被券商或期貨商強制賣出。<a href="06-markets.html#futures">第 6 章</a></dd>
+<dt id="t16">要求報酬率<small>Required return</small></dt><dd>投資人承擔某項投資的風險時，最低要求的報酬率，約等於無風險利率加風險溢酬。<a href="05-stocks.html#valuation">第 5 章</a></dd>
+<dt id="t17">無風險利率<small>Risk-free rate</small></dt><dd>幾乎不可能違約的投資報酬，通常以公債殖利率代表。<a href="05-stocks.html#valuation">第 5 章</a></dd>
+<dt id="t18">風險溢酬<small>Risk premium</small></dt><dd>因承擔風險而要求的額外報酬。<a href="05-stocks.html#valuation">第 5 章</a></dd>
+<dt id="t19">成長股<small>Growth stock</small></dt><dd>獲利成長快、本益比高、配息少的股票，價值多來自遙遠的未來，對利率特別敏感。<a href="05-stocks.html#valuation">第 5 章</a></dd>
+<dt id="t20">價值股<small>Value stock</small></dt><dd>成長較慢但估值便宜、本益比低的股票，常穩定配息。<a href="05-stocks.html#valuation">第 5 章</a></dd>
+<dt id="t21">產出缺口<small>Output gap</small></dt><dd>實際產出偏離潛在產出（經濟正常全速運轉）的百分比。正值代表過熱。<a href="03-central-bank.html#jobs">第 3 章</a></dd>
+<dt id="t22">中性利率<small>Neutral rate, r*</small></dt><dd>既不刺激也不壓抑經濟的實質利率。<a href="03-central-bank.html#jobs">第 3 章</a></dd>
+<dt id="t23">總需求<small>Aggregate demand</small></dt><dd>整個經濟體對商品與服務的總購買量：消費、投資、政府支出與淨出口。<a href="07-macro.html#models">第 7 章</a></dd>
+<dt id="t24">費雪方程式<small>Fisher equation</small></dt><dd>名目利率 ≈ 實質利率 ＋ 預期通膨。<a href="07-macro.html#models">第 7 章</a></dd>
+<dt id="t25">貨幣數量學說<small>Quantity theory of money</small></dt><dd>M × V ＝ P × Y：貨幣數量乘以流通速度，等於物價乘以實質產出。<a href="07-macro.html#models">第 7 章</a></dd>
+<dt id="t26">未實現虧損<small>Unrealized loss</small></dt><dd>資產市價低於帳面成本、但尚未賣出的虧損。賣出時才「認列」。<a href="09-crises.html#svb">第 9 章</a></dd>
+<dt id="t27">持有至到期<small>Held to maturity</small></dt><dd>按成本衡量、打算持有到到期日的債券分類，市價波動不影響帳面。<a href="09-crises.html#svb">第 9 章</a></dd>
+<dt id="t28">分券<small>Tranche</small></dt><dd>把同一池資產的現金流切成優先順序不同的幾層，損失由最底層先吸收。<a href="09-crises.html#2008">第 9 章</a></dd>
+<dt id="t29">增資<small>Capital increase</small></dt><dd>公司發行新股向股東籌措資金。<a href="02-banking.html#reality">第 2 章</a></dd>
+<dt id="t30">呆帳<small>Bad debt</small></dt><dd>收不回來的放款或應收帳款。銀行要預先提列備抵呆帳。<a href="23-risk.html#credit">第 23 章</a></dd>
+<dt id="t31">熱錢<small>Hot money</small></dt><dd>追逐短期利差或匯差、快速進出的國際資金。<a href="08-global.html#history">第 8 章</a></dd>
+<dt id="t32">國庫券<small>Treasury bill</small></dt><dd>政府發行的一年以內短期債券，通常以折價發行。<a href="06-markets.html#map">第 6 章</a></dd>
+<dt id="t33">名目本金<small>Notional principal</small></dt><dd>衍生品合約計算現金流的參考金額，通常不會實際交換，遠大於真實曝險。<a href="06-markets.html#swaps">第 6 章</a></dd>
+<dt id="t34">複委託<small>Sub-brokerage</small></dt><dd>透過國內券商委託海外券商買賣外國證券。<a href="10-personal.html#tax">第 10 章</a></dd>
+<dt id="t35">所得替代率<small>Replacement ratio</small></dt><dd>退休後每月收入佔退休前薪資的比例。<a href="10-personal.html#retire">第 10 章</a></dd>
+<dt id="t36">巴塞爾協定<small>Basel Accords</small></dt><dd>國際清算銀行制定的銀行資本與流動性規範，目前為巴塞爾三。<a href="23-risk.html#basel">第 23 章</a></dd>
+<dt id="t37">壓力測試<small>Stress test</small></dt><dd>假設極端但可能的情境，檢查金融機構的資本是否足以承受。<a href="23-risk.html#var">第 23 章</a></dd>
+<dt id="t38">內線交易<small>Insider trading</small></dt><dd>知悉未公開的重大消息而買賣證券，屬刑事犯罪。<a href="23-risk.html#regulation">第 23 章</a></dd>
+<dt id="t39">買賣價差<small>Bid-ask spread</small></dt><dd>最高買價與最低賣價的差距，是交易的隱藏成本。<a href="24-empirical.html#microstructure">第 24 章</a></dd>
+<dt id="t40">限價單<small>Limit order</small></dt><dd>指定價格的委託單，確定價格但不一定成交。相對的是市價單。<a href="24-empirical.html#microstructure">第 24 章</a></dd>
+</dl>
+
 <h2 id="g-money">貨幣與銀行</h2>
 <dl class="gloss">
-<dt>法定貨幣<small>Fiat money</small></dt><dd>沒有實物支撐、由政府宣告為法償的貨幣。價值來自稅收需求、法律與信任。<a href="01-money.html#fiat">第 1 章</a></dd>
-<dt>M1B／M2<small>Money supply</small></dt><dd>台灣央行的貨幣供給指標。M1B 包含現金與活期性存款，M2 再加上定存、外幣存款等準貨幣。<a href="01-money.html#measure">第 1 章</a></dd>
-<dt>劣幣驅逐良幣<small>Gresham's law</small></dt><dd>面額相同但實際價值不同的貨幣並存時，好的會被收藏，壞的會被花掉。<a href="01-money.html#gresham">第 1 章</a></dd>
-<dt>部分準備金制度<small>Fractional reserve banking</small></dt><dd>銀行只保留部分存款作為準備，其餘可以放款的制度。<a href="02-banking.html#textbook">第 2 章</a></dd>
-<dt>貨幣乘數<small>Money multiplier</small></dt><dd>教科書中準備金擴張成存款的倍數，約等於 1 ÷ 準備率。現實中受借款需求與資本限制。<a href="02-banking.html#textbook">第 2 章</a></dd>
-<dt>放款創造存款<small>Loans create deposits</small></dt><dd>銀行核貸時直接在借款人帳戶記入新存款，是現代貨幣的主要來源。<a href="02-banking.html#reality">第 2 章</a></dd>
-<dt>資本適足率<small>Capital adequacy ratio</small></dt><dd>銀行自有資本相對風險性資產的比例，由巴塞爾協定規範，是銀行放款的真正限制之一。<a href="02-banking.html#reality">第 2 章</a></dd>
-<dt>淨利差<small>Net interest margin, NIM</small></dt><dd>銀行放款與投資收益扣除存款成本後的利差，是銀行最主要的獲利來源。<a href="02-banking.html#profit">第 2 章</a></dd>
-<dt>存款保險<small>Deposit insurance</small></dt><dd>銀行倒閉時保障存款人的制度。台灣每家銀行每人最高 300 萬元，美國 25 萬美元。<a href="02-banking.html#risk">第 2 章</a></dd>
-<dt>擠兌<small>Bank run</small></dt><dd>大量存款人同時提款，銀行流動資產不足而倒閉。具有自我實現的特性。<a href="09-crises.html#svb">第 9 章</a></dd>
-<dt>影子銀行<small>Shadow banking</small></dt><dd>從事類似銀行業務（借短放長）但不受銀行監理的機構，如貨幣市場基金、投資銀行。<a href="02-banking.html#shadow">第 2 章</a></dd>
-<dt>附買回<small>Repo</small></dt><dd>以債券為抵押的短期借款，賣出債券並約定日後買回。金融機構之間最重要的短期融資管道。<a href="02-banking.html#shadow">第 2 章</a></dd>
+<dt id="t41">法定貨幣<small>Fiat money</small></dt><dd>沒有實物支撐、由政府宣告為法償的貨幣。價值來自稅收需求、法律與信任。<a href="01-money.html#fiat">第 1 章</a></dd>
+<dt id="t42">M1B／M2<small>Money supply</small></dt><dd>台灣央行的貨幣供給指標。M1B 包含現金與活期性存款，M2 再加上定存、外幣存款等準貨幣。<a href="01-money.html#measure">第 1 章</a></dd>
+<dt id="t43">劣幣驅逐良幣<small>Gresham's law</small></dt><dd>面額相同但實際價值不同的貨幣並存時，好的會被收藏，壞的會被花掉。<a href="01-money.html#gresham">第 1 章</a></dd>
+<dt id="t44">部分準備金制度<small>Fractional reserve banking</small></dt><dd>銀行只保留部分存款作為準備，其餘可以放款的制度。<a href="02-banking.html#textbook">第 2 章</a></dd>
+<dt id="t45">貨幣乘數<small>Money multiplier</small></dt><dd>教科書中準備金擴張成存款的倍數，約等於 1 ÷ 準備率。現實中受借款需求與資本限制。<a href="02-banking.html#textbook">第 2 章</a></dd>
+<dt id="t46">放款創造存款<small>Loans create deposits</small></dt><dd>銀行核貸時直接在借款人帳戶記入新存款，是現代貨幣的主要來源。<a href="02-banking.html#reality">第 2 章</a></dd>
+<dt id="t47">資本適足率<small>Capital adequacy ratio</small></dt><dd>銀行自有資本相對風險性資產的比例，由巴塞爾協定規範，是銀行放款的真正限制之一。<a href="02-banking.html#reality">第 2 章</a></dd>
+<dt id="t48">淨利差<small>Net interest margin, NIM</small></dt><dd>銀行放款與投資收益扣除存款成本後的利差，是銀行最主要的獲利來源。<a href="02-banking.html#profit">第 2 章</a></dd>
+<dt id="t49">存款保險<small>Deposit insurance</small></dt><dd>銀行倒閉時保障存款人的制度。台灣每家銀行每人最高 300 萬元，美國 25 萬美元。<a href="02-banking.html#risk">第 2 章</a></dd>
+<dt id="t50">擠兌<small>Bank run</small></dt><dd>大量存款人同時提款，銀行流動資產不足而倒閉。具有自我實現的特性。<a href="09-crises.html#svb">第 9 章</a></dd>
+<dt id="t51">影子銀行<small>Shadow banking</small></dt><dd>從事類似銀行業務（借短放長）但不受銀行監理的機構，如貨幣市場基金、投資銀行。<a href="02-banking.html#shadow">第 2 章</a></dd>
+<dt id="t52">附買回<small>Repo</small></dt><dd>以債券為抵押的短期借款，賣出債券並約定日後買回。金融機構之間最重要的短期融資管道。<a href="02-banking.html#shadow">第 2 章</a></dd>
 </dl>
 
 <h2 id="g-macro">央行與總體經濟</h2>
 <dl class="gloss">
-<dt>聯準會<small>Federal Reserve, Fed</small></dt><dd>美國中央銀行體系，負責最大就業與物價穩定的雙重使命。<a href="03-central-bank.html#jobs">第 3 章</a></dd>
-<dt>FOMC<small>Federal Open Market Committee</small></dt><dd>聯邦公開市場委員會，每年開會 8 次決定美國政策利率。<a href="03-central-bank.html#jobs">第 3 章</a></dd>
-<dt>重貼現率<small>Discount rate</small></dt><dd>台灣央行的政策利率，銀行向央行融通資金的利率。<a href="03-central-bank.html#jobs">第 3 章</a></dd>
-<dt>量化寬鬆<small>Quantitative easing, QE</small></dt><dd>央行創造準備金，大量購買公債等資產，壓低長期利率。反向操作稱量化緊縮（QT）。<a href="03-central-bank.html#qe">第 3 章</a></dd>
-<dt>前瞻指引<small>Forward guidance</small></dt><dd>央行透過溝通影響市場對未來利率的預期。<a href="03-central-bank.html#guidance">第 3 章</a></dd>
-<dt>泰勒法則<small>Taylor rule</small></dt><dd>依通膨與產出缺口推算建議政策利率的經驗公式。<a href="03-central-bank.html#tools">第 3 章</a></dd>
-<dt>鷹派／鴿派<small>Hawkish / Dovish</small></dt><dd>鷹派偏好緊縮以壓制通膨；鴿派偏好寬鬆以支持就業。<a href="03-central-bank.html#guidance">第 3 章</a></dd>
-<dt>最後貸款人<small>Lender of last resort</small></dt><dd>危機時央行對有償債能力但缺乏流動性的銀行提供資金。<a href="02-banking.html#risk">第 2 章</a></dd>
-<dt>國內生產毛額<small>GDP</small></dt><dd>一國在一段期間內生產的最終商品與服務總值，C ＋ I ＋ G ＋ NX。<a href="07-macro.html#gdp">第 7 章</a></dd>
-<dt>消費者物價指數<small>CPI</small></dt><dd>衡量一籃子消費品價格變化的指標，最常用的通膨數據。<a href="07-macro.html#inflation">第 7 章</a></dd>
-<dt>PCE 物價指數<small>Personal consumption expenditures price index</small></dt><dd>聯準會官方採用的通膨指標，涵蓋範圍比 CPI 廣。<a href="07-macro.html#inflation">第 7 章</a></dd>
-<dt>停滯性通膨<small>Stagflation</small></dt><dd>經濟停滯與高通膨同時發生，央行最難處理的局面。<a href="07-macro.html#inflation">第 7 章</a></dd>
-<dt>實質利率<small>Real interest rate</small></dt><dd>名目利率減去通膨率，代表真正的購買力報酬。<a href="07-macro.html#calendar">第 7 章</a></dd>
-<dt>菲利普曲線<small>Phillips curve</small></dt><dd>失業率與通膨之間的反向關係，並不穩定但仍是央行思考框架。<a href="07-macro.html#jobs">第 7 章</a></dd>
-<dt>PMI<small>Purchasing Managers' Index</small></dt><dd>採購經理人指數，50 以上代表擴張、以下代表收縮，是重要的領先指標。<a href="07-macro.html#indicators">第 7 章</a></dd>
-<dt>景氣對策信號<small>Business cycle indicator</small></dt><dd>台灣國發會每月公布的景氣燈號，從藍燈（低迷）到紅燈（熱絡）。<a href="07-macro.html#indicators">第 7 章</a></dd>
-<dt>經常帳<small>Current account</small></dt><dd>國際收支中記錄商品服務貿易、所得與移轉的部分。台灣長年大幅順差。<a href="08-global.html#bop">第 8 章</a></dd>
-<dt>不可能三角<small>Impossible trinity</small></dt><dd>固定匯率、資本自由流動、獨立貨幣政策三者最多只能同時達成兩項。<a href="08-global.html#trilemma">第 8 章</a></dd>
-<dt>購買力平價<small>Purchasing power parity, PPP</small></dt><dd>長期而言，匯率應使同一商品在各國價格相同。大麥克指數是其通俗版本。<a href="08-global.html#fx-drivers">第 8 章</a></dd>
-<dt>套利交易<small>Carry trade</small></dt><dd>借入低利貨幣、投資高利貨幣賺取利差。平倉時常引發劇烈波動。<a href="08-global.html#carry">第 8 章</a></dd>
-<dt>外匯存底<small>Foreign exchange reserves</small></dt><dd>央行持有的外幣資產，用於穩定匯率與應付危機。<a href="03-central-bank.html#taiwan">第 3 章</a></dd>
+<dt id="t53">聯準會<small>Federal Reserve, Fed</small></dt><dd>美國中央銀行體系，負責最大就業與物價穩定的雙重使命。<a href="03-central-bank.html#jobs">第 3 章</a></dd>
+<dt id="t54">FOMC<small>Federal Open Market Committee</small></dt><dd>聯邦公開市場委員會，每年開會 8 次決定美國政策利率。<a href="03-central-bank.html#jobs">第 3 章</a></dd>
+<dt id="t55">重貼現率<small>Discount rate</small></dt><dd>台灣央行的政策利率，銀行向央行融通資金的利率。<a href="03-central-bank.html#jobs">第 3 章</a></dd>
+<dt id="t56">量化寬鬆<small>Quantitative easing, QE</small></dt><dd>央行創造準備金，大量購買公債等資產，壓低長期利率。反向操作稱量化緊縮（QT）。<a href="03-central-bank.html#qe">第 3 章</a></dd>
+<dt id="t57">前瞻指引<small>Forward guidance</small></dt><dd>央行透過溝通影響市場對未來利率的預期。<a href="03-central-bank.html#guidance">第 3 章</a></dd>
+<dt id="t58">泰勒法則<small>Taylor rule</small></dt><dd>依通膨與產出缺口推算建議政策利率的經驗公式。<a href="03-central-bank.html#tools">第 3 章</a></dd>
+<dt id="t59">鷹派／鴿派<small>Hawkish / Dovish</small></dt><dd>鷹派偏好緊縮以壓制通膨；鴿派偏好寬鬆以支持就業。<a href="03-central-bank.html#guidance">第 3 章</a></dd>
+<dt id="t60">最後貸款人<small>Lender of last resort</small></dt><dd>危機時央行對有償債能力但缺乏流動性的銀行提供資金。<a href="02-banking.html#risk">第 2 章</a></dd>
+<dt id="t61">國內生產毛額<small>GDP</small></dt><dd>一國在一段期間內生產的最終商品與服務總值，C ＋ I ＋ G ＋ NX。<a href="07-macro.html#gdp">第 7 章</a></dd>
+<dt id="t62">消費者物價指數<small>CPI</small></dt><dd>衡量一籃子消費品價格變化的指標，最常用的通膨數據。<a href="07-macro.html#inflation">第 7 章</a></dd>
+<dt id="t63">PCE 物價指數<small>Personal consumption expenditures price index</small></dt><dd>聯準會官方採用的通膨指標，涵蓋範圍比 CPI 廣。<a href="07-macro.html#inflation">第 7 章</a></dd>
+<dt id="t64">停滯性通膨<small>Stagflation</small></dt><dd>經濟停滯與高通膨同時發生，央行最難處理的局面。<a href="07-macro.html#inflation">第 7 章</a></dd>
+<dt id="t65">實質利率<small>Real interest rate</small></dt><dd>名目利率減去通膨率，代表真正的購買力報酬。<a href="07-macro.html#calendar">第 7 章</a></dd>
+<dt id="t66">菲利普曲線<small>Phillips curve</small></dt><dd>失業率與通膨之間的反向關係，並不穩定但仍是央行思考框架。<a href="07-macro.html#jobs">第 7 章</a></dd>
+<dt id="t67">PMI<small>Purchasing Managers' Index</small></dt><dd>採購經理人指數，50 以上代表擴張、以下代表收縮，是重要的領先指標。<a href="07-macro.html#indicators">第 7 章</a></dd>
+<dt id="t68">景氣對策信號<small>Business cycle indicator</small></dt><dd>台灣國發會每月公布的景氣燈號，從藍燈（低迷）到紅燈（熱絡）。<a href="07-macro.html#indicators">第 7 章</a></dd>
+<dt id="t69">經常帳<small>Current account</small></dt><dd>國際收支中記錄商品服務貿易、所得與移轉的部分。台灣長年大幅順差。<a href="08-global.html#bop">第 8 章</a></dd>
+<dt id="t70">不可能三角<small>Impossible trinity</small></dt><dd>固定匯率、資本自由流動、獨立貨幣政策三者最多只能同時達成兩項。<a href="08-global.html#trilemma">第 8 章</a></dd>
+<dt id="t71">購買力平價<small>Purchasing power parity, PPP</small></dt><dd>長期而言，匯率應使同一商品在各國價格相同。大麥克指數是其通俗版本。<a href="08-global.html#fx-drivers">第 8 章</a></dd>
+<dt id="t72">套利交易<small>Carry trade</small></dt><dd>借入低利貨幣、投資高利貨幣賺取利差。平倉時常引發劇烈波動。<a href="08-global.html#carry">第 8 章</a></dd>
+<dt id="t73">外匯存底<small>Foreign exchange reserves</small></dt><dd>央行持有的外幣資產，用於穩定匯率與應付危機。<a href="03-central-bank.html#taiwan">第 3 章</a></dd>
 </dl>
 
 <h2 id="g-bonds">利率與債券</h2>
 <dl class="gloss">
-<dt>現值／折現<small>Present value / Discounting</small></dt><dd>把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。<a href="04-bonds.html#time-value">第 4 章</a></dd>
-<dt>票面利率<small>Coupon rate</small></dt><dd>債券每年固定支付的利息占面額的比例。<a href="04-bonds.html#bond">第 4 章</a></dd>
-<dt>殖利率<small>Yield to maturity</small></dt><dd>以目前價格買入債券並持有到期的年化報酬率，與債券價格反向變動。<a href="04-bonds.html#seesaw">第 4 章</a></dd>
-<dt>存續期間<small>Duration</small></dt><dd>債券價格對利率變動的敏感度。殖利率變動 1%，價格約反向變動「存續期間」個百分點。<a href="04-bonds.html#seesaw">第 4 章</a></dd>
-<dt>信用評等<small>Credit rating</small></dt><dd>評等機構對發行人違約風險的評分，BBB− 以上為投資等級。<a href="04-bonds.html#credit">第 4 章</a></dd>
-<dt>信用利差<small>Credit spread</small></dt><dd>公司債殖利率減去同年期公債殖利率，反映違約風險溢酬。<a href="04-bonds.html#credit">第 4 章</a></dd>
-<dt>高收益債<small>High-yield bond / Junk bond</small></dt><dd>信用評等低於投資等級的債券，利息較高、違約風險也高。<a href="04-bonds.html#credit">第 4 章</a></dd>
-<dt>殖利率曲線<small>Yield curve</small></dt><dd>不同年期公債殖利率連成的曲線。倒掛（短高長低）常被視為衰退前兆。<a href="04-bonds.html#curve">第 4 章</a></dd>
+<dt id="t74">現值／折現<small>Present value / Discounting</small></dt><dd>把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。<a href="04-bonds.html#time-value">第 4 章</a></dd>
+<dt id="t75">票面利率<small>Coupon rate</small></dt><dd>債券每年固定支付的利息占面額的比例。<a href="04-bonds.html#bond">第 4 章</a></dd>
+<dt id="t76">殖利率<small>Yield to maturity</small></dt><dd>以目前價格買入債券並持有到期的年化報酬率，與債券價格反向變動。<a href="04-bonds.html#seesaw">第 4 章</a></dd>
+<dt id="t77">存續期間<small>Duration</small></dt><dd>債券價格對利率變動的敏感度。殖利率變動 1%，價格約反向變動「存續期間」個百分點。<a href="04-bonds.html#seesaw">第 4 章</a></dd>
+<dt id="t78">信用評等<small>Credit rating</small></dt><dd>評等機構對發行人違約風險的評分，BBB− 以上為投資等級。<a href="04-bonds.html#credit">第 4 章</a></dd>
+<dt id="t79">信用利差<small>Credit spread</small></dt><dd>公司債殖利率減去同年期公債殖利率，反映違約風險溢酬。<a href="04-bonds.html#credit">第 4 章</a></dd>
+<dt id="t80">高收益債<small>High-yield bond / Junk bond</small></dt><dd>信用評等低於投資等級的債券，利息較高、違約風險也高。<a href="04-bonds.html#credit">第 4 章</a></dd>
+<dt id="t81">殖利率曲線<small>Yield curve</small></dt><dd>不同年期公債殖利率連成的曲線。倒掛（短高長低）常被視為衰退前兆。<a href="04-bonds.html#curve">第 4 章</a></dd>
 </dl>
 
 <h2 id="g-stocks">股票與估值</h2>
 <dl class="gloss">
-<dt>首次公開發行<small>IPO</small></dt><dd>公司第一次向公眾發行股票，屬於初級市場。<a href="05-stocks.html#what">第 5 章</a></dd>
-<dt>每股盈餘<small>EPS</small></dt><dd>稅後淨利除以流通股數。<a href="05-stocks.html#metrics">第 5 章</a></dd>
-<dt>本益比<small>P/E ratio</small></dt><dd>股價除以 EPS，代表市場願意為每一元獲利支付的價格。<a href="05-stocks.html#metrics">第 5 章</a></dd>
-<dt>股價淨值比<small>P/B ratio</small></dt><dd>股價除以每股淨值。<a href="05-stocks.html#metrics">第 5 章</a></dd>
-<dt>股東權益報酬率<small>ROE</small></dt><dd>淨利除以股東權益，衡量公司運用股東資金的效率。<a href="05-stocks.html#metrics">第 5 章</a></dd>
-<dt>自由現金流<small>Free cash flow</small></dt><dd>營業現金流減去資本支出，公司可自由分配的現金。<a href="05-stocks.html#statements">第 5 章</a></dd>
-<dt>現金流折現法<small>DCF</small></dt><dd>將未來所有現金流折現加總，估算資產的內在價值。<a href="05-stocks.html#valuation">第 5 章</a></dd>
-<dt>市值加權<small>Market-cap weighted</small></dt><dd>依公司市值決定指數權重，台灣加權指數與 S&amp;P 500 皆採此法。<a href="05-stocks.html#index">第 5 章</a></dd>
-<dt>除權息／填息<small>Ex-dividend / Recovery</small></dt><dd>配發股利後股價扣除股利金額；股價漲回除息前價位稱為填息。<a href="05-stocks.html#dividend">第 5 章</a></dd>
-<dt>庫藏股<small>Share buyback</small></dt><dd>公司買回自家股票，減少流通股數，是回饋股東的方式之一。<a href="05-stocks.html#dividend">第 5 章</a></dd>
+<dt id="t82">首次公開發行<small>IPO</small></dt><dd>公司第一次向公眾發行股票，屬於初級市場。<a href="05-stocks.html#what">第 5 章</a></dd>
+<dt id="t83">每股盈餘<small>EPS</small></dt><dd>稅後淨利除以流通股數。<a href="05-stocks.html#metrics">第 5 章</a></dd>
+<dt id="t84">本益比<small>P/E ratio</small></dt><dd>股價除以 EPS，代表市場願意為每一元獲利支付的價格。<a href="05-stocks.html#metrics">第 5 章</a></dd>
+<dt id="t85">股價淨值比<small>P/B ratio</small></dt><dd>股價除以每股淨值。<a href="05-stocks.html#metrics">第 5 章</a></dd>
+<dt id="t86">股東權益報酬率<small>ROE</small></dt><dd>淨利除以股東權益，衡量公司運用股東資金的效率。<a href="05-stocks.html#metrics">第 5 章</a></dd>
+<dt id="t87">自由現金流<small>Free cash flow</small></dt><dd>營業現金流減去資本支出，公司可自由分配的現金。<a href="05-stocks.html#statements">第 5 章</a></dd>
+<dt id="t88">現金流折現法<small>DCF</small></dt><dd>將未來所有現金流折現加總，估算資產的內在價值。<a href="05-stocks.html#valuation">第 5 章</a></dd>
+<dt id="t89">市值加權<small>Market-cap weighted</small></dt><dd>依公司市值決定指數權重，台灣加權指數與 S&amp;P 500 皆採此法。<a href="05-stocks.html#index">第 5 章</a></dd>
+<dt id="t90">除權息／填息<small>Ex-dividend / Recovery</small></dt><dd>配發股利後股價扣除股利金額；股價漲回除息前價位稱為填息。<a href="05-stocks.html#dividend">第 5 章</a></dd>
+<dt id="t91">庫藏股<small>Share buyback</small></dt><dd>公司買回自家股票，減少流通股數，是回饋股東的方式之一。<a href="05-stocks.html#dividend">第 5 章</a></dd>
 </dl>
 
 <h2 id="g-markets">衍生品與市場</h2>
 <dl class="gloss">
-<dt>即期／遠期<small>Spot / Forward</small></dt><dd>即期是現在交割的價格；遠期是今天約定、未來交割的價格。<a href="06-markets.html#fx">第 6 章</a></dd>
-<dt>期貨<small>Futures</small></dt><dd>在交易所交易的標準化遠期合約，以保證金交易並每日結算。<a href="06-markets.html#futures">第 6 章</a></dd>
-<dt>保證金／追繳<small>Margin / Margin call</small></dt><dd>交易衍生品或融資時繳交的擔保金；虧損使保證金不足時須補繳，否則強制平倉。<a href="06-markets.html#futures">第 6 章</a></dd>
-<dt>槓桿<small>Leverage</small></dt><dd>用借來的錢或保證金放大部位，同時放大獲利與虧損。<a href="06-markets.html#futures">第 6 章</a></dd>
-<dt>選擇權<small>Option</small></dt><dd>在未來以約定價格買進（買權）或賣出（賣權）的權利。<a href="06-markets.html#options">第 6 章</a></dd>
-<dt>履約價／權利金<small>Strike / Premium</small></dt><dd>選擇權約定的交易價格，以及買方支付給賣方的價格。<a href="06-markets.html#options">第 6 章</a></dd>
-<dt>VIX<small>Volatility Index</small></dt><dd>由 S&amp;P 500 選擇權推算的預期波動率，俗稱恐慌指數。<a href="06-markets.html#options">第 6 章</a></dd>
-<dt>利率交換<small>Interest rate swap</small></dt><dd>交換固定利率與浮動利率現金流的合約。<a href="06-markets.html#swaps">第 6 章</a></dd>
-<dt>信用違約交換<small>CDS</small></dt><dd>針對特定發行人違約的保險合約。<a href="06-markets.html#swaps">第 6 章</a></dd>
-<dt>ETF<small>Exchange-traded fund</small></dt><dd>在交易所買賣的基金，多數追蹤指數，費用低廉。<a href="06-markets.html#funds">第 6 章</a></dd>
-<dt>三大法人<small>Institutional investors (Taiwan)</small></dt><dd>台股的外資、投信、自營商。<a href="06-markets.html#players">第 6 章</a></dd>
-<dt>證券化<small>Securitization</small></dt><dd>把大量貸款打包成可交易的證券，如 MBS、CDO。<a href="09-crises.html#2008">第 9 章</a></dd>
+<dt id="t92" data-nolink>即期／遠期<small>Spot / Forward</small></dt><dd>即期是現在交割的價格；遠期是今天約定、未來交割的價格。<a href="06-markets.html#fx">第 6 章</a></dd>
+<dt id="t93">期貨<small>Futures</small></dt><dd>在交易所交易的標準化遠期合約，以保證金交易並每日結算。<a href="06-markets.html#futures">第 6 章</a></dd>
+<dt id="t94">保證金／追繳<small>Margin / Margin call</small></dt><dd>交易衍生品或融資時繳交的擔保金；虧損使保證金不足時須補繳，否則強制平倉。<a href="06-markets.html#futures">第 6 章</a></dd>
+<dt id="t95">槓桿<small>Leverage</small></dt><dd>用借來的錢或保證金放大部位，同時放大獲利與虧損。<a href="06-markets.html#futures">第 6 章</a></dd>
+<dt id="t96">選擇權<small>Option</small></dt><dd>在未來以約定價格買進（買權）或賣出（賣權）的權利。<a href="06-markets.html#options">第 6 章</a></dd>
+<dt id="t97">履約價／權利金<small>Strike / Premium</small></dt><dd>選擇權約定的交易價格，以及買方支付給賣方的價格。<a href="06-markets.html#options">第 6 章</a></dd>
+<dt id="t98">VIX<small>Volatility Index</small></dt><dd>由 S&amp;P 500 選擇權推算的預期波動率，俗稱恐慌指數。<a href="06-markets.html#options">第 6 章</a></dd>
+<dt id="t99">利率交換<small>Interest rate swap</small></dt><dd>交換固定利率與浮動利率現金流的合約。<a href="06-markets.html#swaps">第 6 章</a></dd>
+<dt id="t100">信用違約交換<small>CDS</small></dt><dd>針對特定發行人違約的保險合約。<a href="06-markets.html#swaps">第 6 章</a></dd>
+<dt id="t101">ETF<small>Exchange-traded fund</small></dt><dd>在交易所買賣的基金，多數追蹤指數，費用低廉。<a href="06-markets.html#funds">第 6 章</a></dd>
+<dt id="t102">三大法人<small>Institutional investors (Taiwan)</small></dt><dd>台股的外資、投信、自營商。<a href="06-markets.html#players">第 6 章</a></dd>
+<dt id="t103">證券化<small>Securitization</small></dt><dd>把大量貸款打包成可交易的證券，如 MBS、CDO。<a href="09-crises.html#2008">第 9 章</a></dd>
 </dl>
 
 <h2 id="g-personal">個人理財與投資</h2>
 <dl class="gloss">
-<dt>複利<small>Compound interest</small></dt><dd>利息再產生利息，時間越長效果越驚人。<a href="10-personal.html#compound">第 10 章</a></dd>
-<dt>72 法則<small>Rule of 72</small></dt><dd>72 除以年報酬率（或通膨率），約等於資產翻倍（或購買力減半）所需年數。<a href="07-macro.html#inflation">第 7 章</a></dd>
-<dt>緊急預備金<small>Emergency fund</small></dt><dd>3 到 6 個月的必要生活費，放在高流動性帳戶。<a href="10-personal.html#emergency">第 10 章</a></dd>
-<dt>本息平均攤還<small>Amortization</small></dt><dd>每期繳交相同金額，前期以利息為主、後期以本金為主的還款方式。<a href="10-personal.html#debt">第 10 章</a></dd>
-<dt>勞退自提<small>Voluntary pension contribution</small></dt><dd>勞工自願提繳薪資最多 6% 至勞退個人專戶，可自當年所得中扣除。<a href="10-personal.html#retire">第 10 章</a></dd>
-<dt>4% 法則<small>4% rule</small></dt><dd>退休後第一年提領資產的 4%、之後依通膨調整，歷史上多數 30 年期間不會用盡。<a href="10-personal.html#retire">第 10 章</a></dd>
-<dt>系統性風險<small>Systematic risk</small></dt><dd>影響整體市場、無法透過分散消除的風險。<a href="11-investing.html#diversify">第 11 章</a></dd>
-<dt>相關係數<small>Correlation</small></dt><dd>兩資產同向變動的程度，從 −1 到 1。相關性越低，分散效果越好。<a href="11-investing.html#diversify">第 11 章</a></dd>
-<dt>效率市場假說<small>Efficient market hypothesis</small></dt><dd>價格已反映所有公開資訊，因此難以持續打敗市場。<a href="11-investing.html#emh">第 11 章</a></dd>
-<dt>資產配置<small>Asset allocation</small></dt><dd>股票、債券、現金等資產的比例，是決定長期報酬與波動最重要的因素。<a href="11-investing.html#allocation">第 11 章</a></dd>
-<dt>再平衡<small>Rebalancing</small></dt><dd>定期把資產比例調回目標，自動實現賣高買低。<a href="11-investing.html#allocation">第 11 章</a></dd>
-<dt>定期定額<small>Dollar-cost averaging</small></dt><dd>固定時間投入固定金額，降低擇時風險。<a href="11-investing.html#dca">第 11 章</a></dd>
-<dt>倖存者偏差<small>Survivorship bias</small></dt><dd>只看到成功留下來的案例，忽略已經消失的失敗者。<a href="11-investing.html#traps">第 11 章</a></dd>
+<dt id="t104">複利<small>Compound interest</small></dt><dd>利息再產生利息，時間越長效果越驚人。<a href="10-personal.html#compound">第 10 章</a></dd>
+<dt id="t105">72 法則<small>Rule of 72</small></dt><dd>72 除以年報酬率（或通膨率），約等於資產翻倍（或購買力減半）所需年數。<a href="07-macro.html#inflation">第 7 章</a></dd>
+<dt id="t106">緊急預備金<small>Emergency fund</small></dt><dd>3 到 6 個月的必要生活費，放在高流動性帳戶。<a href="10-personal.html#emergency">第 10 章</a></dd>
+<dt id="t107">本息平均攤還<small>Amortization</small></dt><dd>每期繳交相同金額，前期以利息為主、後期以本金為主的還款方式。<a href="10-personal.html#debt">第 10 章</a></dd>
+<dt id="t108">勞退自提<small>Voluntary pension contribution</small></dt><dd>勞工自願提繳薪資最多 6% 至勞退個人專戶，可自當年所得中扣除。<a href="10-personal.html#retire">第 10 章</a></dd>
+<dt id="t109">4% 法則<small>4% rule</small></dt><dd>退休後第一年提領資產的 4%、之後依通膨調整，歷史上多數 30 年期間不會用盡。<a href="10-personal.html#retire">第 10 章</a></dd>
+<dt id="t110">系統性風險<small>Systematic risk</small></dt><dd>影響整體市場、無法透過分散消除的風險。<a href="11-investing.html#diversify">第 11 章</a></dd>
+<dt id="t111">相關係數<small>Correlation</small></dt><dd>兩資產同向變動的程度，從 −1 到 1。相關性越低，分散效果越好。<a href="11-investing.html#diversify">第 11 章</a></dd>
+<dt id="t112">效率市場假說<small>Efficient market hypothesis</small></dt><dd>價格已反映所有公開資訊，因此難以持續打敗市場。<a href="11-investing.html#emh">第 11 章</a></dd>
+<dt id="t113">資產配置<small>Asset allocation</small></dt><dd>股票、債券、現金等資產的比例，是決定長期報酬與波動最重要的因素。<a href="11-investing.html#allocation">第 11 章</a></dd>
+<dt id="t114">再平衡<small>Rebalancing</small></dt><dd>定期把資產比例調回目標，自動實現賣高買低。<a href="11-investing.html#allocation">第 11 章</a></dd>
+<dt id="t115">定期定額<small>Dollar-cost averaging</small></dt><dd>固定時間投入固定金額，降低擇時風險。<a href="11-investing.html#dca">第 11 章</a></dd>
+<dt id="t116">倖存者偏差<small>Survivorship bias</small></dt><dd>只看到成功留下來的案例，忽略已經消失的失敗者。<a href="11-investing.html#traps">第 11 章</a></dd>
 </dl>
 
 <h2 id="g-behavior">行為與危機</h2>
 <dl class="gloss">
-<dt>損失厭惡<small>Loss aversion</small></dt><dd>損失帶來的痛苦約為同等獲利快樂的兩倍。<a href="12-behavioral.html#prospect">第 12 章</a></dd>
-<dt>處分效應<small>Disposition effect</small></dt><dd>傾向太早賣出賺錢的投資、太晚賣出賠錢的投資。<a href="12-behavioral.html#prospect">第 12 章</a></dd>
-<dt>錨定效應<small>Anchoring</small></dt><dd>決策被某個不相關的參考數字綁住。<a href="12-behavioral.html#biases">第 12 章</a></dd>
-<dt>羊群效應<small>Herd behavior</small></dt><dd>跟隨群眾行動，是泡沫與恐慌的燃料。<a href="12-behavioral.html#biases">第 12 章</a></dd>
-<dt>龐氏騙局<small>Ponzi scheme</small></dt><dd>用新投資人的錢支付舊投資人報酬，沒有真實獲利來源。<a href="12-behavioral.html#scams">第 12 章</a></dd>
-<dt>明斯基時刻<small>Minsky moment</small></dt><dd>長期繁榮累積的槓桿突然崩潰、資產價格急跌的轉折點。<a href="09-crises.html#script">第 9 章</a></dd>
-<dt>大到不能倒<small>Too big to fail</small></dt><dd>機構倒閉會危及整個金融體系，因此政府被迫救援，產生道德風險。<a href="09-crises.html#2008">第 9 章</a></dd>
-<dt>道德風險<small>Moral hazard</small></dt><dd>當風險由別人承擔時，人們會更冒險。<a href="09-crises.html#2008">第 9 章</a></dd>
-<dt>期限錯配<small>Maturity mismatch</small></dt><dd>用短期資金支應長期資產，危機時無法續借。<a href="09-crises.html#1997">第 9 章</a></dd>
-<dt>貨幣錯配<small>Currency mismatch</small></dt><dd>以外幣借款、以本國貨幣賺錢，本幣貶值時債務暴增。<a href="09-crises.html#1997">第 9 章</a></dd>
+<dt id="t117">損失厭惡<small>Loss aversion</small></dt><dd>損失帶來的痛苦約為同等獲利快樂的兩倍。<a href="12-behavioral.html#prospect">第 12 章</a></dd>
+<dt id="t118">處分效應<small>Disposition effect</small></dt><dd>傾向太早賣出賺錢的投資、太晚賣出賠錢的投資。<a href="12-behavioral.html#prospect">第 12 章</a></dd>
+<dt id="t119">錨定效應<small>Anchoring</small></dt><dd>決策被某個不相關的參考數字綁住。<a href="12-behavioral.html#biases">第 12 章</a></dd>
+<dt id="t120">羊群效應<small>Herd behavior</small></dt><dd>跟隨群眾行動，是泡沫與恐慌的燃料。<a href="12-behavioral.html#biases">第 12 章</a></dd>
+<dt id="t121">龐氏騙局<small>Ponzi scheme</small></dt><dd>用新投資人的錢支付舊投資人報酬，沒有真實獲利來源。<a href="12-behavioral.html#scams">第 12 章</a></dd>
+<dt id="t122">明斯基時刻<small>Minsky moment</small></dt><dd>長期繁榮累積的槓桿突然崩潰、資產價格急跌的轉折點。<a href="09-crises.html#script">第 9 章</a></dd>
+<dt id="t123">大到不能倒<small>Too big to fail</small></dt><dd>機構倒閉會危及整個金融體系，因此政府被迫救援，產生道德風險。<a href="09-crises.html#2008">第 9 章</a></dd>
+<dt id="t124">道德風險<small>Moral hazard</small></dt><dd>當風險由別人承擔時，人們會更冒險。<a href="09-crises.html#2008">第 9 章</a></dd>
+<dt id="t125">期限錯配<small>Maturity mismatch</small></dt><dd>用短期資金支應長期資產，危機時無法續借。<a href="09-crises.html#1997">第 9 章</a></dd>
+<dt id="t126">貨幣錯配<small>Currency mismatch</small></dt><dd>以外幣借款、以本國貨幣賺錢，本幣貶值時債務暴增。<a href="09-crises.html#1997">第 9 章</a></dd>
 </dl>
 
 <h2 id="g-crypto">加密資產與金融科技</h2>
 <dl class="gloss">
-<dt>區塊鏈<small>Blockchain</small></dt><dd>以密碼學串接、由眾多節點共同維護的公開帳本。<a href="13-crypto.html#bitcoin">第 13 章</a></dd>
-<dt>工作量證明<small>Proof of work</small></dt><dd>以計算競賽決定記帳權的共識機制（比特幣）。<a href="13-crypto.html#bitcoin">第 13 章</a></dd>
-<dt>權益證明<small>Proof of stake</small></dt><dd>以質押代幣決定記帳權的共識機制（以太坊）。<a href="13-crypto.html#ethereum">第 13 章</a></dd>
-<dt>減半<small>Halving</small></dt><dd>比特幣約每四年將新發行速度減半。<a href="13-crypto.html#bitcoin">第 13 章</a></dd>
-<dt>智能合約<small>Smart contract</small></dt><dd>部署在區塊鏈上、條件達成時自動執行的程式。<a href="13-crypto.html#ethereum">第 13 章</a></dd>
-<dt>去中心化金融<small>DeFi</small></dt><dd>以智能合約提供交易、借貸等金融服務，不依賴傳統中介。<a href="13-crypto.html#ethereum">第 13 章</a></dd>
-<dt>穩定幣<small>Stablecoin</small></dt><dd>價值釘住法幣（通常是美元）的加密代幣。<a href="13-crypto.html#stablecoins">第 13 章</a></dd>
-<dt>央行數位貨幣<small>CBDC</small></dt><dd>由央行直接發行的數位形式法定貨幣。<a href="13-crypto.html#cbdc">第 13 章</a></dd>
-<dt>私鑰<small>Private key</small></dt><dd>控制加密資產的密碼，遺失即無法取回資產。<a href="13-crypto.html#risks">第 13 章</a></dd>
+<dt id="t127">區塊鏈<small>Blockchain</small></dt><dd>以密碼學串接、由眾多節點共同維護的公開帳本。<a href="13-crypto.html#bitcoin">第 13 章</a></dd>
+<dt id="t128">工作量證明<small>Proof of work</small></dt><dd>以計算競賽決定記帳權的共識機制（比特幣）。<a href="13-crypto.html#bitcoin">第 13 章</a></dd>
+<dt id="t129">權益證明<small>Proof of stake</small></dt><dd>以質押代幣決定記帳權的共識機制（以太坊）。<a href="13-crypto.html#ethereum">第 13 章</a></dd>
+<dt id="t130" data-nolink>減半<small>Halving</small></dt><dd>比特幣約每四年將新發行速度減半。<a href="13-crypto.html#bitcoin">第 13 章</a></dd>
+<dt id="t131">智能合約<small>Smart contract</small></dt><dd>部署在區塊鏈上、條件達成時自動執行的程式。<a href="13-crypto.html#ethereum">第 13 章</a></dd>
+<dt id="t132">去中心化金融<small>DeFi</small></dt><dd>以智能合約提供交易、借貸等金融服務，不依賴傳統中介。<a href="13-crypto.html#ethereum">第 13 章</a></dd>
+<dt id="t133">穩定幣<small>Stablecoin</small></dt><dd>價值釘住法幣（通常是美元）的加密代幣。<a href="13-crypto.html#stablecoins">第 13 章</a></dd>
+<dt id="t134">央行數位貨幣<small>CBDC</small></dt><dd>由央行直接發行的數位形式法定貨幣。<a href="13-crypto.html#cbdc">第 13 章</a></dd>
+<dt id="t135">私鑰<small>Private key</small></dt><dd>控制加密資產的密碼，遺失即無法取回資產。<a href="13-crypto.html#risks">第 13 章</a></dd>
+</dl>
+
+<h2 id="g-corp">進階：公司理財</h2>
+<dl class="gloss">
+<dt id="t136" data-nolink>年金<small>Annuity</small></dt><dd>每期金額相同、間隔相同的一串現金流。PV ＝ C × [1 − (1＋r)⁻ⁿ] ÷ r。<a href="14-tvm.html#annuity">第 14 章</a></dd>
+<dt id="t137">永續年金<small>Perpetuity</small></dt><dd>沒有到期日的年金，PV ＝ C ÷ r；成長型為 C₁ ÷ (r − g)。<a href="14-tvm.html#perpetuity">第 14 章</a></dd>
+<dt id="t138">有效年利率<small>Effective annual rate, EAR</small></dt><dd>考慮一年內複利次數後的實際年利率：(1 ＋ APR/m)ᵐ − 1。<a href="14-tvm.html#ear">第 14 章</a></dd>
+<dt id="t139">淨現值<small>Net present value, NPV</small></dt><dd>專案所有現金流折現後的加總，代表為股東創造的價值。NPV ＞ 0 就接受。<a href="15-capital-budgeting.html#npv">第 15 章</a></dd>
+<dt id="t140">內部報酬率<small>Internal rate of return, IRR</small></dt><dd>使 NPV 等於 0 的折現率。互斥專案或現金流多次變號時可能誤導。<a href="15-capital-budgeting.html#irr">第 15 章</a></dd>
+<dt id="t141">回收期<small>Payback period</small></dt><dd>收回期初投資所需的時間，忽略時間價值與回收後的現金流。<a href="15-capital-budgeting.html#other">第 15 章</a></dd>
+<dt id="t142">增量現金流<small>Incremental cash flow</small></dt><dd>「做」與「不做」專案之間的現金流差異，是資本預算唯一該看的現金流。<a href="15-capital-budgeting.html#cashflow">第 15 章</a></dd>
+<dt id="t143">營運資金<small>Working capital</small></dt><dd>存貨、應收帳款等營運所需的周轉資金（流動資產減流動負債）。<a href="15-capital-budgeting.html#cashflow">第 15 章</a></dd>
+<dt id="t144">折舊稅盾<small>Depreciation tax shield</small></dt><dd>折舊可以抵稅而節省的稅額：折舊 × 稅率。<a href="15-capital-budgeting.html#cashflow">第 15 章</a></dd>
+<dt id="t145">實質選擇權<small>Real option</small></dt><dd>專案中擴張、延遲、放棄等管理彈性的價值。<a href="15-capital-budgeting.html#risk">第 15 章</a></dd>
+<dt id="t146">WACC<small>Weighted average cost of capital</small></dt><dd>加權平均資金成本：E/V × r<sub>E</sub> ＋ D/V × r<sub>D</sub>(1 − t)。<a href="16-capital-structure.html#wacc">第 16 章</a></dd>
+<dt id="t147">利息稅盾<small>Interest tax shield</small></dt><dd>利息可抵稅帶來的價值，永續負債下約為 t × D。<a href="16-capital-structure.html#mm">第 16 章</a></dd>
+<dt id="t148">MM 定理<small>Modigliani–Miller theorem</small></dt><dd>完美市場中，資本結構與股利政策都不影響公司價值。<a href="16-capital-structure.html#mm">第 16 章</a></dd>
+<dt id="t149">抵換理論<small>Trade-off theory</small></dt><dd>最適負債水準是利息稅盾與財務困境成本的平衡點。<a href="16-capital-structure.html#tradeoff">第 16 章</a></dd>
+<dt id="t150">融資順位理論<small>Pecking order theory</small></dt><dd>因資訊不對稱，公司偏好內部資金、其次負債、最後才發新股。<a href="16-capital-structure.html#tradeoff">第 16 章</a></dd>
+<dt id="t151">代理問題<small>Agency problem</small></dt><dd>經理人（代理人）與股東（主理人）利益不一致造成的成本。<a href="16-capital-structure.html#governance">第 16 章</a></dd>
+<dt id="t152">可轉換公司債<small>Convertible bond, CB</small></dt><dd>可依約定價格轉換成股票的公司債，台灣企業常用的籌資工具。<a href="16-capital-structure.html#governance">第 16 章</a></dd>
+<dt id="t153">應計基礎<small>Accrual basis</small></dt><dd>經濟事件發生時就認列收入與費用，而非收付現金時。<a href="17-statements.html#accrual">第 17 章</a></dd>
+<dt id="t154">杜邦分析<small>DuPont analysis</small></dt><dd>ROE ＝ 淨利率 × 資產周轉率 × 權益乘數。<a href="17-statements.html#dupont">第 17 章</a></dd>
+<dt id="t155">現金轉換循環<small>Cash conversion cycle</small></dt><dd>存貨天數 ＋ 應收天數 − 應付天數。<a href="17-statements.html#ccc">第 17 章</a></dd>
+<dt id="t156">公允價值<small>Fair value</small></dt><dd>以市場價格衡量資產或負債；相對的是攤銷後成本。<a href="17-statements.html#accrual">第 17 章</a></dd>
+<dt id="t157">FCFF<small>Free cash flow to the firm</small></dt><dd>屬於全體資金提供者的自由現金流，用 WACC 折現得企業價值。<a href="18-valuation.html#fcff">第 18 章</a></dd>
+<dt id="t158">FCFE<small>Free cash flow to equity</small></dt><dd>屬於股東的自由現金流，用權益成本折現得股權價值。<a href="18-valuation.html#fcff">第 18 章</a></dd>
+<dt id="t159">終值<small>Terminal value</small></dt><dd>預測期之後公司所有現金流在預測期末的價值，常佔 DCF 估值七成以上。<a href="18-valuation.html#dcf">第 18 章</a></dd>
+<dt id="t160">企業價值<small>Enterprise value, EV</small></dt><dd>股權價值 ＋ 淨負債，代表整個公司營運資產的價值。<a href="18-valuation.html#dcf">第 18 章</a></dd>
+<dt id="t161">EBITDA<small>Earnings before interest, taxes, depreciation and amortization</small></dt><dd>稅息折舊攤銷前利潤，常用於 EV/EBITDA 估值倍數。<a href="18-valuation.html#multiples">第 18 章</a></dd>
+<dt id="t162">綜效<small>Synergy</small></dt><dd>合併後價值超過兩家公司各自價值總和的部分。<a href="18-valuation.html#ma">第 18 章</a></dd>
+<dt id="t163">槓桿收購<small>Leveraged buyout, LBO</small></dt><dd>以大量借款收購公司，再用公司的現金流還債。<a href="18-valuation.html#ma">第 18 章</a></dd>
+</dl>
+
+<h2 id="g-inv">進階：投資學</h2>
+<dl class="gloss">
+<dt id="t164">共變數<small>Covariance</small></dt><dd>兩資產報酬共同變動的程度：ρσ<sub>A</sub>σ<sub>B</sub>。<a href="19-portfolio.html#two-asset">第 19 章</a></dd>
+<dt id="t165">效率前緣<small>Efficient frontier</small></dt><dd>同樣風險下報酬最高的投資組合集合。<a href="19-portfolio.html#frontier">第 19 章</a></dd>
+<dt id="t166">資本市場線<small>Capital market line, CML</small></dt><dd>無風險資產與市場組合的所有組合，斜率為市場的夏普比率。<a href="19-portfolio.html#frontier">第 19 章</a></dd>
+<dt id="t167">CAPM<small>Capital asset pricing model</small></dt><dd>資本資產定價模型：E(R) ＝ r<sub>f</sub> ＋ β[E(R<sub>m</sub>) − r<sub>f</sub>]。<a href="19-portfolio.html#capm">第 19 章</a></dd>
+<dt id="t168">Beta 係數<small>Beta, β</small></dt><dd>資產對市場組合的敏感度：Cov(R<sub>i</sub>, R<sub>m</sub>) ÷ Var(R<sub>m</sub>)。<a href="19-portfolio.html#capm">第 19 章</a></dd>
+<dt id="t169">夏普比率<small>Sharpe ratio</small></dt><dd>(報酬 − 無風險利率) ÷ 波動度：每單位總風險換到的超額報酬。<a href="19-portfolio.html#performance">第 19 章</a></dd>
+<dt id="t170">Alpha<small>Jensen's alpha</small></dt><dd>超出 CAPM 預期的報酬，衡量選股能力。<a href="19-portfolio.html#performance">第 19 章</a></dd>
+<dt id="t171">因子模型<small>Factor model</small></dt><dd>以多個系統性因子（市場、規模、價值、動能等）解釋報酬的模型。<a href="19-portfolio.html#factors">第 19 章</a></dd>
+<dt id="t172">即期利率<small>Spot rate</small></dt><dd>今天借錢、t 年後一次還本付息的利率，即零息債券殖利率。<a href="20-fixed-income.html#spot">第 20 章</a></dd>
+<dt id="t173">遠期利率<small>Forward rate</small></dt><dd>今天鎖定的未來某段期間的利率，由即期利率決定。<a href="20-fixed-income.html#forward">第 20 章</a></dd>
+<dt id="t174">拔靴法<small>Bootstrapping</small></dt><dd>由短到長，從附息債券價格逐一反推即期利率。<a href="20-fixed-income.html#spot">第 20 章</a></dd>
+<dt id="t175">凸性<small>Convexity</small></dt><dd>債券價格對殖利率的二階敏感度，修正存續期間的誤差。<a href="20-fixed-income.html#convexity">第 20 章</a></dd>
+<dt id="t176">DV01<small>Dollar value of a basis point</small></dt><dd>殖利率變動一個基點，部位價值變動的金額。<a href="20-fixed-income.html#duration">第 20 章</a></dd>
+<dt id="t177">免疫策略<small>Immunization</small></dt><dd>讓資產與負債的現值及存續期間相等，抵銷利率變動的影響。<a href="20-fixed-income.html#immunization">第 20 章</a></dd>
+<dt id="t178">持有成本模型<small>Cost of carry</small></dt><dd>遠期價格 ＝ 現貨 × e<sup>(r − q)T</sup>。<a href="21-derivatives.html#forward">第 21 章</a></dd>
+<dt id="t179">基差<small>Basis</small></dt><dd>現貨價格與期貨價格的差距；其變動造成避險的不完美。<a href="21-derivatives.html#forward">第 21 章</a></dd>
+<dt id="t180">買賣權平價<small>Put-call parity</small></dt><dd>C − P ＝ S − K e<sup>−rT</sup>，不依賴任何模型。<a href="21-derivatives.html#parity">第 21 章</a></dd>
+<dt id="t181">風險中立機率<small>Risk-neutral probability</small></dt><dd>讓資產預期報酬等於無風險利率的計算用機率，不是真實機率。<a href="21-derivatives.html#binomial">第 21 章</a></dd>
+<dt id="t182">Black-Scholes 模型<small>Black–Scholes model</small></dt><dd>歐式選擇權的封閉解定價公式。<a href="21-derivatives.html#bs">第 21 章</a></dd>
+<dt id="t183">隱含波動度<small>Implied volatility</small></dt><dd>由市場選擇權價格反推的波動度，代表市場對未來波動的預期。<a href="21-derivatives.html#bs">第 21 章</a></dd>
+<dt id="t184">Delta<small>Delta</small></dt><dd>選擇權價格對標的價格的敏感度，也是避險比率。<a href="21-derivatives.html#greeks">第 21 章</a></dd>
+</dl>
+
+<h2 id="g-intl">進階：國際財務與風險</h2>
+<dl class="gloss">
+<dt id="t185">利率平價<small>Interest rate parity</small></dt><dd>拋補利率平價：F/S ＝ (1 ＋ i<sub>本國</sub>)/(1 ＋ i<sub>外國</sub>)，由套利強制成立。<a href="22-international.html#cip">第 22 章</a></dd>
+<dt id="t186">遠期溢價之謎<small>Forward premium puzzle</small></dt><dd>高利率貨幣平均沒有如未拋補利率平價預期般貶值的現象。<a href="22-international.html#uip">第 22 章</a></dd>
+<dt id="t187">實質匯率<small>Real exchange rate</small></dt><dd>以兩國物價調整後的匯率，衡量商品的相對價格與出口競爭力。<a href="22-international.html#ppp">第 22 章</a></dd>
+<dt id="t188">交易曝險<small>Transaction exposure</small></dt><dd>已簽約的外幣收付受匯率變動影響的風險。<a href="22-international.html#exposure">第 22 章</a></dd>
+<dt id="t189">自然避險<small>Natural hedge</small></dt><dd>讓收入與成本使用同一貨幣，使匯率影響互相抵銷。<a href="22-international.html#exposure">第 22 章</a></dd>
+<dt id="t190">風險值<small>Value at Risk, VaR</small></dt><dd>在一定信賴水準與期間內，損失不會超過的門檻。<a href="23-risk.html#var">第 23 章</a></dd>
+<dt id="t191">預期短缺<small>Expected shortfall, ES</small></dt><dd>損失超過 VaR 時的平均損失。<a href="23-risk.html#var">第 23 章</a></dd>
+<dt id="t192">違約機率<small>Probability of default, PD</small></dt><dd>借款人在一定期間內違約的機率；預期損失 ＝ PD × LGD × EAD。<a href="23-risk.html#credit">第 23 章</a></dd>
+<dt id="t193">流動性覆蓋比率<small>Liquidity coverage ratio, LCR</small></dt><dd>高品質流動資產 ÷ 30 天壓力情境下的淨現金流出，巴塞爾三要求至少 100%。<a href="23-risk.html#basel">第 23 章</a></dd>
+<dt id="t194">利差損<small>Negative spread</small></dt><dd>保險公司投資報酬低於保單承諾利率造成的虧損。<a href="23-risk.html#insurance">第 23 章</a></dd>
+<dt id="t195">對數報酬<small>Log return</small></dt><dd>ln(P<sub>t</sub>/P<sub>t−1</sub>)，可以跨時間相加。<a href="24-empirical.html#returns">第 24 章</a></dd>
+<dt id="t196">t 統計量<small>t-statistic</small></dt><dd>估計值 ÷ 標準誤；絕對值大於 2 通常視為統計顯著。<a href="24-empirical.html#testing">第 24 章</a></dd>
+<dt id="t197">事件研究<small>Event study</small></dt><dd>以異常報酬衡量特定事件對股價影響的方法。<a href="24-empirical.html#event">第 24 章</a></dd>
+<dt id="t198">前視偏誤<small>Look-ahead bias</small></dt><dd>回測中使用了當時還無法取得的資訊。<a href="24-empirical.html#backtest">第 24 章</a></dd>
+<dt id="t199">過度擬合<small>Overfitting</small></dt><dd>模型過度貼合歷史資料的雜訊，失去預測能力。<a href="24-empirical.html#backtest">第 24 章</a></dd>
 </dl>
 </article>
 </main>

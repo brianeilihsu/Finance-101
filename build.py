@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import re
 import sys
-from html import escape
+from dataclasses import dataclass
+from html import escape, unescape
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -68,6 +70,118 @@ FOOT = """
 """
 
 
+GLOSSARY_SRC = "25-glossary.html"
+MIN_TERM_LEN = 2
+# text inside these elements is never auto-linked
+SKIP_TAGS = {"a", "h1", "h2", "h3", "h4", "h5", "svg", "script", "style", "button", "summary",
+             "dt", "th", "code", "label", "figcaption", "small", "var", "sup", "sub"}
+VOID_TAGS = {"br", "img", "input", "hr", "meta", "link", "source", "wbr"}
+SKIP_CLASSES = {"box-title", "formula", "worked-title", "chapter-head", "q"}
+
+
+@dataclass(frozen=True)
+class Term:
+    alias: str
+    anchor: str
+    definition: str
+    home: str  # chapter file where the term is taught
+
+
+def load_terms() -> list[Term]:
+    """Read glossary <dt>/<dd> pairs, give each <dt> an id, and return linkable aliases."""
+    html = (SRC / GLOSSARY_SRC).read_text(encoding="utf-8")
+    terms: list[Term] = []
+    pattern = re.compile(r"<dt( data-nolink)?>(.*?)<small>.*?</small></dt><dd>(.*?)</dd>", re.S)
+    for idx, m in enumerate(pattern.finditer(html)):
+        if m.group(1):
+            continue
+        name = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        dd = m.group(3)
+        home_match = re.search(r'href="([^"#]+)', dd)
+        home = home_match.group(1) if home_match else ""
+        definition = unescape(re.sub(r"<[^>]+>", "", re.sub(r"<a [^>]*>.*?</a>", "", dd))).strip()
+        for alias in name.split("／"):
+            alias = alias.strip()
+            if len(alias) >= MIN_TERM_LEN:
+                terms.append(Term(alias, f"t{idx}", definition, home))
+    return sorted(terms, key=lambda t: -len(t.alias))
+
+
+def add_glossary_ids(html: str) -> str:
+    counter = iter(range(10_000))
+    return re.sub(r"<dt( data-nolink)?>", lambda m: f'<dt id="t{next(counter)}"{m.group(1) or ""}>', html)
+
+
+class TermLinker(HTMLParser):
+    """Stream the fragment back out, linking the first occurrence of each glossary term."""
+
+    def __init__(self, terms: list[Term], page: str) -> None:
+        super().__init__(convert_charrefs=False)
+        self.terms = [t for t in terms if t.home != page]
+        self.linked: set[str] = set()
+        self.out: list[str] = []
+        self.stack: list[bool] = []  # True when this element suppresses linking
+
+    def _skipping(self) -> bool:
+        return any(self.stack)
+
+    def handle_starttag(self, tag, attrs):
+        self.out.append(self.get_starttag_text())
+        if tag in VOID_TAGS:
+            return
+        classes = set((dict(attrs).get("class") or "").split())
+        self.stack.append(tag in SKIP_TAGS or bool(classes & SKIP_CLASSES) or "data-widget" in dict(attrs))
+
+    def handle_startendtag(self, tag, attrs):
+        self.out.append(self.get_starttag_text())
+
+    def handle_endtag(self, tag):
+        self.out.append(f"</{tag}>")
+        if tag not in VOID_TAGS and self.stack:
+            self.stack.pop()
+
+    def handle_data(self, data):
+        self.out.append(data if self._skipping() else self._link(data))
+
+    def handle_entityref(self, name):
+        self.out.append(f"&{name};")
+
+    def handle_charref(self, name):
+        self.out.append(f"&#{name};")
+
+    def handle_comment(self, data):
+        self.out.append(f"<!--{data}-->")
+
+    def _link(self, text: str) -> str:
+        result = []
+        while text:
+            best = None
+            for t in self.terms:
+                if t.anchor in self.linked:
+                    continue
+                pos = text.find(t.alias)
+                if pos >= 0 and (best is None or pos < best[0]):
+                    best = (pos, t)
+            if best is None:
+                result.append(text)
+                break
+            pos, term = best
+            self.linked.add(term.anchor)
+            result.append(text[:pos])
+            result.append(
+                f'<a class="term" href="{GLOSSARY_SRC}#{term.anchor}" title="{escape(term.definition)}">{term.alias}</a>'
+            )
+            text = text[pos + len(term.alias):]
+        return "".join(result)
+
+
+def link_terms(body: str, terms: list[Term], page: str) -> str:
+    linker = TermLinker(terms, page)
+    linker.feed(body)
+    linker.close()
+    return "".join(linker.out)
+
+
 def parse(fragment: str) -> tuple[dict[str, str], str]:
     meta = {}
     body_lines = []
@@ -83,8 +197,13 @@ def parse(fragment: str) -> tuple[dict[str, str], str]:
 def build() -> list[Path]:
     OUT.mkdir(exist_ok=True)
     written = []
+    terms = load_terms()
     for src in sorted(SRC.glob("*.html")):
         meta, body = parse(src.read_text(encoding="utf-8"))
+        if src.name == GLOSSARY_SRC:
+            body = add_glossary_ids(body)
+        else:
+            body = link_terms(body, terms, src.name)
         missing = {"title", "part", "desc"} - meta.keys()
         if missing:
             raise SystemExit(f"{src.name}: missing metadata {sorted(missing)}")
@@ -99,7 +218,7 @@ def build() -> list[Path]:
         dest = OUT / src.name
         dest.write_text(page, encoding="utf-8")
         written.append(dest)
-    print(f"built {len(written)} chapters")
+    print(f"built {len(written)} chapters, {len({t.anchor for t in terms})} linkable glossary terms")
     return written
 
 

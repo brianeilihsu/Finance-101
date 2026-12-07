@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 企業評價｜Finance 101</title>
+<meta name="description" content="自由現金流折現（FCFF、FCFE）、終值、從企業價值到每股價值、乘數法、併購、創投估值與投資銀行的角色。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%23c23b22' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23c23b22'%3E財%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/core.js" defer></script>
+<script src="../assets/widgets-markets.js" defer></script>
+<script src="../assets/widgets-life.js" defer></script>
+<script src="../assets/widgets-corporate.js" defer></script>
+<script src="../assets/widgets-quant.js" defer></script>
+</head>
+<body>
+<main>
+<article class="content">
+<header class="chapter-head"><span class="seal" aria-hidden="true">十八</span><span class="kicker">第六部：公司理財（進階）</span></header>
+<h1>企業評價</h1>
+<p class="prereq">進階篇 ・ 建議先讀：第 14–17 章。</p>
+<p class="lede">「這家公司值多少錢？」是金融業最常被問、也最賺錢的問題。投資銀行替公司 IPO 訂價、併購談判要決定收購價、基金經理人判斷股價高估或低估——全都靠這一章的工具。好消息是：你已經學會了所有零件，現在只需要把它們組裝起來。</p>
+
+<div class="box tldr"><span class="box-title">一句話版本</span>
+<p>內在價值法：預測<a class="term" href="25-glossary.html#t87" title="營業現金流減去資本支出，公司可自由分配的現金。">自由現金流</a>、用 <a class="term" href="25-glossary.html#t146" title="加權平均資金成本：E/V × rE ＋ D/V × rD(1 − t)。">WACC</a> <a class="term" href="25-glossary.html#t74" title="把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。">折現</a>、加上終值，得到企業價值，再扣掉淨負債得到股權價值。相對價值法：用同業的<a class="term" href="25-glossary.html#t84" title="股價除以 EPS，代表市場願意為每一元獲利支付的價格。">本益比</a>、EV/EBITDA 等倍數推估。兩者互相驗證；<strong>估值是「有紀律的判斷」，不是精確科學</strong>。</p></div>
+
+<div data-toc></div>
+
+<h2 id="fcff">兩種自由現金流</h2>
+<div class="cols">
+  <div><h4>公司自由現金流 FCFF</h4><p>屬於「全體資金提供者」（股東＋債權人）的現金流，用 <strong>WACC</strong> 折現，得到<strong>企業價值（EV）</strong>。最常用。</p></div>
+  <div><h4>股東自由現金流 FCFE</h4><p>付完利息、還完債之後屬於股東的現金流，用<strong>權益成本 r<sub>E</sub></strong> 折現，直接得到股權價值。適合銀行等負債本身就是營業一部分的公司。</p></div>
+</div>
+<div class="formula">FCFF ＝ EBIT × (1 − t) ＋ 折舊攤銷 − 資本支出 − 營運資金增加
+<br>FCFE ＝ FCFF − 利息 × (1 − t) ＋ 新增借款淨額
+<span class="where">EBIT × (1 − t) 又叫 NOPAT（稅後營業利益）：假設公司沒有負債時的稅後利潤。融資的影響全部放在折現率裡，不放在現金流裡。</span></div>
+
+<h2 id="dcf">DCF 的四個步驟</h2>
+<ol>
+<li><strong>預測期（通常 5–10 年）：</strong>逐年預測營收成長、利潤率、資本支出、<a class="term" href="25-glossary.html#t143" title="存貨、應收帳款等營運所需的周轉資金（流動資產減流動負債）。">營運資金</a>，算出每年 FCFF。這是最花時間、也最需要產業理解的部分。</li>
+<li><strong>終值：</strong>預測期之後公司仍會繼續經營，用永續成長模型或退出倍數估計它在預測期末的價值。</li>
+<li><strong>折現加總：</strong>用 WACC 把預測期現金流與終值都折現到今天，得到企業價值。</li>
+<li><strong>從 EV 到每股價值：</strong>EV − 淨負債（負債 − 現金）− 非控制權益 ＝ 股權價值，再除以流通股數。</li>
+</ol>
+
+<div class="formula">終值（永續成長法）TV<sub>n</sub> ＝ FCFF<sub>n＋1</sub> ÷ (WACC − g)
+<br>終值（退出倍數法）TV<sub>n</sub> ＝ 第 n 年 EBITDA × 同業 EV/EBITDA 倍數
+<span class="where">永續成長率 g 不應高於經濟的長期名目成長率（通常 2–3%）——沒有公司能永遠成長得比整體經濟還快。</span></div>
+
+<div class="worked"><span class="worked-title">例題 18-1：完整 DCF</span><div>
+<p>某公司今年 FCFF 100 億；未來 5 年每年成長 10%，之後永續成長 2.5%；WACC 8.5%；淨負債 300 億；流通股數 20 億股。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>年</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr></thead>
+<tbody>
+<tr><td>FCFF（億）</td><td class="num">110.0</td><td class="num">121.0</td><td class="num">133.1</td><td class="num">146.4</td><td class="num">161.1</td></tr>
+<tr><td>現值（÷1.085<sup>t</sup>）</td><td class="num">101.4</td><td class="num">102.8</td><td class="num">104.2</td><td class="num">105.6</td><td class="num">107.1</td></tr>
+</tbody></table></div>
+<ol>
+<li>預測期現值合計 ＝ 521.1 億。</li>
+<li>終值 ＝ 161.1 × 1.025 ÷ (0.085 − 0.025) ＝ 2,751 億；折現 ＝ 2,751 ÷ 1.085<sup>5</sup> ＝ 1,830 億。</li>
+<li>企業價值 ＝ 521 ＋ 1,830 ＝ <strong>2,351 億</strong>（終值佔 78%）。</li>
+<li>股權價值 ＝ 2,351 − 300 ＝ 2,051 億；每股價值 ＝ 2,051 ÷ 20 ≈ <strong>102.5 元</strong>。</li>
+</ol>
+<p><strong>敏感度表</strong>（每股價值，元）：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>WACC ＼ g</th><th class="num">2.0%</th><th class="num">2.5%</th><th class="num">3.0%</th></tr></thead>
+<tbody>
+<tr><td>7.5%</td><td class="num">115.8</td><td class="num">126.8</td><td class="num">140.2</td></tr>
+<tr><td>8.5%</td><td class="num">95.1</td><td class="num">102.5</td><td class="num">111.3</td></tr>
+<tr><td>9.5%</td><td class="num">79.9</td><td class="num">85.2</td><td class="num">91.4</td></tr>
+</tbody></table></div>
+<p>WACC 與 g 各只差 1 個<a class="term" href="25-glossary.html#t4" title="兩個百分比相減的單位。利率從 2% 到 3% 是上升 1 個百分點（但上升了 50%）。">百分點</a>，價值就從 80 元到 140 元。專業報告一定會附這張表，誠實呈現估值的不確定性。</p>
+</div></div>
+
+<div data-widget="dcf"></div>
+
+<h2 id="multiples">相對估值：乘數法</h2>
+<p>乘數法的邏輯是「類似的資產應該有類似的價格」：找出一群可比公司，算出它們的估值倍數，套用到目標公司上。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>乘數</th><th>適用</th><th>注意</th></tr></thead>
+<tbody>
+<tr><td>本益比 P/E</td><td>獲利穩定的成熟公司</td><td>受資本結構、一次性損益、會計政策影響</td></tr>
+<tr><td>EV/EBITDA</td><td>資本密集產業、併購比較</td><td>不受負債比例和折舊政策影響；但忽略了資本支出需求</td></tr>
+<tr><td><a class="term" href="25-glossary.html#t85" title="股價除以每股淨值。">股價淨值比</a> P/B</td><td>銀行、保險、資產型公司</td><td>帳面價值要可靠；與 ROE 搭配看（高 ROE 值得高 P/B）</td></tr>
+<tr><td>股價營收比 P/S、EV/Sales</td><td>還沒獲利的成長公司</td><td>忽略獲利能力，容易在泡沫中被濫用</td></tr>
+<tr><td>PEG</td><td><a class="term" href="25-glossary.html#t19" title="獲利成長快、本益比高、配息少的股票，價值多來自遙遠的未來，對利率特別敏感。">成長股</a></td><td>本益比 ÷ 盈餘成長率，試圖調整成長差異</td></tr>
+</tbody></table></div>
+<div class="box insight"><span class="box-title">乘數其實就是濃縮的 DCF</span>
+<p>由高登模型 P ＝ D<sub>1</sub> ÷ (r − g) 可推得：P/E ＝ 配息率 × (1 ＋ g) ÷ (r − g)。所以本益比高，背後一定隱含「成長率高」或「風險低（r 低）」。用乘數時要問：這家公司的成長和風險，真的跟可比公司一樣嗎？乘數法的危險在於整個產業一起被高估時（例如 2000 年的網路股），它只會告訴你「跟大家一樣貴」。</p></div>
+
+<h2 id="ma">併購：1 ＋ 1 何時大於 2？</h2>
+<p>收購方願意付的價格 ＝ 目標公司獨立價值 ＋ <strong>綜效</strong>的現值。綜效來源：成本節省（合併後勤、採購議價）、營收綜效（交叉銷售）、稅務好處、取得技術或市場。收購方通常要付<strong>控制權溢價</strong>（常見 20–40%）才能說服股東賣股。</p>
+<ul>
+<li><strong>研究結果：</strong>平均而言，被收購方的股東大賺（拿到溢價），收購方的股東常常沒賺甚至虧——因為收購方傾向高估綜效、付太多錢（「贏家的詛咒」）。</li>
+<li><strong><a class="term" href="25-glossary.html#t95" title="用借來的錢或保證金放大部位，同時放大獲利與虧損。">槓桿</a>收購（LBO）：</strong>私募股權基金用大量借款收購公司，以公司未來的現金流還債，幾年後再賣出或上市。報酬來自去槓桿、改善營運與倍數擴張。</li>
+<li><strong>防禦手段：</strong>毒丸計畫、白衣騎士、交錯選舉董事。台灣的經營權之爭常在股東會前透過委託書徵求與公開收購展開。</li>
+</ul>
+
+<h2 id="vc">新創估值與創投</h2>
+<p>沒有獲利、甚至沒有營收的新創公司，DCF 幾乎無法使用。創投常用<strong>創投法</strong>：</p>
+<div class="formula">今日投資後估值 ＝ 預期出場價值 ÷ (1 ＋ 目標報酬率)<sup>年數</sup></div>
+<p>預期 5 年後以 50 億出場，創投要求 40% 的年報酬（因為大多數新創會失敗，成功的那幾家必須彌補全部損失）：今日估值 ＝ 50 ÷ 1.4<sup>5</sup> ≈ 9.3 億。如果投資 2 億，就要求約 21.5% 的股權（2 ÷ 9.3）。<strong>投資前估值</strong>（pre-money）＝ 投資後估值 − 投資金額 ＝ 7.3 億。</p>
+
+<h2 id="ib">投資銀行做什麼</h2>
+<div class="cols">
+  <div><h4>承銷</h4><p>協助公司 IPO、發行新股或公司債：估值、訂價、找投資人（詢價圈購）、承擔銷售風險。</p></div>
+  <div><h4>併購顧問</h4><p>替買方或賣方做估值、談判、交易結構設計，出具「公平意見」。</p></div>
+  <div><h4>銷售與交易</h4><p>替機構客戶買賣證券、造市、設計結構型商品。</p></div>
+  <div><h4>研究</h4><p>發布個股與產業研究報告，給予目標價與投資評等。</p></div>
+</div>
+
+<h2 id="exercises">練習題</h2>
+<div class="exercises">
+<div class="exercise"><p class="ex-q">某公司 EBIT 50 億、稅率 20%、折舊 10 億、資本支出 15 億、營運資金增加 5 億。FCFF 是多少？</p>
+<details><summary>看詳解</summary><div><p>FCFF ＝ 50 × 0.8 ＋ 10 − 15 − 5 ＝ 40 ＋ 10 − 20 ＝ <strong>30 億</strong>。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">可比公司平均 EV/EBITDA 為 10 倍。目標公司 EBITDA 80 億、負債 300 億、現金 100 億、股數 10 億股。每股價值多少？</p>
+<details><summary>看詳解</summary><div><p>EV ＝ 10 × 80 ＝ 800 億；淨負債 ＝ 300 − 100 ＝ 200 億；股權價值 ＝ 600 億；每股 ＝ <strong>60 元</strong>。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">例題 18-1 中，如果把永續成長率設為 8%（接近 WACC 8.5%），會發生什麼事？這個假設合理嗎？</p>
+<details><summary>看詳解</summary><div><p>終值 ＝ FCFF ÷ (0.085 − 0.08) ＝ 除以 0.005，等於 FCFF 的 200 倍，估值會爆炸。這不合理：永續成長 8% 代表公司最終會比整個經濟體還大。永續成長率應該接近長期名目 GDP 成長或通膨率。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">A 公司以每股 60 元收購 B 公司（B 原股價 45 元，流通 1 億股）。若綜效現值估計為 10 億，這筆交易對 A 的股東是否划算？</p>
+<details><summary>看詳解</summary><div><p>支付的溢價 ＝ (60 − 45) × 1 億 ＝ 15 億，大於綜效 10 億。A 的股東損失約 5 億的價值（假設 B 原股價反映其獨立價值）。這就是收購方常常「贏了交易、輸了價值」的原因。</p></div></details></div>
+</div>
+
+<section class="takeaways"><span class="seal" aria-hidden="true">要</span>
+<h3>本章重點</h3>
+<ol>
+<li>FCFF 用 WACC 折現得企業價值；FCFE 用權益成本折現得股權價值。</li>
+<li>DCF：預測期現金流 ＋ 終值；終值常佔七成以上，永續成長率不能高於長期經濟成長。</li>
+<li>EV − 淨負債 ＝ 股權價值；一定要附敏感度分析。</li>
+<li>乘數法是濃縮的 DCF，要確認可比公司真的可比。</li>
+<li>併購的價值來自綜效，但收購方常付出過高的溢價；新創估值仰賴出場價值與高目標報酬。</li>
+</ol>
+</section>
+</article>
+</main>
+</body>
+</html>

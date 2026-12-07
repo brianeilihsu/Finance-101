@@ -414,3 +414,8 @@ dl.gloss .hidden { display: none; }
 .exercise details > div > :last-child { margin-bottom: 0; }
 
 .course-map td:first-child { white-space: nowrap; font-family: var(--display); }
+
+/* auto-linked glossary terms */
+a.term { color: inherit; text-decoration: underline dotted var(--engrave); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: help; }
+a.term:hover { color: var(--engrave); }
+dl.gloss dt:target, dl.gloss dt:target + dd { background: var(--gold-soft); }
