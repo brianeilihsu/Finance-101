@@ -430,3 +430,6 @@ details.deep { margin: 24px 0; border: 1px dashed var(--rule); border-radius: va
 details.deep > summary { cursor: pointer; font-family: var(--display); font-size: 17px; color: var(--ink-soft); }
 details.deep > summary::after { content: "（選讀，第一次可略過）"; font-family: var(--sans); font-size: 13px; margin-left: 6px; }
 details.deep[open] > summary { margin-bottom: 8px; }
+
+/* practitioner-oriented exercises: skippable for personal-finance readers */
+.exercise.pro .ex-q::after { content: "從業者取向，可跳過"; display: inline-block; margin-left: 8px; padding: 0 7px; font-size: 12px; line-height: 1.7; color: var(--ink-soft); border: 1px solid var(--rule); border-radius: var(--r-sm); vertical-align: 2px; }
