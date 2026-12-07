@@ -53,6 +53,7 @@
 <br>年金終值 FV ＝ C × [(1＋r)<sup>n</sup> − 1] ÷ r
 <span class="where"><var>C</var>：每期金額。這是「期末年金」（每期期末付款）。若每期「期初」付款（例如房租、保費），叫<strong>期初年金</strong>，把上面的結果再乘以 (1＋r) 即可。</span></div>
 
+<p>年金公式從哪來？用一個小技巧：<strong>「從明年開始、每年 C 元、領到 n 年」＝「從明年開始的永續年金」−「從第 n＋1 年才開始的永續年金」</strong>。前者今天值 C ÷ r；後者在第 n 年底值 C ÷ r，折回今天要再乘 (1＋r)<sup>−n</sup>。相減就得到 C ÷ r × [1 − (1＋r)<sup>−n</sup>]，正是上面的公式。</p>
 <div data-widget="annuity"></div>
 
 <div class="worked"><span class="worked-title">例題 14-2：房貸月付金</span><div>
@@ -94,10 +95,20 @@
 <ol>
 <li>時間軸：時間 0～5 各 −10 萬，時間 10 為 ＋65 萬。</li>
 <li>找一個 r，使所有現金流的現值加總等於 0。這要用試誤法或試算表的 IRR 函數。</li>
+<li>試誤：r ＝ 1.0% 時 NPV ＝ ＋0.31 萬（還是正的，代表 r 可以再高一點）；r ＝ 1.2% 時 NPV ＝ −0.56 萬（太高了）；r ＝ 1.07% 時 NPV ≈ 0。試算表一行搞定：把 11 年的現金流填進 A1:A11，輸入 <code>=IRR(A1:A11)</code>。</li>
 <li>解得 r ≈ <strong>1.07%</strong>。</li>
 </ol>
 <p>「8.3%」是 10 年的累積報酬，而且把每一筆錢都當成從第一天就投入。換算成年化報酬，只比定存略高，還鎖住 10 年、提前解約要虧本金。這就是學會 TVM 之後，你再也不會被這種話術騙到的原因。</p>
 </div></div>
+
+<div class="box life"><span class="box-title">生活中怎麼用</span>
+<ul>
+<li><strong>分期付款：</strong>「零利率分期」和「現金折扣」只能選一個時，放棄的折扣就是你付的利息（見練習 6）。</li>
+<li><strong>貸款廣告：</strong>只看「年利率」會被開辦費、帳管費騙；要看把所有費用算進去的<strong>總費用年百分率</strong>（台灣法規要求揭露），或自己用 <code>RATE</code> 反推。</li>
+<li><strong>儲蓄險與年金險：</strong>用 <code>IRR</code> 算出真實年化報酬，再跟定存、公債比較。</li>
+<li><strong>提前還房貸還是拿去投資：</strong>比較房貸利率（確定的報酬）與投資的預期報酬（不確定）。</li>
+<li><strong>退休與財務目標：</strong>用 <code>PMT</code> 反推每月要存多少。</li>
+</ul></div>
 
 <h2 id="exercises">練習題</h2>
 <div class="exercises">
@@ -115,6 +126,12 @@
 
 <div class="exercise"><p class="ex-q">想在 30 年後累積 1,500 萬，年報酬 6%（每月 0.5%），每月要存多少？</p>
 <details><summary>看詳解</summary><div><p>由年金終值反推 C：C ＝ FV × r ÷ [(1＋r)<sup>n</sup> − 1] ＝ 15,000,000 × 0.005 ÷ 5.0226 ≈ <strong>14,933 元</strong>。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">買一支 36,000 元的手機：可以「零利率分 12 期，每期 3,000 元」，或「現金一次付清打 95 折（34,200 元）」。選分期，等於用多少利率借錢？</p>
+<details><summary>看詳解</summary><div><p>選分期，等於今天借了 34,200 元，之後每月還 3,000 元、還 12 期。用 <code>=RATE(12,-3000,34200)</code> 得月利率約 0.80%，換算有效年利率約 <strong>10%</strong>。「零利率」其實一點也不零——如果手上有現金，拿折扣比較划算。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">一筆信貸廣告：「借 50 萬、年利率 2.68%、5 年」，但要先扣開辦費 9,000 元。實際的年利率是多少？</p>
+<details><summary>看詳解</summary><div><p>月付金 ＝ <code>=PMT(2.68%/12,60,-500000)</code> ≈ 8,913 元。但你實際拿到的是 50 萬 − 9,000 ＝ 491,000 元。用 <code>=RATE(60,-8913,491000)×12</code> 得實際年利率約 <strong>3.41%</strong>，比廣告高了 0.7 個百分點。</p></div></details></div>
 
 <div class="exercise"><p class="ex-q">為什麼「每年 12 萬、共 20 年」的期初年金，價值比期末年金高？在 4% 下各值多少？</p>
 <details><summary>看詳解</summary><div><p>期初年金每一筆都早一期拿到，少折現一期。期末年金 PV ＝ 12 × 13.590 ＝ 163.08 萬；期初年金 ＝ 163.08 × 1.04 ＝ <strong>169.61 萬</strong>。</p></div></details></div>

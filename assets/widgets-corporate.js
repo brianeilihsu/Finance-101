@@ -150,7 +150,7 @@
     const w = F.widget(root, {
       title: "資本結構實驗室：MM 定理、稅盾與財務困境",
       tag: "第 16 章",
-      sub: "公司的營運風險固定（無槓桿權益成本 rᵤ），你只改變負債比例。看看股東要求的報酬、WACC 與公司價值怎麼變。",
+      sub: "公司的營運風險固定（無槓桿權益成本 rᵤ），你只改變負債比例。看看股東要求的報酬與 WACC 怎麼變——WACC 越低，同樣的現金流折現後公司價值越高。",
     });
     const ru = w.slider({ label: "無槓桿權益成本 rᵤ", min: 5, max: 15, step: 0.25, value: 10, fmt: (v) => `${v}%` });
     const rd0 = w.slider({ label: "低負債時的借款利率", min: 1, max: 8, step: 0.25, value: 4, fmt: (v) => `${v}%` });

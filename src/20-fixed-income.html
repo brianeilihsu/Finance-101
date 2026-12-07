@@ -13,6 +13,7 @@
 <p><strong>即期利率</strong>（spot rate）s<sub>t</sub> 是「今天借錢、t 年後一次還本付息」的年化利率，也就是 t 年期零息債券的殖利率。一張附息債券其實是一組零息債券的組合：每一筆票息都應該用它自己期限的即期利率折現。</p>
 <div class="formula">P ＝ C ÷ (1＋s<sub>1</sub>) ＋ C ÷ (1＋s<sub>2</sub>)<sup>2</sup> ＋ … ＋ (C＋100) ÷ (1＋s<sub>n</sub>)<sup>n</sup></div>
 <p>但市場上的零息債券不多，即期利率要從附息債券價格<strong>反推</strong>，這個方法叫<strong>拔靴法</strong>（bootstrapping）：先用最短期的債券算出 s<sub>1</sub>，再用 s<sub>1</sub> 和 2 年期債券算出 s<sub>2</sub>，依此類推。</p>
+<details class="deep"><summary>例題 20-1：用拔靴法算出即期利率</summary>
 <div class="worked"><span class="worked-title">例題 20-1：拔靴法</span><div>
 <p>市場上有：1 年期零息債，殖利率 3%；2 年期、票息 4% 的債券，價格 101.0；3 年期、票息 5% 的債券，價格 103.0。</p>
 <ol>
@@ -22,11 +23,12 @@
 </ol>
 <p>有了這條即期曲線，任何 3 年內的無違約現金流都能被精確定價。例如一張 3 年期、票息 3% 的債券，理論價格 ＝ 3 ÷ 1.03 ＋ 3 ÷ 1.0348<sup>2</sup> ＋ 103 ÷ 1.0395<sup>3</sup> ≈ 97.41。如果市場價格偏離它，就有套利空間。</p>
 </div></div>
+</details>
 
 <h2 id="forward">遠期利率</h2>
 <p>今天就可以鎖定「未來某段期間」的借貸利率，叫<strong>遠期利率</strong>。它由即期利率決定，因為兩種投資方式必須等價：</p>
 <div class="formula">(1 ＋ s<sub>2</sub>)<sup>2</sup> ＝ (1 ＋ s<sub>1</sub>) × (1 ＋ f<sub>1,2</sub>)
-<span class="where">「直接存 2 年」必須等於「先存 1 年、再以今天鎖定的遠期利率存 1 年」。否則就能套利。<br>例題 20-1 中：f<sub>1,2</sub> ＝ 1.0348<sup>2</sup> ÷ 1.03 − 1 ≈ 3.97%；f<sub>2,3</sub> ≈ 4.89%。</span></div>
+<span class="where">「直接存 2 年」必須等於「先存 1 年、再以今天鎖定的遠期利率存 1 年」。否則就能套利。<br>以例題 20-1 的即期利率（s<sub>1</sub> ＝ 3%、s<sub>2</sub> ＝ 3.48%、s<sub>3</sub> ＝ 3.95%）為例：f<sub>1,2</sub> ＝ 1.0348<sup>2</sup> ÷ 1.03 − 1 ≈ 3.97%；f<sub>2,3</sub> ≈ 4.89%。</span></div>
 
 <div data-widget="forwards"></div>
 
@@ -52,6 +54,20 @@
 <h2 id="convexity">凸性：二階修正</h2>
 <p>存續期間把「價格對殖利率」的曲線近似成一條直線，但真正的曲線是凸的。利率變動大時，要加上凸性項：</p>
 <div class="formula">ΔP ÷ P ≈ −D<sub>mod</sub> × Δy ＋ ½ × 凸性 × (Δy)<sup>2</sup></div>
+<details class="deep"><summary>存續期間與凸性怎麼算</summary>
+<p>以 5 年期、票息 5%、殖利率 5% 的債券為例：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>年 t</th><th class="num">現金流</th><th class="num">現值</th><th class="num">t × 現值</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="num">5</td><td class="num">4.762</td><td class="num">4.762</td></tr>
+<tr><td>2</td><td class="num">5</td><td class="num">4.535</td><td class="num">9.070</td></tr>
+<tr><td>3</td><td class="num">5</td><td class="num">4.319</td><td class="num">12.958</td></tr>
+<tr><td>4</td><td class="num">5</td><td class="num">4.114</td><td class="num">16.454</td></tr>
+<tr><td>5</td><td class="num">105</td><td class="num">82.270</td><td class="num">411.351</td></tr>
+<tr class="total"><td>合計</td><td class="num"></td><td class="num">100.000</td><td class="num">454.595</td></tr>
+</tbody></table></div>
+<p>麥考利存續期間 ＝ 454.595 ÷ 100 ＝ 4.55 年；修正存續期間 ＝ 4.55 ÷ 1.05 ＝ 4.33。凸性 ＝ Σ [t(t＋1) × CF<sub>t</sub> ÷ (1＋y)<sup>t＋2</sup>] ÷ P ≈ 23.9。試算表可以用 <code>=DURATION()</code> 與 <code>=MDURATION()</code> 直接算。</p>
+</details>
 <div data-widget="convexity"></div>
 <p>一般債券的凸性為正：利率下跌時漲得比存續期間預測的多，利率上升時跌得比預測的少——這是對持有人有利的不對稱性。</p>
 
@@ -60,19 +76,29 @@
 
 <h2 id="immunization">免疫策略：資產負債管理</h2>
 <p>壽險公司收了保費，承諾數十年後給付保險金——它有一大筆長天期的「負債」。如何確保利率變動時，資產與負債的價值同步變化？</p>
-<div class="formula">免疫條件：資產現值 ＝ 負債現值，且資產存續期間 ＝ 負債存續期間</div>
+<div class="formula">免疫條件：資產的利率敏感度 ＝ 負債的利率敏感度
+<br>D<sub>資產</sub> × 資產現值 ＝ D<sub>負債</sub> × 負債現值
+<span class="where">存續期間 × 現值叫「金額存續期間」。當資產與負債現值相等時，條件就簡化成兩者的存續期間相等。</span></div>
 <div class="worked"><span class="worked-title">例題 20-2：存續期間缺口</span><div>
 <p>一家壽險公司負債現值 100 億、存續期間 12 年；資產 110 億、存續期間 8 年。若利率下跌 1 個百分點：</p>
 <ul>
 <li>負債增加約 100 × 12 × 1% ＝ 12 億；資產增加約 110 × 8 × 1% ＝ 8.8 億。</li>
 <li>淨值減少約 <strong>3.2 億</strong>。</li>
 </ul>
-<p>這就是為什麼低利率時代對壽險業是噩夢：負債的存續期間通常比資產長，利率越低，負債膨脹得越快。台灣壽險業大量購買超長天期海外債券，部分原因就是為了拉長資產的存續期間、縮小這個缺口（代價是承擔了第 8 章提到的匯率風險）。</p>
+<p>要免疫，資產的存續期間需要拉長到 12 × 100 ÷ 110 ≈ <strong>10.9 年</strong>，讓兩邊的金額存續期間都等於 1,200。這就是為什麼低利率時代對壽險業是噩夢：負債的存續期間通常比資產長，利率越低，負債膨脹得越快。台灣壽險業大量購買超長天期海外債券，部分原因就是為了拉長資產的存續期間、縮小這個缺口（代價是承擔了第 8 章提到的匯率風險）。</p>
 </div></div>
 
 <h2 id="credit">信用風險與信用利差</h2>
 <div class="formula">信用利差 ≈ 違約機率（PD）× 違約損失率（LGD）＋ 風險與流動性溢酬</div>
 <p>若一家公司每年違約機率 2%、違約時能收回 40%（損失率 60%），預期損失約每年 1.2%，所以它的債券殖利率至少要比公債高 1.2 個百分點。實際的利差通常更高，因為投資人還要求承擔違約不確定性和流動性不佳的補償。違約機率也可以反過來從市場利差「推出來」，叫做<strong>隱含違約機率</strong>。</p>
+
+<div class="box life"><span class="box-title">生活中怎麼用</span>
+<ul>
+<li><strong>買債券 ETF 前先看存續期間：</strong>ETF 公開說明書或官網都會列出。存續期間 16 年的長天期公債 ETF，利率上升 1 個百分點大約跌 15%；存續期間 2 年的短債 ETF 只會跌約 2%。想要「穩」，選短的；想賭降息，才選長的——而那是一種賭注。</li>
+<li><strong>理專推銷的海外債券：</strong>很多標榜高票息的公司債是<strong>可贖回</strong>的：利率下跌時發行人會提前買回，你的高利息就沒了；利率上升時你卻得一直抱著。這種不對稱就是負凸性，高票息正是它的代價。</li>
+<li><strong>定存 vs. 短期公債 vs. 貨幣基金：</strong>短天期的利率風險很小，主要比較的是利率、流動性與信用風險。</li>
+<li><strong>用遠期利率解讀新聞：</strong>「市場預期明年降息兩碼」這類說法，就是從殖利率曲線與利率期貨推算出來的。</li>
+</ul></div>
 
 <h2 id="exercises">練習題</h2>
 <div class="exercises">
@@ -87,6 +113,8 @@
 
 <div class="exercise"><p class="ex-q">一家退休基金 10 年後要支付一筆固定金額。最簡單的免疫方法是什麼？</p>
 <details><summary>看詳解</summary><div><p>買進 10 年期<strong>零息債券</strong>，面額等於支付金額。零息債的存續期間剛好等於 10 年，到期現金流與負債完全吻合，利率怎麼變都不影響——這叫「現金流配對」，是最完美的免疫。</p></div></details></div>
+<div class="exercise"><p class="ex-q">你持有 100 萬元的長天期美債 ETF，修正存續期間 16、凸性約 350。如果美國長天期利率上升 1 個百分點，你大約賠多少？若是下降 1 個百分點呢？（不考慮匯率與配息）</p>
+<details><summary>看詳解</summary><div><p>上升 1%：−16 × 1% ＋ ½ × 350 × 0.01<sup>2</sup> ＝ −16% ＋ 1.75% ≈ <strong>−14.3%</strong>，約賠 14.3 萬。下降 1%：＋16% ＋ 1.75% ≈ <strong>＋17.8%</strong>，約賺 17.8 萬。漲跌不對稱就是凸性的效果；但要記得，台灣投資人還要承擔美元對台幣的匯率風險。</p></div></details></div>
 </div>
 
 <section class="takeaways"><span class="seal" aria-hidden="true">要</span>

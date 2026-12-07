@@ -48,7 +48,7 @@
 
 <h2 id="frontier">效率前緣、資本市場線與分離定理</h2>
 <p>把所有可能的權重組合畫在「風險–報酬」平面上，會得到一條往左彎的曲線。曲線的上半部是<strong>效率前緣</strong>：在同樣風險下報酬最高、同樣報酬下風險最低的組合。下半部是無效率的，沒有理性投資人會選。</p>
-<p>加入無風險資產（例如<a class="term" href="25-glossary.html#t32" title="政府發行的一年以內短期債券，通常以折價發行。">國庫券</a>）後，從<a class="term" href="25-glossary.html#t17" title="幾乎不可能違約的投資報酬，通常以公債殖利率代表。">無風險利率</a>畫一條直線，與效率前緣相切。切點就是<strong>最大夏普比率組合</strong>，這條線叫<strong>資本市場線</strong>（CML）。</p>
+<p>加入無風險資產（例如<a class="term" href="25-glossary.html#t32" title="政府發行的一年以內短期債券，通常以折價發行。">國庫券</a>）後，從<a class="term" href="25-glossary.html#t17" title="幾乎不可能違約的投資報酬，通常以公債殖利率代表。">無風險利率</a>畫一條直線，與效率前緣相切。切點就是<strong>最大夏普比率組合</strong>，這條線叫<strong>資本市場線</strong>（CML）。<strong>夏普比率</strong> ＝ (預期報酬 − 無風險利率) ÷ <a class="term" href="25-glossary.html#t8" title="報酬的標準差，最常用的風險指標，通常以年化表示。">波動度</a>，意思是「每承擔 1 單位風險，換到多少超額報酬」，也就是 CML 的斜率。切點組合就是所有風險組合中，這個比值最高的那一個。</p>
 
 <div data-widget="frontier"></div>
 
@@ -61,6 +61,16 @@
 <span class="where"><var>E(R<sub>m</sub>) − r<sub>f</sub></var>：市場風險溢酬。<var>β<sub>i</sub></var>：資產 i 對市場組合風險的「貢獻度」。β ＝ 1 與大盤同步，β &gt; 1 放大大盤波動，β &lt; 1 較抗跌，β &lt; 0 與大盤反向（例如某些避險資產）。</span></div>
 <p><strong>直覺：</strong>在大家都持有市場組合的世界裡，一支股票的「風險」不是它自己漲跌多大，而是它讓<em>整個投資組合</em>的風險增加多少。個別風險已經被分散掉了，所以不會得到補償；只有跟市場一起波動的部分（β）才需要補償。這條關係畫出來就是<strong>證券市場線</strong>（SML）。</p>
 
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>資本市場線（CML）</th><th>證券市場線（SML）</th></tr></thead>
+<tbody>
+<tr><td>橫軸</td><td>總風險 σ</td><td>系統性風險 β</td></tr>
+<tr><td>線上有誰</td><td>只有「無風險資產＋市場組合」的效率組合</td><td>依 CAPM，所有資產（包括個股）都應該落在線上</td></tr>
+<tr><td>用途</td><td>決定你的<a class="term" href="25-glossary.html#t113" title="股票、債券、現金等資產的比例，是決定長期報酬與波動最重要的因素。">資產配置</a></td><td>決定個別資產的要求報酬、判斷高估或低估</td></tr>
+</tbody></table></div>
+<p>為什麼個股可以不在 CML 上、卻要在 SML 上？因為個股的總風險可以拆成兩塊：</p>
+<div class="formula">σ<sub>i</sub><sup>2</sup> ＝ β<sub>i</sub><sup>2</sup>σ<sub>m</sub><sup>2</sup> ＋ σ<sub>ε</sub><sup>2</sup>
+<span class="where">總風險 ＝ 系統性風險（跟著大盤動的部分）＋ 個別風險（可分散）。例：β ＝ 1.2、σ<sub>m</sub> ＝ 15%、個股 σ ＝ 30%，系統性變異 ＝ 1.44 × 0.0225 ＝ 0.0324，佔總變異 0.09 的 36%；其餘 64% 都可以分散掉。個股的總風險大，所以落在 CML 下方；但市場只補償那 36%，所以它仍在 SML 上。</span></div>
 <div data-widget="capm"></div>
 
 <div class="cols">
@@ -92,11 +102,27 @@
 <div class="formula">R<sub>i</sub> − r<sub>f</sub> ＝ α ＋ β<sub>m</sub>(R<sub>m</sub> − r<sub>f</sub>) ＋ s × SMB ＋ h × HML ＋ ε
 <span class="where"><strong>SMB</strong>（小減大）：小型股減大型股的報酬　<strong>HML</strong>（高減低）：高淨值市價比（價值股）減低淨值市價比（成長股）的報酬。<br>後來又加入獲利能力（RMW）、投資保守程度（CMA）成為五因子模型；另一個廣為研究的因子是<strong>動能</strong>（過去一年的贏家在短期內傾向繼續贏）。</span></div>
 <p>這些因子為什麼有溢酬？效率市場派認為它們代表某種系統性風險（小型股、價值股在景氣差時更脆弱）；行為學派認為是投資人系統性的偏誤造成的錯誤定價。這個爭論至今沒有定論，但它催生了一整個產業：<strong>Smart Beta <a class="term" href="25-glossary.html#t101" title="在交易所買賣的基金，多數追蹤指數，費用低廉。">ETF</a></strong>（例如低波動、高股息、價值、品質因子 ETF），就是以系統化方式取得這些因子曝險的產品。</p>
-<p><strong>套利定價理論（APT）</strong>由羅斯（Ross）在 1976 年提出，更一般化：只要假設報酬由若干個系統性因子驅動、市場上沒有套利機會，就能推導出「預期報酬 ＝ 無風險利率 ＋ Σ 因子敏感度 × 因子溢酬」，不需要 CAPM 那些關於投資人行為的強假設。</p>
+<details class="deep"><summary>套利定價理論（APT）</summary>
+<p>羅斯（Ross）在 1976 年提出：只要假設報酬由若干個系統性因子驅動、市場上沒有套利機會，就能推導出「預期報酬 ＝ 無風險利率 ＋ Σ 因子敏感度 × 因子溢酬」，不需要 CAPM 那些關於投資人行為的強假設。它是多因子模型的理論基礎，但實務上要用哪些因子，理論本身沒有告訴你。</p>
+</details>
+
+<h2 id="allocation">那我該放多少在股票？</h2>
+<p>分離定理說每個人都持有「市場組合 ＋ 無風險資產」，差別只在比例。比例由你的<strong>風險趨避程度</strong>決定。教科書的公式是：</p>
+<div class="formula">風險資產比例 y* ＝ (E(R<sub>m</sub>) − r<sub>f</sub>) ÷ (A × σ<sub>m</sub><sup>2</sup>)
+<span class="where"><var>A</var>：風險趨避係數，一般人約 2–4；越怕波動，A 越大。</span></div>
+<p>例：股市預期報酬 9%、無風險利率 2%、波動度 18%、A ＝ 3：y* ＝ 0.07 ÷ (3 × 0.0324) ≈ <strong>72%</strong>。實務上沒有人知道自己的 A 是多少，所以更實用的問法是第 11 章的那一個：<strong>「如果我的資產一年內跌 30%，我會不會恐慌賣出？」</strong>把股票比例設在你確定不會賣的水準。</p>
+
+<div class="box life"><span class="box-title">生活中怎麼用</span>
+<ul>
+<li><strong>比較基金：</strong>基金月報、晨星網站都會列出年化報酬、標準差、夏普比率與 β。不要只看報酬排行榜——用夏普比率比較，並確認是否有足夠長的期間（第 24 章）。</li>
+<li><strong>看懂 ETF 的風格：</strong>高股息、低波動、價值型 ETF，本質上是在押注某些因子。了解它們的 β 與因子曝險，就知道它們在什麼市場環境會落後大盤。</li>
+<li><strong>決定股債比例：</strong>用上一節的方法，加上第 11 章的<a class="term" href="25-glossary.html#t37" title="假設極端但可能的情境，檢查金融機構的資本是否足以承受。">壓力測試</a>問題。</li>
+<li><strong>檢查自己的持股是不是假分散：</strong>持有 10 檔都是半導體股，相關係數很高，分散效果遠不如你以為的。</li>
+</ul></div>
 
 <h2 id="exercises">練習題</h2>
 <div class="exercises">
-<div class="exercise"><p class="ex-q">一支股票與市場的相關係數 0.6、自身<a class="term" href="25-glossary.html#t8" title="報酬的標準差，最常用的風險指標，通常以年化表示。">波動度</a> 30%、市場波動度 15%。它的 β 是多少？</p>
+<div class="exercise"><p class="ex-q">一支股票與市場的相關係數 0.6、自身波動度 30%、市場波動度 15%。它的 β 是多少？</p>
 <details><summary>看詳解</summary><div><p>β ＝ Cov ÷ Var(m) ＝ ρσ<sub>i</sub>σ<sub>m</sub> ÷ σ<sub>m</sub><sup>2</sup> ＝ ρσ<sub>i</sub> ÷ σ<sub>m</sub> ＝ 0.6 × 30% ÷ 15% ＝ <strong>1.2</strong>。</p></div></details></div>
 
 <div class="exercise"><p class="ex-q">r<sub>f</sub> ＝ 2%、市場<a class="term" href="25-glossary.html#t18" title="因承擔風險而要求的額外報酬。">風險溢酬</a> 6%。一支 β ＝ 0.8 的股票，分析師預期報酬 8%。它被高估還是低估？</p>
@@ -107,6 +133,8 @@
 
 <div class="exercise"><p class="ex-q">兩資產完全負相關（ρ ＝ −1），σ<sub>A</sub> ＝ 20%、σ<sub>B</sub> ＝ 10%。如何配置能讓組合風險為零？</p>
 <details><summary>看詳解</summary><div><p>ρ ＝ −1 時 σ<sub>p</sub> ＝ |w<sub>A</sub>σ<sub>A</sub> − w<sub>B</sub>σ<sub>B</sub>|。令 20w<sub>A</sub> ＝ 10(1 − w<sub>A</sub>) → w<sub>A</sub> ＝ <strong>1/3</strong>、w<sub>B</sub> ＝ 2/3。這時組合完全沒有風險，所以它的報酬必須等於無風險利率，否則就有套利機會。</p></div></details></div>
+<div class="exercise"><p class="ex-q">你在基金網站看到兩檔台股基金過去 5 年的資料：A 年化報酬 14%、標準差 24%；B 年化報酬 10%、標準差 12%。定存利率 1.5%。哪一檔的風險調整後表現較好？如果你只能接受年波動 12% 左右，該怎麼做？</p>
+<details><summary>看詳解</summary><div><p>夏普比率：A ＝ (14 − 1.5) ÷ 24 ≈ 0.52；B ＝ (10 − 1.5) ÷ 12 ≈ <strong>0.71</strong>。B 較好。想要年波動 12%，選 B 本身就符合；若硬要用 A，只能放一半在 A、一半在定存，預期報酬約 7.75%，反而比 B 低。這就是夏普比率的意義：<strong>夏普比率高的組合，搭配無風險資產，可以在任何風險水準下勝過夏普比率低的組合</strong>。（但 5 年的資料仍然太短，見第 24 章。）</p></div></details></div>
 </div>
 
 <section class="takeaways"><span class="seal" aria-hidden="true">要</span>

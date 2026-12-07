@@ -22,7 +22,7 @@
 <article class="content">
 <header class="chapter-head"><span class="seal" aria-hidden="true">零</span><span class="kicker">序章：出發前的準備</span></header>
 <h1>讀懂金融的工具箱</h1>
-<p class="lede">金融新聞難懂，常常不是因為概念難，而是因為一句話裡塞了五個沒人解釋的詞。這一章先把後面會反覆用到的工具一次備齊：一點點經濟學、一點點會計、一點點統計。每一個都只需要國中數學。</p>
+<p class="lede">金融新聞難懂，常常不是因為概念難，而是因為一句話裡塞了五個沒人解釋的詞。這一章先把後面會反覆用到的工具一次備齊：一點點經濟學、一點點會計、一點點統計。入門篇只需要國中數學；進階篇會用到的幾個符號和試算表函數，也在本章最後一次介紹。</p>
 
 <div class="box tldr"><span class="box-title">一句話版本</span>
 <p>金融的一切，都在回答三個問題：<strong>值多少？（價值）什麼時候拿到？（時間）有多確定？（風險）</strong>這一章的工具，就是用來量化這三件事的。</p></div>
@@ -121,6 +121,35 @@
 <p><strong>名目</strong>是帳面上的數字，<strong>實質</strong>是扣掉通膨後真正的購買力。</p>
 <div class="formula">實質報酬率 ≈ 名目報酬率 − 通膨率</div>
 <p>你的薪水漲了 3%，但物價漲了 4%，你的<em>實質薪資</em>其實下降了約 1%。存款利率 1.5%、通膨 2.5%，存款的實質報酬是 −1%。從這一刻起，每當你看到一個報酬率、一個成長率，都要反射性地問：「這是名目還是實質？」</p>
+
+<h2 id="math">進階篇會用到的數學與試算表工具</h2>
+<p>進階篇（第 14 章以後）會用到幾個符號和工具。不用手算——現實中所有人都用試算表（Excel 或 Google 試算表）或手機計算機。這一節讓你看懂符號、會按對的函數。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>符號</th><th>意思</th><th>例子</th></tr></thead>
+<tbody>
+<tr><td>(1＋r)<sup>n</sup></td><td>連續<a class="term" href="25-glossary.html#t104" title="利息再產生利息，時間越長效果越驚人。">複利</a> n 次</td><td>1.05<sup>10</sup> ≈ 1.629：5% 複利 10 年，錢變成 1.629 倍</td></tr>
+<tr><td>(1＋r)<sup>−n</sup></td><td>就是 1 ÷ (1＋r)<sup>n</sup>，用來<a class="term" href="25-glossary.html#t74" title="把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。">折現</a></td><td>1.05<sup>−10</sup> ≈ 0.614：10 年後的 1 元今天值 0.614 元</td></tr>
+<tr><td>Σ</td><td>把一串東西加總</td><td>Σ CF<sub>t</sub> ÷ (1＋r)<sup>t</sup>：把每一年的現金流折現後加起來</td></tr>
+<tr><td>e、ln</td><td>e ≈ 2.718 是「連續不斷複利」的極限；ln 是它的反運算</td><td>e<sup>0.05</sup> ≈ 1.0513；ln(1.0513) ≈ 0.05。衍生品與統計習慣用它們，你只要會按計算機</td></tr>
+<tr><td>√</td><td>平方根</td><td>波動度隨時間按 √時間 放大：日波動 1%，一年（約 252 個交易日）約 1% × √252 ≈ 15.9%</td></tr>
+<tr><td>N(x)</td><td>標準常態分配中，結果小於 x 的機率</td><td>N(0) ＝ 50%、N(1) ≈ 84%、N(1.645) ≈ 95%、N(1.96) ≈ 97.5%、N(2.326) ≈ 99%</td></tr>
+<tr><td>Cov、σ<sup>2</sup></td><td><a class="term" href="25-glossary.html#t164" title="兩資產報酬共同變動的程度：ρσAσB。">共變數</a>、變異數（標準差的平方）</td><td>Cov(A,B) ＝ ρ × σ<sub>A</sub> × σ<sub>B</sub>：相關係數乘上兩者的波動度</td></tr>
+</tbody></table></div>
+
+<h3>最實用的 8 個試算表函數</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>函數</th><th>做什麼</th><th>生活中的例子</th></tr></thead>
+<tbody>
+<tr><td><code>=PMT(利率,期數,現值)</code></td><td>每期要付多少</td><td>房貸 1,000 萬、年利率 2.2%、30 年：<code>=PMT(2.2%/12,360,-10000000)</code> → 37,970 元</td></tr>
+<tr><td><code>=FV(利率,期數,每期金額,現值)</code></td><td>未來會累積多少</td><td>每月存 1 萬、月報酬 0.5%、30 年：<code>=FV(0.5%,360,-10000)</code> ≈ 1,004.5 萬</td></tr>
+<tr><td><code>=PV(利率,期數,每期金額)</code></td><td>一串未來的錢今天值多少</td><td>退休後每年領 60 萬、25 年、4%：<code>=PV(4%,25,-600000)</code> ≈ 937 萬</td></tr>
+<tr><td><code>=RATE(期數,每期金額,現值,終值)</code></td><td>反推報酬率</td><td>分期付款、保單的真實利率</td></tr>
+<tr><td><code>=IRR(現金流範圍)</code></td><td>不規則現金流的報酬率</td><td>儲蓄險：繳 6 年、第 10 年領回，真實年報酬（第 14 章例題）</td></tr>
+<tr><td><code>=NPV(利率,第1期起的現金流)</code></td><td><a class="term" href="25-glossary.html#t139" title="專案所有現金流折現後的加總，代表為股東創造的價值。NPV ＞ 0 就接受。">淨現值</a></td><td>注意：Excel 的 NPV 從第 1 期開始折現，第 0 期的投資要另外加：<code>=NPV(10%,B2:B6)+B1</code></td></tr>
+<tr><td><code>=XIRR(現金流,日期)</code></td><td>日期不規則的報酬率</td><td>你的<a class="term" href="25-glossary.html#t115" title="固定時間投入固定金額，降低擇時風險。">定期定額</a>、不定期加碼，實際年化報酬是多少</td></tr>
+<tr><td><code>=NORM.S.DIST(x,TRUE)</code></td><td>算 N(x)</td><td><a class="term" href="25-glossary.html#t190" title="在一定信賴水準與期間內，損失不會超過的門檻。">風險值</a>、<a class="term" href="25-glossary.html#t96" title="在未來以約定價格買進（買權）或賣出（賣權）的權利。">選擇權</a>定價會用到</td></tr>
+</tbody></table></div>
+<p>慣例提醒：這些函數把「付出去的錢」寫成負數、「收到的錢」寫成正數，跟第 14 章的時間軸一樣。</p>
 
 <h2 id="map">接下來的路線圖</h2>
 <div class="table-wrap"><table class="course-map">

@@ -72,7 +72,17 @@
 </div></div>
 <div class="box insight"><span class="box-title">最反直覺也最重要的一點</span>
 <p>上面的計算中，<strong>完全沒用到股價「真正」上漲的機率</strong>。不管你認為股價有 90% 還是 10% 的機率上漲，買權都值 11.90——因為它可以被股票和借貸完美複製。風險中立機率 p 只是一個計算工具，不是真實機率。這個洞見是現代衍生品定價的基礎。</p></div>
-<p>把時間切成越多步，二項樹就越接近真實的股價行為；步數趨近無限大時，結果收斂到 Black-Scholes 公式。</p>
+<p>把時間切成越多步，二項樹就越接近真實的股價行為；步數趨近無限大時，結果收斂到 Black-Scholes 公式。多步樹的每一步通常這樣設定（CRR 模型）：</p>
+<div class="formula">u ＝ e<sup>σ√Δt</sup>　　d ＝ 1 ÷ u　　p ＝ (e<sup>rΔt</sup> − d) ÷ (u − d)
+<span class="where">Δt：每一步的時間長度。所以下方模擬器的「一步樹」會用 σ 推出 u、d，跟例題 21-2 直接給定 120／80 的數字不同。</span></div>
+<details class="deep"><summary>例題：兩步二項樹與美式賣權</summary>
+<p>股價 100，每步上漲 10%（u ＝ 1.1）或下跌 10%（d ＝ 0.9），每步無風險利率 2%，履約價 100。風險中立機率 p ＝ (1.02 − 0.9) ÷ 0.2 ＝ 0.6。</p>
+<ul>
+<li>到期股價：121、99、81。</li>
+<li><strong>歐式買權：</strong>到期價值 21、0、0 → 第一步上漲節點 ＝ (0.6 × 21) ÷ 1.02 ＝ 12.35，下跌節點 ＝ 0 → 今天 ＝ 0.6 × 12.35 ÷ 1.02 ≈ <strong>7.27</strong>。</li>
+<li><strong>美式賣權：</strong>到期價值 0、1、19。下跌節點（股價 90）若繼續持有值 (0.6 × 1 ＋ 0.4 × 19) ÷ 1.02 ＝ 8.04，但立刻履約可得 100 − 90 ＝ 10，所以選擇<strong>提前履約</strong>，取 10。上漲節點值 (0.4 × 1) ÷ 1.02 ＝ 0.39。今天 ＝ (0.6 × 0.39 ＋ 0.4 × 10) ÷ 1.02 ≈ <strong>4.15</strong>；同條件的歐式賣權只值 3.38。差額就是提前履約權的價值。</li>
+</ul>
+</details>
 
 <div data-widget="binomial"></div>
 
@@ -80,6 +90,7 @@
 <div class="formula">C ＝ S<sub>0</sub>N(d<sub>1</sub>) − K e<sup>−rT</sup>N(d<sub>2</sub>)　　　P ＝ K e<sup>−rT</sup>N(−d<sub>2</sub>) − S<sub>0</sub>N(−d<sub>1</sub>)
 <br>d<sub>1</sub> ＝ [ln(S<sub>0</sub>/K) ＋ (r ＋ σ<sup>2</sup>/2)T] ÷ (σ√T)　　　d<sub>2</sub> ＝ d<sub>1</sub> − σ√T
 <span class="where"><var>N(·)</var>：標準常態累積分配函數　<var>σ</var>：標的年化波動度。<br>五個輸入中，只有 σ 無法直接觀察。N(d<sub>1</sub>) 是買權的 Delta；N(d<sub>2</sub>) 是風險中立世界中買權到期時「價內」的機率。</span></div>
+<p>N(·) 不用查表，試算表輸入 <code>=NORM.S.DIST(d₁,TRUE)</code> 即可；常用值：N(0) ＝ 0.5、N(0.25) ≈ 0.599、N(0.5) ≈ 0.691、N(0.7) ≈ 0.758、N(1) ≈ 0.841。直覺上，d<sub>1</sub> 和 d<sub>2</sub> 衡量「股價高出履約價多少個<a class="term" href="25-glossary.html#t7" title="衡量結果偏離平均有多遠。報酬的標準差在金融業稱為波動度。">標準差</a>」：越價內，N(d) 越接近 1，買權越像直接持有股票。</p>
 <p>假設：股價服從幾何布朗運動（報酬呈常態分配、<a class="term" href="25-glossary.html#t8" title="報酬的標準差，最常用的風險指標，通常以年化表示。">波動度</a>固定）、可以連續交易、沒有交易成本、利率固定、歐式選擇權。</p>
 <div class="worked"><span class="worked-title">例題 21-3</span><div>
 <p>S ＝ K ＝ 100、T ＝ 1 年、r ＝ 3%、σ ＝ 25%。</p>
@@ -115,8 +126,29 @@
   <div><h4>跨式策略</h4><p>同時買進同履約價的買權與賣權。不賭方向，賭「會大漲或大跌」，也就是做多波動度。適合重大事件前。</p></div>
 </div>
 
-<h2 id="swaps">交換的評價</h2>
-<p><a class="term" href="25-glossary.html#t99" title="交換固定利率與浮動利率現金流的合約。">利率交換</a>（付固定、收浮動）在簽約時價值為 0：固定利率被設定成剛好讓兩邊現金流的<a class="term" href="25-glossary.html#t74" title="把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。">現值</a>相等。之後利率變動，合約價值就會偏離 0。評價方法：把交換看成「做多一張浮動利率債券 ＋ <a class="term" href="25-glossary.html#t10" title="借入資產先賣出、之後買回歸還，價格下跌時獲利，理論上虧損沒有上限。">放空</a>一張固定利率債券」，或看成一連串<a class="term" href="25-glossary.html#t173" title="今天鎖定的未來某段期間的利率，由即期利率決定。">遠期利率</a>協議的組合，各自折現加總即可。銀行就是用利率交換，把固定利率房貸的利率風險轉成浮動。</p>
+<h2 id="structured">生活中最常遇到的衍生品：結構型商品</h2>
+<p>銀行理專常推銷「年化票息 10–20%」的<strong>連結股票的結構型商品</strong>（例如股權連動票券、高收益投資型存款）。典型條款：存 100 萬、3 個月，年化票息 15%；如果到期時連結股票跌破期初價格的 85%（履約價），你拿回的不是現金，而是<strong>以履約價計算的股票</strong>。</p>
+<p>用這一章的工具拆解：<strong>這個商品 ＝ 一筆定存 ＋ 你賣出一個履約價 85% 的賣權</strong>。高票息，就是賣權的權利金。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>到期時股價</th><th>你拿回</th><th class="num">損益（含票息 3.75 萬）</th></tr></thead>
+<tbody>
+<tr><td>上漲 20%</td><td>100 萬現金</td><td class="num">＋3.75 萬</td></tr>
+<tr><td>下跌 10%</td><td>100 萬現金</td><td class="num">＋3.75 萬</td></tr>
+<tr><td>下跌 30%</td><td>以 85% 價格換算的股票，市值約 82.4 萬</td><td class="num">約 −13.9 萬</td></tr>
+</tbody></table></div>
+<p>上檔被鎖死在票息，下檔幾乎全部承擔——正是第 6 章「賣出賣權」的損益圖。它不是不能買，但你要知道自己是在<strong>賣保險</strong>：平常賺小錢，崩盤時賠大錢；而且銀行通常會從權利金中抽走一部分作為利潤。</p>
+
+<details class="deep"><summary>利率交換的評價</summary>
+<p><a class="term" href="25-glossary.html#t99" title="交換固定利率與浮動利率現金流的合約。">利率交換</a>（付固定、收浮動）在簽約時價值為 0：固定利率被設定成剛好讓兩邊現金流的<a class="term" href="25-glossary.html#t74" title="把未來的錢換算成今天的價值。利率越高，未來的錢在今天越不值錢。">現值</a>相等。用第 20 章的<a class="term" href="25-glossary.html#t172" title="今天借錢、t 年後一次還本付息的利率，即零息債券殖利率。">即期利率</a>（s<sub>1</sub> ＝ 3%、s<sub>2</sub> ＝ 3.48%）計算 2 年期交換利率：折現因子 DF<sub>1</sub> ＝ 1 ÷ 1.03、DF<sub>2</sub> ＝ 1 ÷ 1.0348<sup>2</sup>，交換利率 ＝ (1 − DF<sub>2</sub>) ÷ (DF<sub>1</sub> ＋ DF<sub>2</sub>) ≈ <strong>3.47%</strong>。之後利率變動，合約價值就會偏離 0。銀行就是用利率交換，把固定利率房貸的利率風險轉成浮動。</p>
+</details>
+
+<div class="box life"><span class="box-title">生活中怎麼用</span>
+<ul>
+<li><strong>拆解理專推薦的商品：</strong>任何「保本」「高票息」「到期可能換成股票」的商品，都可以拆成「債券或存款 ＋ 某個選擇權」。先問自己：我是買方還是賣方？最壞情況賠多少？</li>
+<li><strong>權證：</strong>台灣的認購權證就是券商發行的買權。它的價格同樣受波動度與時間價值影響：同樣看對方向，買到隱含波動度偏高或快到期的權證，仍可能虧錢。</li>
+<li><strong>替持股買保險：</strong>擔心短期大跌又不想賣股，可以買賣權（或賣出台指期貨）避險，但保險有成本。</li>
+<li><strong>員工認股權：</strong>它是一種長天期的買權，價值不只是「股價減履約價」，還包含時間價值。</li>
+</ul></div>
 
 <h2 id="exercises">練習題</h2>
 <div class="exercises">
@@ -131,6 +163,17 @@
 
 <div class="exercise"><p class="ex-q">一個造市商賣出 100 口買權（每口 1,000 單位）、Delta 0.45。要如何 Delta 中立？若標的上漲後 Delta 變成 0.55，要如何調整？</p>
 <details><summary>看詳解</summary><div><p>賣出買權的 Delta ＝ −0.45 × 100,000 ＝ −45,000，要買進 <strong>45,000 單位</strong>標的。Delta 升到 0.55 後，需要 55,000 單位，要再買進 10,000 單位。注意：價格上漲時要追買、下跌時要賣出——這就是賣方承受 Gamma 風險的代價。</p></div></details></div>
+<div class="exercise"><p class="ex-q">用 Black-Scholes 計算：S ＝ 50、K ＝ 45、σ ＝ 30%、r ＝ 5%、T ＝ 0.5 年。買權與賣權各值多少？</p>
+<details><summary>看詳解</summary><div><ol>
+<li>σ√T ＝ 0.3 × 0.7071 ＝ 0.2121。</li>
+<li>d<sub>1</sub> ＝ [ln(50/45) ＋ (0.05 ＋ 0.045) × 0.5] ÷ 0.2121 ＝ (0.1054 ＋ 0.0475) ÷ 0.2121 ≈ 0.721；d<sub>2</sub> ＝ 0.721 − 0.212 ＝ 0.508。</li>
+<li>N(0.721) ≈ 0.764、N(0.508) ≈ 0.694（試算表：<code>=NORM.S.DIST(0.721,TRUE)</code>）。</li>
+<li>C ＝ 50 × 0.764 − 45 × e<sup>−0.025</sup> × 0.694 ＝ 38.22 − 30.46 ≈ <strong>7.74</strong>。</li>
+<li>由平價：P ＝ C − S ＋ K e<sup>−rT</sup> ＝ 7.74 − 50 ＋ 43.89 ≈ <strong>1.63</strong>。</li>
+</ol></div></details></div>
+
+<div class="exercise"><p class="ex-q">理專推薦一檔連結某科技股的 3 個月商品：年化票息 15%，若到期股價跌破期初的 85%，以 85% 的價格換成股票。投入 100 萬。如果到期時股價下跌 30%，你的損益是多少？這個商品等於你做了什麼交易？</p>
+<details><summary>看詳解</summary><div><p>票息 ＝ 100 萬 × 15% × 3/12 ＝ 3.75 萬。股價跌到 70%，你以 85% 的價格換成股票，股票市值 ＝ 100 萬 × 70/85 ≈ 82.4 萬，虧 17.6 萬；加上票息，淨損約 <strong>13.9 萬</strong>。這等於「存一筆錢 ＋ 賣出履約價 85% 的賣權」：權利金就是那 15% 的年化票息。</p></div></details></div>
 </div>
 
 <section class="takeaways"><span class="seal" aria-hidden="true">要</span>

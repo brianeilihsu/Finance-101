@@ -64,7 +64,7 @@
 <tr><td>損益兩平：50 萬</td><td class="num">0.40</td><td class="num">0.40</td></tr>
 <tr><td>景氣好：100 萬</td><td class="num">0.80</td><td class="num">1.20</td></tr>
 </tbody></table></div>
-<p><a class="term" href="25-glossary.html#t95" title="用借來的錢或保證金放大部位，同時放大獲利與虧損。">槓桿</a>讓 EPS 在景氣好時更高、景氣差時更低：<strong>平均報酬提高了，風險也提高了</strong>。所以股東在有槓桿時會要求更高的報酬——這就是 MM 第二定理的直覺。</p>
+<p>計算方式：EPS ＝ (EBIT − 利息) × (1 − 稅率) ÷ 股數。例如景氣好時方案乙 ＝ (100 − 25) × 0.8 ÷ 50 ＝ 1.20。<a class="term" href="25-glossary.html#t95" title="用借來的錢或保證金放大部位，同時放大獲利與虧損。">槓桿</a>讓 EPS 在景氣好時更高、景氣差時更低：<strong>平均報酬提高了，風險也提高了</strong>。所以股東在有槓桿時會要求更高的報酬——這就是 MM 第二定理的直覺。</p>
 </div></div>
 
 <h2 id="mm">MM 定理：資本結構無關論</h2>
@@ -72,6 +72,7 @@
 <div class="formula">MM 第一定理：V<sub>L</sub> ＝ V<sub>U</sub>
 <br>MM 第二定理：r<sub>E</sub> ＝ r<sub>U</sub> ＋ (r<sub>U</sub> − r<sub>D</sub>) × D ÷ E
 <span class="where"><var>V<sub>L</sub></var>、<var>V<sub>U</sub></var>：有槓桿與無槓桿公司的價值　<var>r<sub>U</sub></var>：無槓桿公司的權益成本（反映營運風險）</span></div>
+<p><strong>第二定理怎麼來的？</strong>公司的資產（營運）報酬 r<sub>U</sub>，必然等於股東與債權人報酬的加權平均：r<sub>U</sub> ＝ (E/V) × r<sub>E</sub> ＋ (D/V) × r<sub>D</sub>。兩邊乘以 V/E 再移項，就得到 r<sub>E</sub> ＝ r<sub>U</sub> ＋ (r<sub>U</sub> − r<sub>D</sub>) × D/E。加入公司稅後，版本變成 r<sub>E</sub> ＝ r<sub>U</sub> ＋ (r<sub>U</sub> − r<sub>D</sub>) × (1 − t) × D/E。</p>
 <p><strong>直覺：</strong>公司價值來自它的資產能產生多少現金流，而不是這些現金流怎麼切給股東和債權人——一個披薩切成 4 片或 8 片，大小一樣。舉債看似用了比較便宜的資金，但股東承擔的風險上升、要求的報酬也同步上升，兩者剛好抵銷，WACC 不變。</p>
 <p>更深一層：如果有槓桿的公司比較值錢，投資人可以自己借錢買無槓桿公司的股票（「自製槓桿」）來複製同樣的現金流，套利會讓兩者價格回到一致。</p>
 
@@ -92,7 +93,7 @@
 <h3>β 的槓桿調整</h3>
 <p>估計專案的資金成本時，常要從可比公司「去槓桿」再「加槓桿」：</p>
 <div class="formula">β<sub>L</sub> ＝ β<sub>U</sub> × [1 ＋ (1 − t) × D ÷ E]
-<span class="where">Hamada 公式，假設負債的 β 為 0。例：β<sub>U</sub> ＝ 0.9、D/E ＝ 0.5、t ＝ 20% → β<sub>L</sub> ＝ 0.9 × 1.4 ＝ 1.26。</span></div>
+<span class="where">Hamada 公式。資產的 β 是股權 β 與負債 β 的加權平均；公司債的價格幾乎不隨大盤波動，所以假設負債 β ≈ 0，資產風險就全部落在股東身上——負債越多，股東承擔的 β 越大。例：β<sub>U</sub> ＝ 0.9、D/E ＝ 0.5、t ＝ 20% → β<sub>L</sub> ＝ 0.9 × 1.4 ＝ 1.26。</span></div>
 
 <h2 id="payout">股利政策：發還是不發？</h2>
 <p>MM 同樣證明：在完美市場中，<strong>股利政策也無關公司價值</strong>。發 5 元股利，股價就降 5 元；想要現金的股東也可以自己賣掉一點股票（「自製股利」）。但現實中的摩擦讓股利政策有意義：</p>
@@ -115,6 +116,14 @@
 <div class="box tw"><span class="box-title">台灣的特色</span>
 <p>台灣許多企業是家族控制，常見的治理議題是「控制股東 vs. 小股東」的代理問題，例如透過交叉持股、關係人交易移轉利益。也因此，股東會的經營權之爭、關係人交易的揭露、獨立董事的獨立性，都是台灣投資人需要留意的重點。台灣公司也很常用<strong>可轉換公司債</strong>（CB）籌資：利率低，股價上漲時債權人可以換成股票。</p></div>
 
+<div class="box life"><span class="box-title">生活中怎麼用</span>
+<ul>
+<li><strong>看懂公司公告：</strong>「現金<a class="term" href="25-glossary.html#t29" title="公司發行新股向股東籌措資金。">增資</a>」常讓股價下跌（融資順位理論）；「買回庫藏股」與「提高股利」通常是管理層有信心的訊號；「發行可轉債」代表公司想用低利率借錢，未來可能稀釋股權。</li>
+<li><strong>選股時檢查負債：</strong>同樣 ROE 15%，靠高負債撐起來的那家，景氣反轉時風險大得多。獲利波動大的產業（航運、面板、生技）尤其不該高負債。</li>
+<li><strong>你自己的資本結構：</strong>買房用房貸就是用槓桿。MM 的教訓同樣適用：槓桿不會讓房子變得更值錢，只是放大了你的報酬與風險；而「財務困境成本」對個人來說，就是被迫在房價低點賣房。</li>
+<li><strong>存股族的提醒：</strong>股利政策在理論上不影響價值，發股利只是把左口袋的錢移到右口袋（還可能多繳稅與健保補充保費）。</li>
+</ul></div>
+
 <h2 id="exercises">練習題</h2>
 <div class="exercises">
 <div class="exercise"><p class="ex-q">在沒有稅的 MM 世界中，r<sub>U</sub> ＝ 10%、r<sub>D</sub> ＝ 5%、D/E ＝ 1。權益成本與 WACC 各是多少？</p>
@@ -126,7 +135,7 @@
 <div class="exercise"><p class="ex-q">可比公司的 β 為 1.5、D/E ＝ 1、稅率 20%。你的公司 D/E ＝ 0.25，適用的 β 是多少？</p>
 <details><summary>看詳解</summary><div><p>先去槓桿：β<sub>U</sub> ＝ 1.5 ÷ [1 ＋ 0.8 × 1] ＝ 0.833。再加槓桿：β<sub>L</sub> ＝ 0.833 × [1 ＋ 0.8 × 0.25] ＝ <strong>1.0</strong>。</p></div></details></div>
 
-<div class="exercise"><p class="ex-q">為什麼一家公司宣布現金<a class="term" href="25-glossary.html#t29" title="公司發行新股向股東籌措資金。">增資</a>（發行新股）時，股價常常下跌？</p>
+<div class="exercise"><p class="ex-q">為什麼一家公司宣布現金增資（發行新股）時，股價常常下跌？</p>
 <details><summary>看詳解</summary><div><p>融資順位理論：經理人掌握更多內部資訊，傾向在股價被高估時發行新股。市場知道這一點，就把增資解讀為「股價可能偏高」的訊號而下修股價。此外，新股也會稀釋<a class="term" href="25-glossary.html#t83" title="稅後淨利除以流通股數。">每股盈餘</a>。</p></div></details></div>
 </div>
 

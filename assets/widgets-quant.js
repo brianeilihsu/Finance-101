@@ -100,7 +100,7 @@
         yFmt: (v) => `${v}%`,
       });
     });
-    w.note("把 ρ 拉到 −1，最小變異組合的風險會降到 0；拉到 +1，曲線變成直線、分散完全失效。橫軸是波動度（風險），縱軸是預期報酬。任何理性投資人都只會持有紅線上的組合：差別只在於切點組合與無風險資產各放多少。");
+    w.note("曲線右端 A 的權重超過 100%，代表放空 B、把錢加碼到 A。把 ρ 拉到 −1，最小變異組合的風險會降到 0；拉到 +1，曲線變成直線、分散完全失效。橫軸是波動度（風險），縱軸是預期報酬。任何理性投資人都只會持有紅線上的組合：差別只在於切點組合與無風險資產各放多少。");
     return w;
   });
 
@@ -333,6 +333,8 @@
     const sG = w.stat("Gamma");
     const sV = w.stat("Vega（σ +1%）");
     const sT = w.stat("Theta（每日）");
+    const sParityL = w.stat("平價左邊 C − P");
+    const sParityR = w.stat("平價右邊 S − Ke^(−rT)");
     const chart = w.chart(230);
     w.legend([["買權現值", C.engrave], ["到期損益", C.soft]]);
     w.onUpdate(() => {
@@ -345,6 +347,8 @@
       sG.set(b.gamma.toFixed(4));
       sV.set(b.vega.toFixed(3));
       sT.set(b.thetaC.toFixed(3), "down");
+      sParityL.set((b.call - b.put).toFixed(3));
+      sParityR.set((S.value - K.value * Math.exp(-rr * T.value)).toFixed(3));
       const xs = range(50, 150, 1);
       F.lineChart(chart, {
         series: [
@@ -396,7 +400,7 @@
     const w = F.widget(root, {
       title: "風險值（VaR）",
       tag: "第 23 章",
-      sub: "「在 99% 的日子裡，明天的損失不會超過多少？」假設報酬常態分佈，VaR = 部位 × σ × √天數 × z。灰色曲線是常態分佈，紅色區域是最糟的那 1–5% 的日子。",
+      sub: "「在 99% 的日子裡，明天的損失不會超過多少？」假設報酬常態分佈，VaR = 部位 × 期間波動度 × z，其中期間波動度 = 年化波動度 × √(天數 ÷ 252)。灰色曲線是常態分佈，紅色區域是最糟的那 1–10% 的日子。",
     });
     const pos = w.slider({ label: "部位", min: 100, max: 10000, step: 100, value: 1000, fmt: (v) => `${v} 萬` });
     const vol = w.slider({ label: "年化波動度", min: 5, max: 80, value: 20, fmt: (v) => `${v}%` });
@@ -405,6 +409,7 @@
     const sVaR = w.stat("VaR");
     const sES = w.stat("預期短缺 ES");
     const sFreq = w.stat("預期多久超過一次");
+    const sDaily = w.stat("換算期間波動度");
     const chart = w.chart(210);
     w.legend([["報酬分佈（常態）", C.soft], ["超過 VaR 的尾部", C.seal]]);
     w.onUpdate(() => {
@@ -416,7 +421,8 @@
       const es = (pos.value * sd * math.normPdf(z)) / a;
       sVaR.set(`${fmt.dec(varAmt, 1)} 萬`, "down");
       sES.set(`${fmt.dec(es, 1)} 萬`, "down");
-      sFreq.set(`約每 ${fmt.int(1 / a)} 個交易日`);
+      sFreq.set(days.value === 1 ? `約每 ${fmt.int(1 / a)} 個交易日` : `約每 ${fmt.int(1 / a)} 個 ${days.value} 日期間`);
+      sDaily.set(fmt.pct(sd, 2));
       const xs = range(-4, 4, 0.05);
       const tail = xs.filter((x) => x <= -z);
       F.lineChart(chart, {

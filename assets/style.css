@@ -422,3 +422,11 @@ dl.gloss dt:target, dl.gloss dt:target + dd { background: var(--gold-soft); }
 
 /* final exam score */
 .score { position: sticky; top: 10px; z-index: 5; display: inline-block; background: var(--ink); color: var(--surface); padding: 6px 14px; border-radius: var(--r-sm); font-size: 15px; }
+
+/* "how you use this in real life" callout and optional deep-dive */
+.life { background: var(--engrave-soft); border-color: transparent; }
+.life .box-title { color: var(--engrave); }
+details.deep { margin: 24px 0; border: 1px dashed var(--rule); border-radius: var(--r-md); padding: 10px 18px; background: var(--surface); }
+details.deep > summary { cursor: pointer; font-family: var(--display); font-size: 17px; color: var(--ink-soft); }
+details.deep > summary::after { content: "（選讀，第一次可略過）"; font-family: var(--sans); font-size: 13px; margin-left: 6px; }
+details.deep[open] > summary { margin-bottom: 8px; }

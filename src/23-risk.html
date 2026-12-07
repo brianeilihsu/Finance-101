@@ -23,7 +23,7 @@
 <h2 id="var">市場風險：VaR 與預期短缺</h2>
 <div class="formula">VaR（常態假設）＝ 部位 × σ × √持有天數 × z<sub>信賴水準</sub>
 <br>預期短缺 ES ＝ 損失超過 VaR 時的平均損失
-<span class="where">z<sub>95%</sub> ≈ 1.645、z<sub>99%</sub> ≈ 2.326。常態假設下，99% ES ≈ 2.665σ。<br>「平方根法則」：持有天數變成 10 倍，VaR 只變成 √10 ≈ 3.16 倍（假設每日報酬獨立）。</span></div>
+<span class="where">z 是第 0 章常態分配表中「左尾機率等於 1 − 信賴水準」的位置：z<sub>95%</sub> ≈ 1.645、z<sub>99%</sub> ≈ 2.326（試算表 <code>=NORM.S.INV(0.99)</code>）。常態假設下 ES ＝ σ × φ(z) ÷ (1 − 信賴水準)，φ 是常態分配的高度（<code>=NORM.S.DIST(z,FALSE)</code>）；99% 時 ES ≈ 2.665σ。<br>「平方根法則」：持有天數變成 10 倍，VaR 只變成 √10 ≈ 3.16 倍（假設每日報酬獨立）。</span></div>
 <div class="worked"><span class="worked-title">例題 23-1</span><div>
 <p>一個 1 億元的股票部位，每日波動度 1.2%。</p>
 <ul>
@@ -33,6 +33,8 @@
 </ul>
 </div></div>
 <div data-widget="var"></div>
+<h3>投資組合 VaR：分散的好處</h3>
+<p>兩個部位的 VaR 不能直接相加。部位 A 的 VaR 232.6 萬、部位 B 的 VaR 465.2 萬，相關係數 0.3 時，合併的 VaR ＝ √(232.6<sup>2</sup> ＋ 465.2<sup>2</sup> ＋ 2 × 0.3 × 232.6 × 465.2) ≈ <strong>579 萬</strong>，比單純相加的 698 萬少了 119 萬——這就是分散效果。危機時相關係數往往飆向 1，這個好處也就消失了。</p>
 <p>VaR 的三種算法：<strong>參數法</strong>（假設分配，如上）、<strong>歷史模擬法</strong>（直接用過去幾年的真實報酬重演）、<strong>蒙地卡羅法</strong>（模擬大量情境，適合含選擇權的複雜部位）。每天收盤後，交易室會比對實際損益與 VaR，計算「突破次數」做<strong>回溯測試</strong>，檢驗模型是否低估風險。</p>
 <div class="box warn"><span class="box-title">VaR 的限制與壓力測試</span>
 <p>VaR 只說門檻、不說超過後多慘；它依賴歷史資料，而危機中波動度與相關性會同時飆升（所有資產一起跌，分散效果消失）；它還可能讓人產生虛假的安全感。所以監理機關要求銀行同時做<strong>壓力測試</strong>：假設發生極端但可能的情境（例如房價跌 30%、失業率升到 10%、利率急升 3 個百分點），檢查資本是否仍然足夠。美國聯準會 2009 年起每年對大型銀行做壓力測試，結果直接影響銀行能發多少股利。</p></div>
@@ -93,6 +95,14 @@
 <li><strong>洗錢防制（AML）與認識客戶（KYC）：</strong>開戶要求身分驗證、大額或可疑交易要申報；這也是你開戶時要填一堆資料的原因。</li>
 </ul>
 
+<div class="box life"><span class="box-title">生活中怎麼用</span>
+<ul>
+<li><strong>替自己的投資組合做壓力測試：</strong>問「過去最糟的情況（2008 年股市跌一半、2022 年股債雙殺）再來一次，我的資產會剩多少？我撐得住嗎？」這比任何報酬預測都重要（見練習 5）。</li>
+<li><strong>選銀行與保險公司：</strong>存款超過 300 萬就分散到不同銀行；買長期保單時，看保險公司的清償能力（資本適足率）與信用評等，因為保單要撐幾十年。</li>
+<li><strong>上市公司員工注意：</strong>在公司知道還沒公布的財報、訂單、併購消息時買賣自家股票，就是內線交易，也不能透露給親友。</li>
+<li><strong>開戶時的 KYC 問卷：</strong>那份風險屬性問卷決定了銀行可以賣你什麼商品。認真填，它也在保護你。</li>
+</ul></div>
+
 <h2 id="exercises">練習題</h2>
 <div class="exercises">
 <div class="exercise"><p class="ex-q">一個 5,000 萬的外匯部位，日波動度 0.6%。求 1 天 95% VaR 與 1 天 99% VaR。</p>
@@ -106,6 +116,8 @@
 
 <div class="exercise"><p class="ex-q">為什麼 99% 的 VaR 在 2008 年經常被「突破」好幾次，遠多於「每 100 天 1 次」？</p>
 <details><summary>看詳解</summary><div><p>(1) 模型用平靜時期的資料估計波動度，危機時波動度暴增；(2) 真實報酬有肥尾，常態分配低估了極端事件；(3) 危機中資產相關性同時上升，分散效果消失；(4) 流動性枯竭，無法以模型假設的價格出場。</p></div></details></div>
+<div class="exercise"><p class="ex-q">你有 300 萬元投資在全球股票 ETF，年化波動度約 18%。在常態假設下，一年內有 5% 的機率虧損超過多少（忽略平均報酬）？再用歷史情境檢查：如果遇到 2008 年那種全球股市約 −40% 的一年呢？</p>
+<details><summary>看詳解</summary><div><p>1 年 95% VaR ＝ 300 萬 × 18% × 1.645 ≈ <strong>88.8 萬</strong>。但歷史情境 −40% 會虧 <strong>120 萬</strong>，比 VaR 大得多——這就是肥尾，也是為什麼壓力測試要用真實的歷史情境。如果虧 120 萬會讓你睡不著或被迫賣出，就該降低股票比例。</p></div></details></div>
 </div>
 
 <section class="takeaways"><span class="seal" aria-hidden="true">要</span>

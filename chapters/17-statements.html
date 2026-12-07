@@ -46,10 +46,12 @@
 <tr><td>向銀行借款 300 萬</td><td>現金 300</td><td>銀行借款 300</td></tr>
 <tr><td>買設備 650 萬</td><td>設備 650</td><td>現金 650</td></tr>
 <tr><td>賣飲料給企業客戶 80 萬，下個月才收錢</td><td>應收帳款 80</td><td>營業收入 80</td></tr>
-<tr><td>用掉茶葉牛奶成本 30 萬</td><td>營業成本 30</td><td>存貨 30</td></tr>
+<tr><td>用現金買進茶葉、牛奶等原料 50 萬</td><td>存貨 50</td><td>現金 50</td></tr>
+<tr><td>做飲料用掉其中 30 萬的原料</td><td>營業成本 30</td><td>存貨 30</td></tr>
 <tr><td>設備本月折舊 10 萬</td><td>折舊費用 10</td><td>累計折舊 10</td></tr>
 </tbody></table></div>
-<p>注意第 4 筆：還沒收到錢，營收就已經入帳了。本月淨利是 80 − 30 − 10 ＝ 40 萬，但這個月從營業活動收到的現金是 0。<strong>利潤與現金在時間上分離</strong>，這就是應計會計的本質。</p>
+<p>「累計折舊」是設備的減項：設備帳面價值 ＝ 650 − 10 ＝ 640 萬。一個幫助記憶的直覺：<strong>貸方是錢從哪裡來（股東、銀行、賣東西），借方是錢到哪裡去（買設備、買原料、變成費用）</strong>。</p>
+<p>注意賒銷那一筆：還沒收到錢，營收就已經入帳了。本月淨利是 80 − 30 − 10 ＝ 40 萬，但這個月營業活動的現金反而是流出 50 萬（買原料）。<strong>利潤與現金在時間上分離</strong>，這就是應計會計的本質。</p>
 </div></div>
 
 <h2 id="accrual">應計基礎：利潤是「估計」出來的</h2>
@@ -112,7 +114,7 @@
 <tr><td rowspan="2">長期償債</td><td>負債權益比</td><td>負債 ÷ 權益</td><td><a class="term" href="25-glossary.html#t95" title="用借來的錢或保證金放大部位，同時放大獲利與虧損。">槓桿</a>多高？</td></tr>
 <tr><td>利息保障倍數</td><td>EBIT ÷ 利息費用</td><td>獲利夠付利息幾次？</td></tr>
 <tr><td rowspan="2">市場價值</td><td><a class="term" href="25-glossary.html#t84" title="股價除以 EPS，代表市場願意為每一元獲利支付的價格。">本益比</a>、<a class="term" href="25-glossary.html#t85" title="股價除以每股淨值。">股價淨值比</a></td><td>股價 ÷ EPS、股價 ÷ 每股淨值</td><td>市場的評價多高？</td></tr>
-<tr><td>EV／<a class="term" href="25-glossary.html#t161" title="稅息折舊攤銷前利潤，常用於 EV/EBITDA 估值倍數。">EBITDA</a></td><td><a class="term" href="25-glossary.html#t160" title="股權價值 ＋ 淨負債，代表整個公司營運資產的價值。">企業價值</a> ÷ 稅息折舊攤銷前利潤</td><td>不受資本結構影響的估值倍數</td></tr>
+<tr><td>EV／<a class="term" href="25-glossary.html#t161" title="稅息折舊攤銷前利潤，常用於 EV/EBITDA 估值倍數。">EBITDA</a></td><td><a class="term" href="25-glossary.html#t160" title="股權價值 ＋ 淨負債，代表整個公司營運資產的價值。">企業價值</a>（股票市值 ＋ 淨負債）÷ 稅息折舊攤銷前利潤</td><td>不受資本結構影響的估值倍數（詳見第 18 章）</td></tr>
 </tbody></table></div>
 <p>比率本身沒有意義，<strong>比較</strong>才有意義：跟自己的歷史比（趨勢）、跟同業比（相對位置）。科技業和銀行業的「正常」負債比天差地遠。</p>
 
@@ -144,6 +146,16 @@
   <div class="ev"><div class="yr">2020</div><h4>瑞幸咖啡</h4><p>中國咖啡連鎖在美國上市後，被揭露虛構約 22 億人民幣的銷售額，下市退出美國市場。</p></div>
 </div>
 
+<div class="box life"><span class="box-title">生活中怎麼用：五分鐘財報健檢</span>
+<p>台灣所有上市櫃公司的財報，都可以在<strong>公開資訊觀測站</strong>免費查到。買一檔股票（尤其是打算長期存股）之前，花五分鐘看這幾件事：</p>
+<ol>
+<li><strong>近五年營業現金流 vs. 淨利：</strong>現金流長期低於淨利，直接跳過。</li>
+<li><strong>毛利率與營業利益率的趨勢：</strong>穩定或上升代表競爭力還在；持續下滑代表護城河在流失。</li>
+<li><strong>負債比與利息保障倍數：</strong>景氣不好時付得出利息嗎？</li>
+<li><strong>配息是否來自<a class="term" href="25-glossary.html#t87" title="營業現金流減去資本支出，公司可自由分配的現金。">自由現金流</a>：</strong>如果公司借錢配息、或配息大於自由現金流，這個配息不會長久。</li>
+<li><strong>應收帳款與存貨的成長是否遠快於營收：</strong>警訊。</li>
+</ol></div>
+
 <h2 id="exercises">練習題</h2>
 <div class="exercises">
 <div class="exercise"><p class="ex-q">公司 A：淨利率 5%、資產周轉率 2、權益乘數 1.5。公司 B：淨利率 2%、資產周轉率 1、權益乘數 7.5。兩家的 ROE 各是多少？你比較喜歡哪一家？</p>
@@ -156,7 +168,25 @@
 <details><summary>看詳解</summary><div><p>60 ＋ 45 − 30 ＝ <strong>75 天</strong>。每天營業成本約 100 萬，粗估需要約 75 × 100 萬 ＝ <strong>7,500 萬</strong>的營運資金來支撐這個循環。若能把應付帳款天數延長到 60 天，循環縮短為 45 天，可以釋放約 3,000 萬現金。</p></div></details></div>
 
 <div class="exercise"><p class="ex-q">公司把設備的耐用年限從 5 年改成 10 年，對當期淨利、現金流、資產負債表各有什麼影響？</p>
-<details><summary>看詳解</summary><div><p>每年折舊費用減半 → <strong>淨利上升</strong>；稅負因此增加，所以現金流其實略為<strong>減少</strong>（<a class="term" href="25-glossary.html#t144" title="折舊可以抵稅而節省的稅額：折舊 × 稅率。">折舊稅盾</a>變小）；資產帳面價值下降得比較慢 → <strong>資產較高</strong>。現金流沒有變好，只有帳面利潤變好看，這就是為什麼要用現金流驗證利潤。</p></div></details></div>
+<details><summary>看詳解</summary><div><p>每年折舊費用減半 → <strong>淨利上升</strong>；資產帳面價值下降得比較慢 → <strong>資產較高</strong>。現金流呢？如果報稅用的折舊<em>沒有</em>跟著改（台灣的稅法有自己的耐用年數表，財務報表與報稅常有差異），現金流<strong>完全不變</strong>；如果報稅折舊也跟著改，稅負增加，現金流反而略為<strong>減少</strong>。無論哪一種，現金流都沒有變好，只有帳面利潤變好看——這就是為什麼要用現金流驗證利潤。</p></div></details></div>
+<div class="exercise"><p class="ex-q">（金融業面試經典題）如果一家公司的折舊費用增加 10 元，稅率 20%，三張報表各會怎麼變化？</p>
+<details><summary>看詳解</summary><div>
+<ul>
+<li><strong>損益表：</strong>稅前利潤 −10，所得稅 −2，淨利 <strong>−8</strong>。</li>
+<li><strong>現金流量表：</strong>淨利 −8，加回折舊 ＋10，營業現金流 <strong>＋2</strong>（因為少繳了 2 元的稅）。</li>
+<li><strong>資產負債表：</strong>資產端：設備淨值 −10、現金 ＋2，總資產 −8；權益端：保留盈餘 −8。<strong>兩邊都減少 8，依然平衡。</strong></li>
+</ul>
+<p>能流暢回答這題，代表你真的理解三表如何連動。</p></div></details></div>
+
+<div class="exercise"><p class="ex-q">請寫出下列交易的分錄（借方、貸方）：(a) 公司向銀行借款 200 萬；(b) 賒購原料 30 萬；(c) 支付上個月賒購的原料款 30 萬；(d) 收到客戶先前賒帳的貨款 50 萬。</p>
+<details><summary>看詳解</summary><div>
+<ul>
+<li>(a) 借：現金 200／貸：銀行借款 200</li>
+<li>(b) 借：存貨 30／貸：應付帳款 30</li>
+<li>(c) 借：應付帳款 30／貸：現金 30</li>
+<li>(d) 借：現金 50／貸：應收帳款 50</li>
+</ul>
+<p>注意 (c) 和 (d) 都不影響損益：付錢和收錢只是把「應付」「應收」變成現金，營收與費用早在交易發生時就認列了。</p></div></details></div>
 </div>
 
 <section class="takeaways"><span class="seal" aria-hidden="true">要</span>
