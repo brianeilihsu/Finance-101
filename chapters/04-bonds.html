@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 利率與債券｜Finance 101</title>
+<meta name="description" content="利率是錢的時間價格。債券價格為何與殖利率反向？存續期間、信用評等、殖利率曲線倒掛是什麼？">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%23c23b22' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23c23b22'%3E財%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/core.js" defer></script>
+<script src="../assets/widgets-markets.js" defer></script>
+<script src="../assets/widgets-life.js" defer></script>
+</head>
+<body>
+<main>
+<article class="content">
+<header class="chapter-head"><span class="seal" aria-hidden="true">四</span><span class="kicker">第二部：金融市場</span></header>
+<h1>利率與債券</h1>
+<p class="lede">如果只能學一個金融概念，就學「利率」。它是錢的時間價格，是所有資產定價的起點。股票值多少、房子值多少、一家公司值多少——最後都要拿來跟利率比較。而債券市場，就是利率被決定的地方。</p>
+
+<div class="box tldr"><span class="box-title">一句話版本</span>
+<p>債券是一張借據。市場利率上升，舊債券的固定利息相對不吸引人，價格就下跌——<strong>債券價格與殖利率永遠反向</strong>。年期越長，價格對利率越敏感。美國公債殖利率是全世界資產定價的「錨」。</p></div>
+
+<div data-toc></div>
+
+<h2 id="time-value">錢的時間價值</h2>
+<p>今天的 100 元，比一年後的 100 元更值錢。原因有三：</p>
+<ol>
+<li><strong>機會成本：</strong>今天拿到可以拿去投資、生利息。</li>
+<li><strong>通膨：</strong>一年後同樣的錢買到的東西變少。</li>
+<li><strong>不確定性：</strong>未來的承諾可能跳票。</li>
+</ol>
+<p>所以「未來的錢」要打折才能換算成「今天的錢」，這叫做<strong>折現</strong>：</p>
+<p style="text-align:center;font-size:20px;font-family:var(--display)">現值 ＝ 未來的錢 ÷ (1 ＋ 利率)<sup>年數</sup></p>
+<p>例如利率 5% 時，10 年後的 100 萬，今天只值 100 ÷ 1.05<sup>10</sup> ≈ <strong>61.4 萬</strong>。利率 10% 時，只值 38.6 萬。<em>利率越高，未來的錢在今天越不值錢</em>——記住這句話，它解釋了接下來的一切。</p>
+
+<h3>利率由什麼組成？</h3>
+<div class="chain">
+  <span class="step">實質利率<br><small>純粹的時間價格</small></span><span class="to">＋</span>
+  <span class="step">預期通膨<br><small>補償購買力損失</small></span><span class="to">＋</span>
+  <span class="step">期限溢酬<br><small>借越久風險越大</small></span><span class="to">＋</span>
+  <span class="step">信用溢酬<br><small>借款人可能違約</small></span><span class="to">＋</span>
+  <span class="step">流動性溢酬<br><small>難以轉賣</small></span>
+  <span class="to">＝</span><span class="step hot">你看到的利率</span>
+</div>
+
+<h2 id="bond">債券是什麼</h2>
+<p>債券就是一張<strong>標準化、可以轉賣的借據</strong>。政府或公司向投資人借錢，承諾：</p>
+<ul>
+<li>每年支付固定的利息（<strong>票息</strong>，coupon）；</li>
+<li>到期時歸還本金（<strong>面額</strong>，face value）。</li>
+</ul>
+<p>例如一張 10 年期、面額 100 元、票面利率 4% 的公債：每年付你 4 元，10 年後還你 100 元。</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>種類</th><th>發行人</th><th>風險</th><th>備註</th></tr></thead>
+<tbody>
+<tr><td>美國公債</td><td>美國財政部</td><td>極低</td><td>T-Bill（1 年以下）、T-Note（2–10 年）、T-Bond（20–30 年）</td></tr>
+<tr><td>台灣公債</td><td>中華民國政府</td><td>極低</td><td>主要由銀行、壽險持有，散戶較少直接買</td></tr>
+<tr><td>投資等級公司債</td><td>信用良好的大企業</td><td>低至中</td><td>例如台積電、蘋果發行的公司債</td></tr>
+<tr><td>高收益債（垃圾債）</td><td>信用較差的企業</td><td>高</td><td>利息高是因為違約機率高</td></tr>
+<tr><td>抗通膨公債（TIPS）</td><td>美國財政部</td><td>低</td><td>本金隨通膨調整</td></tr>
+<tr><td>零息債券</td><td>各種</td><td>視發行人</td><td>不付利息，以折價發行，到期領回面額</td></tr>
+</tbody></table></div>
+
+<div class="box insight"><span class="box-title">債市比股市還大</span>
+<p>全球債券市場與股票市場的規模都超過 100 兆美元，債市還略大一些。股市新聞多，是因為它刺激；債市新聞少，但它才是金融體系的骨幹。銀行、保險公司、退休基金、央行，都是債券的大買家。</p></div>
+
+<h2 id="seesaw">債券價格與殖利率的蹺蹺板</h2>
+<p>你買了一張票面利率 4% 的債券。隔天，市場利率升到 6%，新發行的債券每年付 6 元。這時候誰還願意用 100 元買你那張只付 4 元的舊債券？沒有人——除非你<strong>降價</strong>賣。降到多少？降到讓買方的實際報酬也等於 6% 為止。</p>
+<p>這個「實際報酬率」就叫<strong>殖利率</strong>（yield to maturity）。所以：</p>
+<div class="chain">
+  <span class="step">市場利率 ↑</span><span class="to">→</span><span class="step hot">舊債券價格 ↓</span>
+  <span class="step" style="margin-left:24px">市場利率 ↓</span><span class="to">→</span><span class="step">舊債券價格 ↑</span>
+</div>
+
+<div data-widget="bond"></div>
+
+<h3>存續期間：債券的「利率敏感度」</h3>
+<p>玩玩上面的模擬器，你會發現：<strong>年期越長，價格對利率越敏感</strong>。衡量這個敏感度的指標叫<strong>存續期間</strong>（duration）。</p>
+<p>經驗法則：<em>殖利率每變動 1 個百分點，債券價格大約反向變動「存續期間」個百分點</em>。存續期間 17 年的 20 年期公債，殖利率上升 1%，價格大約跌 17%。</p>
+
+<div class="box warn"><span class="box-title">債券不是「穩穩領息」的保證</span>
+<p>2022 年聯準會急升息，美國長天期公債 ETF（例如 TLT）全年下跌約 3 成，比很多股票跌得還兇。2023 年台灣很多人搶買「20 年期美債 ETF」想賭降息賺價差，結果殖利率繼續上升，又是一波套牢。<strong>長天期債券本身就是一種高波動的利率賭注</strong>，只有持有到期的「單一債券」才能確保拿回面額——而債券 ETF 沒有到期日。</p></div>
+
+<h2 id="credit">信用評等與信用利差</h2>
+<p>不是每個借款人都一樣可靠。信用評等公司（標普 S&amp;P、穆迪 Moody's、惠譽 Fitch）會幫發行人打分數：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>等級（標普）</th><th>意義</th><th>例子</th></tr></thead>
+<tbody>
+<tr><td>AAA</td><td>最高信用品質</td><td>極少數國家與企業</td></tr>
+<tr><td>AA</td><td>非常強</td><td>台灣主權評等即屬此級</td></tr>
+<tr><td>A</td><td>強</td><td>多數大型藍籌企業</td></tr>
+<tr><td>BBB</td><td>足夠，但景氣差時較脆弱</td><td>投資等級的最後一級</td></tr>
+<tr><td>BB 以下</td><td>投機等級（高收益債、垃圾債）</td><td>許多新創、高負債企業</td></tr>
+<tr><td>D</td><td>已違約</td><td>—</td></tr>
+</tbody></table></div>
+<p>公司債殖利率減去同年期公債殖利率，叫做<strong>信用利差</strong>。利差擴大，表示市場越來越擔心企業違約——它是經濟衰退的重要警訊。</p>
+
+<h2 id="curve">殖利率曲線：市場對未來的預測</h2>
+<p>把不同年期公債的殖利率連成一條線，就是<strong>殖利率曲線</strong>。它的形狀反映了市場對未來經濟與利率的集體預期。</p>
+
+<div data-widget="yield-curve"></div>
+
+<p>最受關注的是 <strong>10 年期減 2 年期公債利差</strong>。當它變成負的（倒掛），表示市場認為央行未來會被迫大幅降息——通常是因為預期衰退。美國過去幾次衰退前幾乎都出現過倒掛，所以它被稱為「衰退預言家」。不過它不是精準的時鐘：從倒掛到衰退可能要 6 個月到 2 年，偶爾也會失準。</p>
+
+<h2 id="anchor">為什麼美國 10 年期公債是全世界的錨</h2>
+<p>美國 10 年期公債殖利率被稱為「全世界資產定價之錨」，因為：</p>
+<ul>
+<li>它被視為（近乎）無風險的長期報酬，任何其他投資都要拿來跟它比。股票的預期報酬至少要高於它，才值得冒險。</li>
+<li>美國房貸利率跟著它走（30 年房貸大約是 10 年公債 + 1.5~3 個百分點）。</li>
+<li>新興市場借美元的成本，以它為基礎再加上風險溢酬。</li>
+<li>它上升時，全球資金回流美國，新興市場貨幣與股市承壓。</li>
+</ul>
+<p>當財經新聞說「美債殖利率飆升，科技股重挫」時，背後的邏輯就是本章開頭的折現公式：<em>殖利率上升 → 未來現金流的現值下降 → 越依賴遠期獲利的資產跌越多</em>。</p>
+
+<div class="quiz">
+  <p class="q">小測驗：你持有一檔存續期間約 8 年的債券基金。如果市場殖利率上升 2 個百分點，基金淨值大約會？</p>
+  <div class="opts">
+    <button>上漲 16%</button>
+    <button>上漲 2%</button>
+    <button data-correct>下跌約 16%</button>
+    <button>不受影響，因為債券很安全</button>
+  </div>
+  <p class="explain">價格變動 ≈ −存續期間 × 殖利率變動 = −8 × 2% = −16%。這就是 2022 年許多債券基金大跌的原因。</p>
+</div>
+
+<section class="takeaways"><span class="seal" aria-hidden="true">要</span>
+<h3>本章重點</h3>
+<ol>
+<li>利率是錢的時間價格；未來的錢要折現，利率越高折得越多。</li>
+<li>債券價格與殖利率反向；存續期間衡量價格對利率的敏感度。</li>
+<li>信用評等與信用利差反映違約風險，利差擴大是經濟警訊。</li>
+<li>殖利率曲線反映市場對未來的預期，倒掛常是衰退前兆。</li>
+<li>美國 10 年期公債殖利率是全球資產定價之錨。</li>
+</ol>
+</section>
+</article>
+</main>
+</body>
+</html>

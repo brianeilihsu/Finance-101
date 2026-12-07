@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance 101｜這個世界的錢，是怎麼運作的</title>
+<meta name="description" content="一份給所有人的金融入門教材：貨幣、銀行、央行、債券、股票、匯率、危機、個人理財與加密貨幣。附互動模擬器。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%23c23b22' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23c23b22'%3E財%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/nav.js" defer></script>
+<script src="assets/rosette.js" defer></script>
+</head>
+<body>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <h1 id="hero-title">這個世界的錢，<br>是怎麼運作的</h1>
+    <p>錢從哪裡來？銀行怎麼「印」錢？聯準會升息為什麼會讓台股下跌？為什麼每隔十年就有一次金融危機？這份教材用十四個章節、十幾個可以親手操作的模擬器，從頭講清楚整個金融體系——最後回到你自己的錢。</p>
+    <a class="cta" href="chapters/01-money.html">從第 1 章開始讀</a>
+  </div>
+  <svg class="rosette" role="img" aria-label="鈔票紋路風格的裝飾圖樣"></svg>
+</section>
+
+<div class="home-section">
+<h2 id="map">一張圖看懂金融體系</h2>
+<p>整個金融體系，其實就是錢在這七個角色之間流動。點擊任何一個角色，跳到對應的章節。</p>
+<figure class="diagram wide">
+<svg viewBox="0 0 1000 520" role="img" aria-label="金融體系全景圖：家庭、企業、政府、商業銀行、中央銀行、金融市場與海外之間的資金流動">
+  <defs>
+    <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-seal"/></marker>
+  </defs>
+
+  <!-- edges -->
+  <path d="M500 92 V176" class="edge-seal" marker-end="url(#ahs)"/>
+  <text x="512" y="130">政策利率</text>
+  <text x="512" y="148" class="soft">準備金、QE</text>
+
+  <path d="M410 222 C 330 222, 290 250, 262 300" class="edge" marker-end="url(#ahm)"/>
+  <path d="M232 300 C 250 240, 320 200, 410 204" class="edge" marker-end="url(#ahm)"/>
+  <text x="262" y="214">存款</text>
+  <text x="300" y="268" class="soft">房貸、信貸</text>
+
+  <path d="M590 222 C 670 222, 710 250, 738 300" class="edge" marker-end="url(#ahm)"/>
+  <text x="664" y="236" class="soft">企業貸款</text>
+
+  <path d="M260 350 H 400" class="edge" marker-end="url(#ahm)"/>
+  <text x="330" y="340" text-anchor="middle">投資</text>
+  <path d="M740 350 H 600" class="edge" marker-end="url(#ahm)"/>
+  <text x="670" y="340" text-anchor="middle">發行股債</text>
+  <path d="M400 372 H 260" class="edge" marker-end="url(#ahm)"/>
+  <text x="330" y="390" text-anchor="middle" class="soft">股利、利息</text>
+  <path d="M600 372 H 740" class="edge" marker-end="url(#ahm)"/>
+  <text x="670" y="390" text-anchor="middle" class="soft">資金</text>
+
+  <path d="M190 392 C 190 450, 330 470, 410 470" class="edge" marker-end="url(#ahm)"/>
+  <path d="M810 392 C 810 450, 670 470, 590 470" class="edge" marker-end="url(#ahm)"/>
+  <text x="250" y="492" class="soft">繳稅</text>
+  <text x="710" y="492" class="soft">繳稅</text>
+  <path d="M500 444 V 398" class="edge" marker-end="url(#ahm)"/>
+  <text x="512" y="426" class="soft">發行公債</text>
+
+  <path d="M880 200 C 880 130, 700 90, 600 70" class="edge" marker-end="url(#ahm)" style="stroke-dasharray:5 4"/>
+  <text x="772" y="96" class="soft">外匯買賣</text>
+  <path d="M880 260 C 880 300, 860 320, 830 330" class="edge" marker-end="url(#ahm)" style="stroke-dasharray:5 4"/>
+  <text x="892" y="300" class="soft">出口收入</text>
+  <path d="M640 330 C 700 280, 780 240, 840 232" class="edge" marker-end="url(#ahm)" style="stroke-dasharray:5 4"/>
+  <text x="640" y="296" class="soft">外資進出</text>
+
+  <!-- nodes -->
+  <a href="chapters/03-central-bank.html"><rect x="400" y="28" width="200" height="64" rx="4" class="n-seal"/>
+    <text x="500" y="56" text-anchor="middle" style="font-weight:700">中央銀行</text>
+    <text x="500" y="76" text-anchor="middle" class="soft">第 3 章</text></a>
+  <a href="chapters/02-banking.html"><rect x="410" y="176" width="180" height="64" rx="4" class="n-ledger"/>
+    <text x="500" y="204" text-anchor="middle" style="font-weight:700">商業銀行</text>
+    <text x="500" y="224" text-anchor="middle" class="soft">第 2 章</text></a>
+  <a href="chapters/10-personal.html"><rect x="120" y="300" width="140" height="92" rx="4" class="n-engrave"/>
+    <text x="190" y="340" text-anchor="middle" style="font-weight:700">家庭（你）</text>
+    <text x="190" y="362" text-anchor="middle" class="soft">第 10–12 章</text></a>
+  <a href="chapters/05-stocks.html"><rect x="740" y="300" width="140" height="92" rx="4" class="node"/>
+    <text x="810" y="340" text-anchor="middle" style="font-weight:700">企業</text>
+    <text x="810" y="362" text-anchor="middle" class="soft">第 5 章</text></a>
+  <a href="chapters/04-bonds.html"><rect x="400" y="300" width="200" height="98" rx="4" class="n-gold"/>
+    <text x="500" y="336" text-anchor="middle" style="font-weight:700">金融市場</text>
+    <text x="500" y="356" text-anchor="middle" class="soft">股、債、匯、衍生品</text>
+    <text x="500" y="376" text-anchor="middle" class="soft">第 4–6 章</text></a>
+  <a href="chapters/07-macro.html"><rect x="410" y="444" width="180" height="60" rx="4" class="node"/>
+    <text x="500" y="470" text-anchor="middle" style="font-weight:700">政府</text>
+    <text x="500" y="490" text-anchor="middle" class="soft">財政政策・第 7 章</text></a>
+  <a href="chapters/08-global.html"><rect x="830" y="200" width="150" height="60" rx="4" class="node" style="stroke-dasharray:5 4"/>
+    <text x="905" y="226" text-anchor="middle" style="font-weight:700">海外</text>
+    <text x="905" y="246" text-anchor="middle" class="soft">第 8 章</text></a>
+</svg>
+<figcaption>實線是國內的資金流動，虛線是跨國的資金流動。紅色箭頭是整個系統的「總開關」：央行的利率。</figcaption>
+</figure>
+
+<h2 id="how">這份教材怎麼讀</h2>
+<p>章節有先後順序：前面講「錢怎麼被創造出來」，中間講「錢在市場裡怎麼被定價」，後面講「這些跟你有什麼關係」。第一次讀建議照順序，之後可以把<a href="chapters/14-glossary.html">名詞速查表</a>當成字典。</p>
+<p>每章都有幾個可以拖拉的模擬器，數字會即時重算。<strong>真正的理解來自親手把參數拉到極端</strong>——把準備率拉到 1%、把槓桿拉到 50 倍、把利率拉到 12%，看看會發生什麼事。</p>
+<p>內文中的色塊各有固定的意思：</p>
+<div class="box tldr"><span class="box-title">一句話版本</span><p>每章開頭的摘要，趕時間只讀這個也行。</p></div>
+<div class="box insight"><span class="box-title">洞見</span><p>容易被誤解、或改變你看事情角度的觀念。</p></div>
+<div class="box warn"><span class="box-title">警告</span><p>歷史上讓很多人賠錢的陷阱。</p></div>
+<div class="box tw"><span class="box-title">台灣</span><p>跟台灣制度、市場或處境直接相關的內容。</p></div>
+<div class="box analogy"><span class="box-title">比喻</span><p>用日常生活的例子理解抽象概念。</p></div>
+
+<h2 id="chapters">全部章節</h2>
+<div data-parts></div>
+
+<hr>
+<p style="font-size:14px;color:var(--ink-soft)">本教材僅供教育用途，不構成任何投資建議。內文數字與制度以撰寫時（2025–2026 年）的公開資料為準，利率、稅制與法規會隨時間改變，做決策前請查證最新資訊。模擬器均為簡化模型，用於理解概念，不代表真實預測。</p>
+</div>
+</main>
+</body>
+</html>

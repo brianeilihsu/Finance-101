@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 股票與公司｜Finance 101</title>
+<meta name="description" content="股票是什麼？財報三表怎麼看？本益比、ROE、殖利率代表什麼？股價到底由什麼決定？">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%23c23b22' stroke-width='3'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23c23b22'%3E財%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/core.js" defer></script>
+<script src="../assets/widgets-markets.js" defer></script>
+<script src="../assets/widgets-life.js" defer></script>
+</head>
+<body>
+<main>
+<article class="content">
+<header class="chapter-head"><span class="seal" aria-hidden="true">五</span><span class="kicker">第二部：金融市場</span></header>
+<h1>股票與公司</h1>
+<p class="lede">買一張台積電的股票，你就成為台積電的老闆之一——雖然只是幾百萬分之一。股票市場是人類發明過最強大的財富創造機器，也是最容易讓人傾家蕩產的地方。差別在於你是否理解自己買的是什麼。</p>
+
+<div class="box tldr"><span class="box-title">一句話版本</span>
+<p>股票是公司的部分所有權。長期而言，股價跟著公司的獲利走；短期而言，股價跟著市場的情緒與利率走。<strong>股價 ＝ 每股盈餘 × 本益比</strong>：前者是公司賺多少，後者是市場願意為每一元獲利付多少錢。</p></div>
+
+<div data-toc></div>
+
+<h2 id="what">股票是什麼</h2>
+<p>一家公司需要錢擴張，有兩個選擇：</p>
+<div class="cols">
+  <div><h4>借錢（債權）</h4><p>發債或向銀行借款。不管公司賺多少，都要付固定利息、還本金。債權人不參與經營，但公司清算時優先拿回錢。</p></div>
+  <div><h4>賣股份（股權）</h4><p>把公司的一部分所有權賣給投資人。不用還錢，但新股東可以分享未來所有的獲利，也有投票權。清算時排最後。</p></div>
+</div>
+<p>股東擁有的是<strong>剩餘請求權</strong>：公司付完員工薪水、供應商貨款、債權人利息、政府稅金之後，剩下的全部都屬於股東。這意味著：</p>
+<ul>
+<li>公司賺大錢時，股東的上檔無上限；</li>
+<li>公司倒閉時，股東通常一毛都拿不回來（但也不會賠超過投入的錢——這叫<strong>有限責任</strong>）。</li>
+</ul>
+<p>因為股東承擔最大的風險，長期來說也要求最高的報酬。這是股票長期報酬高於債券的根本原因。</p>
+
+<h3>初級市場與次級市場</h3>
+<p>公司第一次公開賣股票叫<strong>首次公開發行（IPO）</strong>，錢流向公司——這是初級市場。之後投資人彼此之間買賣股票，錢在投資人之間流動，公司拿不到——這是次級市場，也就是你每天看到的股市。次級市場的意義是提供<strong>流動性</strong>：如果你買了股票卻永遠賣不掉，你就不會想在 IPO 時買。</p>
+
+<div class="box tw"><span class="box-title">台股交易基本規則</span>
+<ul>
+<li><strong>市場：</strong>上市（臺灣證券交易所）、上櫃（櫃買中心）、興櫃。</li>
+<li><strong>交易時間：</strong>週一至週五 9:00–13:30，盤後零股與定價交易另有時段。</li>
+<li><strong>單位：</strong>1 張 ＝ 1,000 股；2020 年起開放盤中零股交易，小資族也能買高價股。</li>
+<li><strong>漲跌幅限制：</strong>每日 ±10%。</li>
+<li><strong>交割：</strong>T+2，成交後第二個營業日扣款。</li>
+<li><strong>成本：</strong>手續費 0.1425%（買賣各一次，券商常有折扣）、證券交易稅 0.3%（賣出時，ETF 為 0.1%）。</li>
+</ul></div>
+
+<h2 id="statements">財報三表：讀懂一家公司</h2>
+<p>用一家虛構的手搖飲店「金融茶」來說明：</p>
+
+<h3>1. 損益表：這段期間賺多少？</h3>
+<div class="table-wrap"><table>
+<tbody>
+<tr><td>營業收入</td><td class="num">1,000 萬</td><td>賣出的飲料總金額</td></tr>
+<tr><td>− 營業成本</td><td class="num">400 萬</td><td>茶葉、牛奶、杯子</td></tr>
+<tr><td>＝ 毛利</td><td class="num">600 萬</td><td>毛利率 60%：產品本身有多賺錢</td></tr>
+<tr><td>− 營業費用</td><td class="num">400 萬</td><td>店租、薪水、行銷</td></tr>
+<tr><td>＝ 營業利益</td><td class="num">200 萬</td><td>本業賺的錢</td></tr>
+<tr><td>± 業外收支、− 利息</td><td class="num">−20 萬</td><td>貸款利息</td></tr>
+<tr><td>− 所得稅</td><td class="num">36 萬</td><td>台灣營所稅 20%</td></tr>
+<tr class="total"><td>＝ 稅後淨利</td><td class="num">144 萬</td><td>屬於股東的獲利</td></tr>
+</tbody></table></div>
+
+<h3>2. 資產負債表：某一個時間點有什麼、欠什麼？</h3>
+<div class="t-account">
+  <div class="caption">金融茶 年底</div>
+  <div><h5>資產 900 萬</h5>
+    <div class="row"><span>現金</span><span>200 萬</span></div>
+    <div class="row"><span>存貨</span><span>50 萬</span></div>
+    <div class="row"><span>設備、裝潢</span><span>650 萬</span></div>
+  </div>
+  <div><h5>負債＋股東權益 900 萬</h5>
+    <div class="row"><span>銀行借款</span><span>300 萬</span></div>
+    <div class="row"><span>應付帳款</span><span>100 萬</span></div>
+    <div class="row"><span>股東權益</span><span>500 萬</span></div>
+  </div>
+</div>
+
+<h3>3. 現金流量表：錢實際上怎麼進出？</h3>
+<p>獲利不等於現金。一家公司帳上很賺錢，但客戶都賒帳、錢收不回來，照樣會倒閉——這叫「黑字倒閉」。現金流量表分三塊：</p>
+<ul>
+<li><strong>營業現金流：</strong>做生意實際收到的現金。健康的公司這裡應該長期為正，而且接近或高於淨利。</li>
+<li><strong>投資現金流：</strong>買設備、蓋廠房（通常為負）。</li>
+<li><strong>融資現金流：</strong>借錢、還錢、發股利、買回庫藏股。</li>
+</ul>
+<p>營業現金流減去資本支出，叫<strong>自由現金流</strong>——這是公司真正可以自由分配給股東的錢，很多專業投資人認為它比淨利更重要。</p>
+
+<h2 id="metrics">關鍵指標速查</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>指標</th><th>公式</th><th>意義</th><th>金融茶</th></tr></thead>
+<tbody>
+<tr><td>EPS 每股盈餘</td><td>淨利 ÷ 股數</td><td>每一股賺多少</td><td>假設 10 萬股 → 14.4 元</td></tr>
+<tr><td>本益比 P/E</td><td>股價 ÷ EPS</td><td>回本要幾年；市場對成長的期待</td><td>股價 216 元 → 15 倍</td></tr>
+<tr><td>股價淨值比 P/B</td><td>股價 ÷ 每股淨值</td><td>相對帳面價值的溢價</td><td>216 ÷ 50 ＝ 4.3 倍</td></tr>
+<tr><td>ROE 股東權益報酬率</td><td>淨利 ÷ 股東權益</td><td>股東的錢創造多少報酬</td><td>144 ÷ 500 ＝ 28.8%</td></tr>
+<tr><td>毛利率</td><td>毛利 ÷ 營收</td><td>產品競爭力、定價能力</td><td>60%</td></tr>
+<tr><td>負債比</td><td>負債 ÷ 資產</td><td>財務槓桿</td><td>400 ÷ 900 ＝ 44%</td></tr>
+<tr><td>現金殖利率</td><td>每股股利 ÷ 股價</td><td>以現價買進的配息報酬</td><td>配 10 元 → 4.6%</td></tr>
+</tbody></table></div>
+
+<div class="box insight"><span class="box-title">本益比沒有絕對的高低</span>
+<p>本益比 10 倍不一定便宜，50 倍不一定貴。成長快的公司（未來 EPS 會大增）值得高本益比；衰退中的公司本益比再低都可能是陷阱（「價值陷阱」）。比較本益比時，要跟同產業、跟自己的歷史、跟利率水準比。</p></div>
+
+<h2 id="valuation">一張股票到底值多少？</h2>
+<p>理論上，任何資產的價值都等於<strong>它未來能產生的所有現金流，折現回今天的總和</strong>。這叫現金流折現法（DCF）。最簡化的版本是假設股利每年以固定速度成長（高登成長模型）：</p>
+
+<div data-widget="valuation"></div>
+
+<p>從這個模型可以理解很多市場現象：</p>
+<ul>
+<li><strong>升息時股市跌：</strong>要求報酬率 r 跟著無風險利率上升，分母變大，股價下跌。</li>
+<li><strong>成長股比價值股更怕升息：</strong>它們的價值大部分來自遙遠的未來，折現時受傷最重。</li>
+<li><strong>一點點成長率的改變，就讓股價大幅波動：</strong>這就是為什麼財報「不如預期」時，股價可能一天跌 20%。</li>
+</ul>
+
+<div class="box analogy"><span class="box-title">葛拉漢的比喻</span>
+<p>價值投資之父班傑明・葛拉漢說：「短期來看，股市是一台投票機；長期來看，它是一台體重計。」短期股價反映人氣與情緒，長期股價終究會反映公司真正賺了多少錢。他也發明了「市場先生」的比喻：市場先生每天跑來報價，有時狂喜、有時憂鬱。你不必理會他的情緒，只要在他報價離譜時利用他。</p></div>
+
+<h2 id="index">股價指數：市場的體溫計</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>指數</th><th>成分</th><th>加權方式</th><th>備註</th></tr></thead>
+<tbody>
+<tr><td>台灣加權指數（TAIEX）</td><td>所有上市股票</td><td>市值加權</td><td>台積電權重超過三成，台股幾乎是「台積電指數」</td></tr>
+<tr><td>S&amp;P 500</td><td>美國 500 家大型公司</td><td>市值加權</td><td>最常被當成「美股大盤」</td></tr>
+<tr><td>那斯達克綜合指數</td><td>那斯達克交易所上市股票</td><td>市值加權</td><td>科技股比重高</td></tr>
+<tr><td>道瓊工業指數</td><td>30 家美國藍籌股</td><td>價格加權</td><td>歷史最悠久，但加權方式較不合理</td></tr>
+<tr><td>MSCI 全球指數</td><td>已開發＋新興市場</td><td>市值加權</td><td>外資配置台股的重要參考</td></tr>
+</tbody></table></div>
+
+<h2 id="dividend">股利、除權息與存股</h2>
+<p>台灣投資人特別喜歡「存股領股利」。但要理解一個關鍵事實：<strong>股利不是額外的錢</strong>。</p>
+<p>公司配發 5 元現金股利時，除息日當天股價會自動扣掉 5 元。你的口袋多了 5 元，股票少了 5 元，總資產沒變（還可能要多繳稅和二代健保補充保費）。只有當股價漲回除息前的價位（<strong>填息</strong>），你才真正賺到。</p>
+<p>這不代表高股息不好——穩定配息的公司通常財務穩健。但「股利」和「報酬」不是同一件事，<strong>真正該看的是總報酬（股價漲跌 ＋ 股利）</strong>。美國公司則更常用「買回庫藏股」的方式回饋股東，效果類似但稅務上更有效率。</p>
+
+<h2 id="longrun">股票長期報酬</h2>
+<p>根據長期研究，美國股市從 1926 年以來的年化報酬大約 10%（扣除通膨後約 6–7%），遠高於債券和現金。但這個平均值背後是巨大的波動：</p>
+<ul>
+<li>1929–1932 年，道瓊指數跌了將近 90%，花了 25 年才回到高點。</li>
+<li>2000–2002 年網路泡沫，那斯達克跌約 78%，花了 15 年才回到高點。</li>
+<li>2008 年金融海嘯，S&amp;P 500 從高點跌約 57%。</li>
+<li>1990 年台股從 12,682 點跌到 2,485 點，跌幅超過 80%。</li>
+</ul>
+<p>股票的高報酬，是對「承受這些波動」的補償。如果它不波動，它就不會有這麼高的報酬。如何承受它，是<a href="11-investing.html">第 11 章</a>的主題。</p>
+
+<div class="quiz">
+  <p class="q">小測驗：一家公司 EPS 5 元，股價 100 元。如果市場預期它未來成長會加速，本益比從 20 倍升到 30 倍，同時 EPS 成長到 6 元，股價會變成多少？</p>
+  <div class="opts">
+    <button>120 元</button>
+    <button>150 元</button>
+    <button data-correct>180 元</button>
+    <button>200 元</button>
+  </div>
+  <p class="explain">股價 ＝ EPS × 本益比 ＝ 6 × 30 ＝ 180 元。獲利成長（+20%）與評價擴張（+50%）同時發生時，股價漲幅會被放大（+80%）——這就是所謂的「戴維斯雙擊」。反過來的「雙殺」也一樣可怕。</p>
+</div>
+
+<section class="takeaways"><span class="seal" aria-hidden="true">要</span>
+<h3>本章重點</h3>
+<ol>
+<li>股票是公司所有權，股東享有剩餘請求權與有限責任。</li>
+<li>損益表看獲利、資產負債表看體質、現金流量表看真實現金。</li>
+<li>股價 ＝ EPS × 本益比；本益比反映市場對成長與利率的看法。</li>
+<li>理論價值是未來現金流的折現值，對成長率和利率極為敏感。</li>
+<li>股利不是額外的錢，要看總報酬；股票的高報酬是承受波動的補償。</li>
+</ol>
+</section>
+</article>
+</main>
+</body>
+</html>
