@@ -287,6 +287,63 @@
     return w;
   });
 
+  /* Ch25 — mortgage stress test: grace period and rate shock */
+  F.register("mortgage-tw", (root) => {
+    const w = F.widget(root, {
+      title: "房貸壓力測試：寬限期與升息",
+      tag: "第 25 章",
+      sub: "設定你的房貸條件，再加上「寬限期」與「未來利率上升」，看看月付金會怎麼跳、總利息多付多少。最後用月收入檢查負擔比例。",
+    });
+    const P = w.slider({ label: "貸款金額", min: 100, max: 3000, step: 50, value: 1000, fmt: (v) => `${v} 萬` });
+    const R = w.slider({ label: "目前利率", min: 1, max: 5, step: 0.05, value: 2.2, fmt: (v) => `${v.toFixed(2)}%` });
+    const N = w.slider({ label: "年限", min: 10, max: 40, step: 5, value: 30, fmt: (v) => `${v} 年` });
+    const G = w.slider({ label: "寬限期", min: 0, max: 5, value: 0, fmt: (v) => (v ? `${v} 年` : "無") });
+    const S = w.slider({ label: "未來利率上升（寬限期後或第 6 年起）", min: 0, max: 3, step: 0.25, value: 1, fmt: (v) => `+${v}%` });
+    const I = w.slider({ label: "家庭月收入", min: 3, max: 40, step: 0.5, value: 12, fmt: (v) => `${v} 萬` });
+    const sFirst = w.stat("前期月付");
+    const sAfter = w.stat("升息後月付");
+    const sTotal = w.stat("總利息");
+    const sRatio = w.stat("升息後月付佔收入");
+    const chart = w.chart(220);
+    w.legend([["每月應繳金額", C.seal]]);
+    const pmt = (principal, monthlyRate, months) => (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+    w.onUpdate(() => {
+      const principal = P.value * 1e4;
+      const i0 = R.value / 100 / 12;
+      const i1 = (R.value + S.value) / 100 / 12;
+      const graceM = G.value * 12;
+      const totalM = N.value * 12;
+      const first = graceM > 0 ? principal * i0 : pmt(principal, i0, totalM);
+      // without grace, the shock hits the remaining balance after the same number of months (use 5 years as the shock date)
+      const shockAt = graceM > 0 ? graceM : 60;
+      let bal = principal;
+      let interest = 0;
+      const pts = [];
+      let pay = first;
+      let after = first;
+      for (let m = 1; m <= totalM; m += 1) {
+        if (m === shockAt + 1) {
+          pay = pmt(bal, i1, totalM - shockAt);
+          after = pay;
+        }
+        const rate = m > shockAt ? i1 : i0;
+        const int = bal * rate;
+        interest += int;
+        const principalPaid = m <= graceM ? 0 : pay - int;
+        bal -= principalPaid;
+        if ((m - 1) % 6 === 0) pts.push({ x: m / 12, y: m <= graceM ? principal * i0 : pay });
+      }
+      sFirst.set(`${fmt.int(first)} 元`);
+      sAfter.set(`${fmt.int(after)} 元`, after > first * 1.1 ? "down" : "");
+      sTotal.set(fmt.wan(interest), "down");
+      const ratio = after / (I.value * 1e4);
+      sRatio.set(fmt.pct(ratio, 0), ratio > 1 / 3 ? "down" : "up");
+      F.lineChart(chart, { series: [{ color: C.seal, points: pts }], yMin: 0, xFmt: (v) => `${v}年`, yFmt: (v) => fmt.int(v) });
+    });
+    w.note("經驗法則：房貸月付金最好不超過家庭月收入的三分之一，而且要用「升息後」的數字檢查。沒有寬限期時，模擬器假設第 6 年起利率上升。");
+    return w;
+  });
+
   /* Ch10 — retirement target */
   F.register("retire", (root) => {
     const w = F.widget(root, {
